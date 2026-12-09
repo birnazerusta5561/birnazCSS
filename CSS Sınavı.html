@@ -1,0 +1,871 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset=utf8>
+  <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <style>
+    :root {
+      color-scheme: light;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font: 14px -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #fff;
+      color: #000
+    }
+
+    img {
+      max-width: 100%
+    }
+
+    [hidden]:not([hidden=until-found i]) {
+      display: none !important
+    }
+  </style>
+</head>
+
+<body>
+  <title>CSS Sınavı</title>
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Lexend:wght@400;500;600;700&display=swap">
+  <style>
+    /* Düzen: tek sütun, ortada sınav kartı; üstte ilerleme, altta aksiyon çubuğu */
+    :root {
+      --bg: #eef2f7;
+      --card: #ffffff;
+      --ink: #14213d;
+      --muted: #556480;
+      --line: #d5dde9;
+      --accent: #2457d6;
+      --accent-ink: #ffffff;
+      --hi: #ffd23f;
+      --ok: #1c8a4e;
+      --ok-bg: #e4f6ec;
+      --bad: #c93a3a;
+      --bad-bg: #fbe8e8;
+      --code-bg: #0f1b33;
+      --code-ink: #e8eefc;
+      --soft: #f4f7fb;
+      --f-body: "Lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0d1424;
+        --card: #151e33;
+        --ink: #e8eefc;
+        --muted: #9aa9c6;
+        --line: #2a3652;
+        --accent: #86a8ff;
+        --accent-ink: #0d1424;
+        --ok: #53d08a;
+        --ok-bg: #12301f;
+        --bad: #ff8080;
+        --bad-bg: #3a1a1a;
+        --code-bg: #0a1020;
+        --soft: #1a2540;
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0d1424;
+      --card: #151e33;
+      --ink: #e8eefc;
+      --muted: #9aa9c6;
+      --line: #2a3652;
+      --accent: #86a8ff;
+      --accent-ink: #0d1424;
+      --ok: #53d08a;
+      --ok-bg: #12301f;
+      --bad: #ff8080;
+      --bad-bg: #3a1a1a;
+      --code-bg: #0a1020;
+      --soft: #1a2540;
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--f-body);
+      font-size: 16px;
+      line-height: 1.55;
+      padding-block: 24px 56px;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px))
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto
+    }
+
+    .top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -.01em
+    }
+
+    .brand mark {
+      background: var(--hi);
+      color: #14213d;
+      padding: 0 .35em;
+      border-radius: 3px
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: .9rem
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin: 0 0 10px;
+      text-wrap: balance
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px
+    }
+
+    .lbl {
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 18px 0 8px
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--soft);
+      cursor: pointer;
+      font-size: .92rem;
+      user-select: none
+    }
+
+    .chip input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none
+    }
+
+    .chip:has(input:checked) {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent)
+    }
+
+    .chip:has(input:focus-visible) {
+      outline: 3px solid var(--hi);
+      outline-offset: 2px
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer
+    }
+
+    .btn {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 22px;
+      font-weight: 600
+    }
+
+    .btn:hover {
+      filter: brightness(1.08)
+    }
+
+    .btn:focus-visible,
+    textarea:focus-visible,
+    .opt:has(input:focus-visible) {
+      outline: 3px solid var(--hi);
+      outline-offset: 2px
+    }
+
+    .btn.ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line)
+    }
+
+    .btn[disabled] {
+      opacity: .5;
+      cursor: not-allowed
+    }
+
+    .big {
+      font-size: 1.05rem;
+      padding: 13px 28px;
+      margin-top: 22px
+    }
+
+    .bar {
+      height: 8px;
+      background: var(--line);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 14px
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      width: 0;
+      transition: width .25s
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: .82rem;
+      color: var(--muted)
+    }
+
+    .tag {
+      padding: 2px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: var(--soft)
+    }
+
+    .tag.l1 {
+      border-color: var(--ok);
+      color: var(--ok)
+    }
+
+    .tag.l2 {
+      border-color: #c98a00;
+      color: #b07800
+    }
+
+    .tag.l3 {
+      border-color: var(--bad);
+      color: var(--bad)
+    }
+
+    .q {
+      font-size: 1.08rem;
+      font-weight: 500;
+      margin: 0 0 14px;
+      text-wrap: pretty
+    }
+
+    pre.kod {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      font-family: var(--f-mono);
+      font-size: .88rem;
+      line-height: 1.6;
+      padding: 14px 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin: 0 0 14px;
+      white-space: pre
+    }
+
+    code {
+      font-family: var(--f-mono);
+      font-size: .9em;
+      background: var(--soft);
+      padding: 1px 6px;
+      border-radius: 5px
+    }
+
+    .gorsel {
+      background: #fff;
+      color: #222;
+      border: 1px dashed #9aa7bd;
+      border-radius: 10px;
+      padding: 16px;
+      margin: 0 0 14px;
+      overflow: hidden;
+      font-family: Georgia, serif;
+      position: relative
+    }
+
+    .gorsel .etk {
+      position: absolute;
+      top: 4px;
+      right: 8px;
+      font: 600 10px/1 var(--f-body);
+      color: #8794ab;
+      letter-spacing: .08em
+    }
+
+    .opts {
+      display: grid;
+      gap: 8px
+    }
+
+    .opt {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      cursor: pointer;
+      background: var(--card)
+    }
+
+    .opt:hover {
+      border-color: var(--accent)
+    }
+
+    .opt input {
+      margin-top: 5px;
+      accent-color: var(--accent)
+    }
+
+    .opt span {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere
+    }
+
+    .opt.sel {
+      border-color: var(--accent);
+      background: var(--soft)
+    }
+
+    .opt.ok {
+      border-color: var(--ok);
+      background: var(--ok-bg)
+    }
+
+    .opt.bad {
+      border-color: var(--bad);
+      background: var(--bad-bg)
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 84px;
+      font: inherit;
+      font-family: var(--f-mono);
+      font-size: .92rem;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      resize: vertical
+    }
+
+    .fb {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      border: 1px solid;
+      font-size: .95rem
+    }
+
+    .fb.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok)
+    }
+
+    .fb.bad {
+      background: var(--bad-bg);
+      border-color: var(--bad)
+    }
+
+    .fb b {
+      display: block;
+      margin-bottom: 4px
+    }
+
+    .fb pre {
+      margin: 8px 0 0;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-family: var(--f-mono);
+      font-size: .86rem;
+      overflow-x: auto;
+      white-space: pre-wrap
+    }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap
+    }
+
+    .score {
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1;
+      margin: 6px 0
+    }
+
+    .tb {
+      display: grid;
+      grid-template-columns: minmax(90px, 150px) 1fr auto;
+      gap: 10px;
+      align-items: center;
+      margin: 6px 0;
+      font-size: .9rem
+    }
+
+    .tb .t {
+      height: 10px;
+      background: var(--line);
+      border-radius: 99px;
+      overflow: hidden
+    }
+
+    .tb .t i {
+      display: block;
+      height: 100%;
+      background: var(--accent)
+    }
+
+    .rev {
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      margin-top: 12px;
+      font-size: .93rem
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      .bar i {
+        transition: none
+      }
+    }
+
+    @media (max-width:480px) {
+      .card {
+        padding: 16px
+      }
+
+      .tb {
+        grid-template-columns: 90px 1fr auto
+      }
+    }
+  </style>
+  <div class="wrap" id="app"></div>
+  <script>
+    /* ---------- Yardımcılar ---------- */
+    const KONU = {renk: 'color', arka: 'background-color', boyut: 'width / height', hiza: 'text-align', margin: 'margin', padding: 'padding', border: 'border', radius: 'border-radius', float: 'float / clear', sinif: 'class / id', yer: 'CSS yazım yeri', yazim: 'Yazım kuralları', sec: 'Seçiciler / hover'};
+    const BANK = [];           // sabit sorular
+    const GEN = [];            // her çalıştırmada rastgele üretilen sorular
+    const mc = (t, l, q, ok, wr, e, code) => BANK.push({type: 'mc', t, l, q, code, o: [ok, ...wr], e});
+    const tf = (t, l, q, a, e, code) => BANK.push({type: 'tf', t, l, q, code, o: ['Doğru', 'Yanlış'], ok: a ? 0 : 1, e});
+    /* yazma sorusu: exp = beklenen cevaplar (R ile) */
+    const ty = (t, l, q, exp, e, code) => BANK.push({type: 'ty', t, l, q, code, exp: [].concat(exp), e});
+
+    /* ---------- CSS ayrıştırıcı (öğrencinin yazdığını kontrol eder) ---------- */
+    function decls(s) {
+      const d = {}; s.split(';').forEach(p => {
+        const i = p.indexOf(':'); if (i < 1) return;
+        const k = p.slice(0, i).trim().toLowerCase(), v = p.slice(i + 1).trim().toLowerCase().replace(/\s+/g, ' '); if (k && v) d[k] = v;
+      }); return d;
+    }
+    function parseCss(raw) {
+      let s = raw.trim().replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/\s+/g, ' ');
+      let m = s.match(/^(?:<[a-z0-9]+\s+)?style\s*=\s*["'](.*)["']\s*>?$/i);
+      if (m) return {sel: '@style', d: decls(m[1]), bad: false};
+      if (s.includes('{')) {
+        const a = s.indexOf('{'), b = s.lastIndexOf('}');
+        return {sel: s.slice(0, a).replace(/\s+/g, ' ').trim().toLowerCase().replace(/\s*,\s*/g, ','), d: decls(s.slice(a + 1, b < 0 ? s.length : b)), bad: b < 0};
+      }
+      return {sel: null, d: decls(s), bad: false};
+    }
+    function R(sel, body, show) {const p = parseCss(sel ? sel + '{' + body + '}' : body); return {sel: sel ? p.sel : null, d: p.d, show: show || (sel === '@style' ? 'style="' + body + '"' : sel ? sel + ' {\n  ' + body.split(';').filter(Boolean).map(x => x.trim() + ';').join('\n  ') + '\n}' : body.split(';').filter(Boolean).map(x => x.trim() + ';').join('\n'))};}
+    const sameVal = (k, a, b) => /^border(-(top|bottom|left|right))?$/.test(k) ? a.split(' ').sort().join(' ') === b.split(' ').sort().join(' ') : a === b;
+    function checkTy(ans, exps) {
+      const p = parseCss(ans); let semi = /;\s*(\}\s*)?(["']\s*>?)?\s*$/.test(ans.trim()) || /\}\s*$/.test(ans.trim());
+      for (const x of exps) {
+        if (x.sel && p.sel !== x.sel) continue;
+        if (x.sel === null && p.sel && p.sel !== '@style' && false) continue;
+        const ka = Object.keys(p.d), kb = Object.keys(x.d);
+        if (ka.length !== kb.length) continue;
+        if (kb.every(k => p.d[k] !== undefined && sameVal(k, p.d[k], x.d[k]))) return {ok: true, warn: p.bad ? 'Kapanış parantezi } eksik.' : (!semi && !x.sel ? 'Satır sonuna ; koymayı unutma.' : '')};
+      }
+      return {ok: false};
+    }
+    /* ---------- Rastgele araçlar ---------- */
+    const rnd = n => Math.floor(Math.random() * n);
+    const pick = a => a[rnd(a.length)];
+    const shuf = a => {a = a.slice(); for (let i = a.length - 1; i > 0; i--) {const j = rnd(i + 1);[a[i], a[j]] = [a[j], a[i]];} return a;};
+    const sample = (a, n) => shuf(a).slice(0, n);
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    /* ===== KOLAY ===== */
+    mc('renk', 1, 'Yazı rengini değiştiren CSS özelliği hangisidir?', 'color', ['background-color', 'text-align', 'border'], '<code>color</code> yazının, <code>background-color</code> arka planın rengidir.');
+    mc('arka', 1, 'Bir kutunun arka plan rengini veren özellik hangisidir?', 'background-color', ['color', 'border-radius', 'float'], 'Arka plan rengi için <code>background-color</code> kullanılır.');
+    tf('renk', 1, '<code>color:red;</code> yazısı, elemanın arka planını kırmızı yapar.', false, 'Hayır, <code>color</code> yazı rengidir. Arka plan için <code>background-color</code> gerekir.');
+    mc('hiza', 1, 'Bir paragrafın yazısını ortalamak için hangisi yazılır?', 'text-align:center;', ['align:middle;', 'text-center:true;', 'margin:center;'], 'Yazı hizalama özelliği <code>text-align</code>, ortalama değeri <code>center</code>.');
+    mc('boyut', 1, '<code>width</code> özelliği neyi belirler?', 'Elemanın genişliğini', ['Elemanın yüksekliğini', 'Yazı rengini', 'Kenarlık kalınlığını'], '<code>width</code> genişlik, <code>height</code> yükseklik demektir.');
+    mc('boyut', 1, '<code>height:150px;</code> ne yapar?', 'Elemanın yüksekliğini 150 piksel yapar', ['Genişliği 150 piksel yapar', 'Yazıyı 150 punto yapar', 'Kenarlığı 150 piksel kalınlaştırır'], '<code>height</code> yüksekliktir, <code>px</code> pikseldir.');
+    mc('border', 1, 'Bir kutuya 3 piksel kalınlığında kırmızı düz çizgi çizmek için hangisi yazılır?', 'border:3px solid red;', ['border:red solid;', 'line:3px red;', 'border-color:3px solid;'], '<code>border</code> kısaltması: kalınlık, çizgi türü, renk.');
+    mc('radius', 1, 'Bir kutunun köşelerini yuvarlatan özellik hangisidir?', 'border-radius', ['border-style', 'padding', 'text-align'], '<code>border-radius</code> köşe yuvarlatır.');
+    mc('float', 1, 'Bir resmi yazının soluna yaslayıp yazının resmin yanından akmasını sağlayan kod hangisidir?', 'float:left;', ['text-align:left;', 'clear:left;', 'margin:left;'], '<code>float:left</code> elemanı sola yaslar, diğer içerik yanından akar.');
+    mc('margin', 1, '<code>margin</code> özelliği neyi ayarlar?', 'Elemanın dışındaki boşluğu', ['Elemanın içindeki boşluğu', 'Yazı rengini', 'Çizgi kalınlığını'], '<code>margin</code> dış boşluk, <code>padding</code> iç boşluktur.');
+    mc('padding', 1, '<code>padding</code> özelliği neyi ayarlar?', 'Eleman içeriği ile kenarlık arasındaki iç boşluğu', ['Elemanın dış çevresindeki boşluğu', 'Resmin boyutunu', 'Yazının rengini'], '<code>padding</code> iç boşluktur.');
+    mc('yazim', 1, 'CSS’te her bildirimin (özellik:değer) sonuna ne konur?', '; (noktalı virgül)', [', (virgül)', '. (nokta)', '! (ünlem)'], '<code>color:red;</code> gibi her satır <code>;</code> ile biter.');
+    mc('yazim', 1, 'CSS’te özellik adı ile değeri arasına hangi işaret konur?', ': (iki nokta)', ['= (eşittir)', '- (tire)', '; (noktalı virgül)'], '<code>özellik:değer;</code> biçiminde yazılır. <code>=</code> HTML’de kullanılır.');
+    mc('yazim', 1, 'CSS bildirimleri hangi parantezlerin arasına yazılır?', '{ } (süslü parantez)', ['( ) (yuvarlak parantez)', '[ ] (köşeli parantez)', '< > (küçüktür-büyüktür)'], '<code>p { color:red; }</code> gibi süslü parantez kullanılır.');
+    mc('yazim', 1, 'Aşağıdakilerden hangisi doğru yazılmıştır?', 'p { color:red; }', ['p ( color:red; )', 'p { color=red; }', 'p { color red }'], 'Doğru biçim: seçici, süslü parantez, özellik iki nokta değer noktalı virgül.');
+    mc('yer', 1, 'Bir etiketin içine <code>style="..."</code> yazarak verilen CSS’e ne denir?', 'Satır içi (inline) CSS', ['Sayfa içi CSS', 'Dış CSS', 'Yorum satırı'], 'Etiketin içindeki <code>style</code> özniteliği satır içi CSS’tir.');
+    mc('yer', 1, 'Sayfa içi CSS yazmak için kullanılan etiket hangisidir?', '<style>', ['<css>', '<script>', '<link>'], '<code>&lt;style&gt;</code> etiketi genellikle <code>&lt;head&gt;</code> içine yazılır.');
+    mc('yer', 1, '<code>&lt;style&gt;</code> etiketi HTML sayfasının hangi bölümüne yazılır?', '<head> içine', ['<footer> içine', '<table> içine', '<body> bittikten sonra, sayfanın dışına'], 'Genelde <code>&lt;head&gt;</code> içine yazılır.');
+    mc('sinif', 1, 'CSS’te class seçicisi hangi işaretle başlar?', '. (nokta)', ['# (diyez)', '$ (dolar)', '@ (at)'], '<code>.kutu</code> class, <code>#ust</code> id seçicisidir.');
+    mc('sinif', 1, 'CSS’te id seçicisi hangi işaretle başlar?', '# (diyez)', ['. (nokta)', '* (yıldız)', '& (ve)'], '<code>#ust</code> id seçicisidir.');
+    tf('sinif', 1, 'Aynı class adı sayfada birden fazla elemana verilebilir.', true, 'Class tekrar kullanılabilir. Id ise sayfada bir kez olmalıdır.');
+    tf('sinif', 1, 'Aynı id adı sayfadaki birçok elemana verilmelidir.', false, 'Id benzersizdir, bir sayfada bir kez kullanılır.');
+    mc('sec', 1, '<code>a:hover { color:red; }</code> kodu ne zaman çalışır?', 'Fare bağlantının üzerine geldiğinde', ['Bağlantıya tıklandıktan sonra', 'Sayfa ilk açıldığında', 'Bağlantı silindiğinde'], '<code>:hover</code> fare üzerine gelince uygulanır.');
+    tf('renk', 1, '<code>color:blue;</code> yazıyı mavi yapar.', true, 'Doğru, <code>color</code> yazı rengidir.');
+    mc('renk', 1, '<code>#ff0000</code> hangi rengin kodudur?', 'Kırmızı', ['Yeşil', 'Mavi', 'Sarı'], '<code>#rrggbb</code>: ff kırmızı tam, diğerleri 00. Yeşil <code>#00ff00</code>, mavi <code>#0000ff</code>.');
+    mc('hiza', 1, 'Hangisi <code>text-align</code> için geçerli bir değer DEĞİLDİR?', 'top', ['left', 'right', 'center'], 'Değerler: left, right, center, justify. <code>top</code> geçerli değildir.');
+    mc('boyut', 1, '<code>px</code> ne anlama gelir?', 'Piksel', ['Yüzde', 'Punto', 'Santimetre'], '<code>px</code> piksel birimidir.');
+    mc('padding', 1, '<code>padding:20px;</code> yazılırsa iç boşluk nereye uygulanır?', 'Dört yöne (üst, sağ, alt, sol)', ['Sadece üste', 'Sadece sola', 'Sadece alta ve üste'], 'Tek değer dört yöne birden uygulanır.');
+    mc('yazim', 1, 'CSS yorum satırı hangisidir?', '/* yorum */', ['// yorum', '<!-- yorum -->' ,'# yorum'] ,'CSS’te yorum <code>/* */</code> arasına yazılır. <code>&lt;!-- --&gt;</code> HTML yorumudur.');
+    mc('arka', 1, '<code>background-color:yellow;</code> yazılırsa ne olur?', 'Arka plan sarı olur', ['Yazı sarı olur', 'Kenarlık sarı olur', 'Eleman sağa yaslanır'], 'Arka plan rengi sarıya döner.');
+    tf('border', 1, '<code>border</code> bir elemanın çevresine çizgi çizer.', true, 'Border kenarlıktır.');
+    mc('float', 1, '<code>float:right;</code> ne yapar?', 'Elemanı sağa yaslar', ['Yazıyı sağa hizalar', 'Elemanı gizler', 'Elemana sağdan boşluk verir'], '<code>float:right</code> elemanı sağa yaslar, yazı solundan akar.');
+    mc('sinif', 1, 'Hangi satır <code>kutu</code> class’ına sahip elemanları seçer?', '.kutu { color:red; }', ['#kutu { color:red; }', 'kutu { color:red; }', '*kutu { color:red; }'], 'Class seçicisi nokta ile başlar: <code>.kutu</code>.');
+
+    /* ===== ORTA ===== */
+    mc('margin', 2, '<code>margin-inline:30px;</code> kodu hangi yönlere dış boşluk verir?', 'Sol ve sağ', ['Üst ve alt', 'Sadece sol', 'Dört yöne'], '<code>inline</code> yatay yönü (sol-sağ), <code>block</code> dikey yönü (üst-alt) ifade eder.');
+    mc('margin', 2, '<code>margin-block:25px;</code> kodu hangi yönlere dış boşluk verir?', 'Üst ve alt', ['Sol ve sağ', 'Sadece sağ', 'Sadece alt'], '<code>block</code> üst ve alt yönüdür.');
+    mc('padding', 2, '<code>padding-inline:15px;</code> hangi yönlere iç boşluk verir?', 'Sol ve sağ', ['Üst ve alt', 'Sadece üst', 'Hiçbirine'], '<code>padding-inline</code> sol ve sağ iç boşluktur.');
+    mc('padding', 2, '<code>padding-block:10px;</code> hangi yönlere iç boşluk verir?', 'Üst ve alt', ['Sol ve sağ', 'Sadece sol', 'Dört yöne'], '<code>padding-block</code> üst ve alt iç boşluktur.');
+    mc('margin', 2, 'Yalnızca elemanın üstüne 40 piksel dış boşluk vermek için hangisi yazılır?', 'margin-top:40px;', ['margin-up:40px;', 'padding-top:40px;', 'margin:top 40px;'], '<code>margin-top</code>, <code>margin-bottom</code>, <code>margin-left</code>, <code>margin-right</code> tek yöne boşluk verir.');
+    mc('padding', 2, 'Yalnızca elemanın içinde sol tarafa 25 piksel boşluk vermek için hangisi yazılır?', 'padding-left:25px;', ['margin-left:25px;', 'padding:left 25px;', 'padding-start:left;'], '<code>padding-left</code> sol iç boşluktur. <code>margin-left</code> dış boşluktur.');
+    mc('margin', 2, '<code>margin:10px 20px;</code> yazılırsa değerler nasıl uygulanır?', 'Üst-alt 10px, sağ-sol 20px', ['Üst-alt 20px, sağ-sol 10px', 'Sadece üst 10px, alt 20px', 'Tüm kenarlara 30px'], 'İki değer: birincisi üst-alt, ikincisi sağ-sol.');
+    mc('padding', 2, '<code>padding:5px 10px 15px 20px;</code> yazılırsa sıra nedir?', 'Üst, sağ, alt, sol', ['Sol, sağ, üst, alt', 'Üst, alt, sol, sağ', 'Sağ, sol, üst, alt'], 'Saat yönü: üst, sağ, alt, sol.');
+    mc('radius', 2, 'Sadece sol üst köşeyi yuvarlatan doğru özellik hangisidir?', 'border-top-left-radius', ['border-left-top-radius', 'border-radius-top-left', 'radius-top-left'], 'Doğru sıra: önce dikey yön (top/bottom), sonra yatay yön (left/right): <code>border-top-left-radius</code>. <code>border-left-top-radius</code> diye bir özellik yoktur.');
+    mc('radius', 2, 'Kare bir resmi daire yapmak için hangisi kullanılır?', 'border-radius:50%;', ['border-radius:0;', 'border:50%;', 'float:circle;'], 'Kare şekle <code>border-radius:50%</code> verilirse daire olur.');
+    mc('border', 2, 'Sadece alt kenara 3 piksel kalınlığında kırmızı çizgi çizen kod hangisidir?', 'border-bottom:3px solid red;', ['border:bottom 3px red;', 'border-down:3px solid red;', 'bottom-border:3px red;'], '<code>border-top</code>, <code>border-bottom</code>, <code>border-left</code>, <code>border-right</code> tek kenar içindir.');
+    mc('border', 2, '<code>border:2px dashed blue;</code> ifadesinde <code>dashed</code> neyi belirler?', 'Çizginin kesik çizgi olmasını', ['Çizginin kalınlığını', 'Çizginin rengini', 'Çizginin köşelerini'], '<code>solid</code> düz, <code>dashed</code> kesik, <code>dotted</code> noktalı çizgidir.');
+    mc('border', 2, 'Noktalı çizgi yapmak için border-style değeri hangisidir?', 'dotted', ['solid', 'dashed', 'double-line'], '<code>dotted</code> noktalı, <code>dashed</code> kesik çizgidir.');
+    mc('float', 2, 'Üstteki kutular <code>float:left</code> yapıldığında altındaki footer yukarı çıkıyor. Footer’ın altta kalması için hangisi yazılır?', 'clear:both;', ['float:none;', 'margin:auto;', 'text-align:clear;'], '<code>clear:both</code> iki yandaki float etkisini temizler.');
+    mc('float', 2, '<code>clear:both;</code> ne işe yarar?', 'Soldaki ve sağdaki float etkisini kaldırır, elemanı altına indirir', ['Sayfadaki tüm kutuları siler', 'Yazıyı ortalar', 'Kenarlıkları kaldırır'], 'Float eden elemanların altına inmesi için kullanılır.');
+    mc('sinif', 2, 'Sayfada yalnızca bir kez bulunan ana başlık için hangisi daha uygundur?', 'id', ['class', 'style', 'float'], 'Tek elemana özel isim için id, çok elemana ortak biçim için class kullanılır.');
+    mc('sinif', 2, '<code>&lt;div class="kutu"&gt;</code> ve <code>&lt;p class="kutu"&gt;</code> için aşağıdakilerden hangisi doğrudur?', '.kutu seçicisi ikisine de uygulanır', ['Sadece div etkilenir', 'Sadece p etkilenir', 'Hata verir, class bir kez kullanılabilir'], 'Class birden fazla elemanda kullanılabilir.');
+    mc('sinif', 2, '<code>&lt;div class="kutu mavi"&gt;</code> ifadesi ne anlama gelir?', 'Elemana iki ayrı class verilmiştir', ['Elemanın class adı "kutu mavi"dir', 'Hata vardır', 'Eleman önce kutu sonra mavi olur ve biri silinir'], 'Class değerleri boşlukla ayrılarak birden fazla verilebilir.');
+    mc('yer', 2, 'Sayfadaki bütün <code>h1</code> etiketlerini tek yerden aynı biçime getirmek için hangisi en uygundur?', 'Sayfa içi style etiketi', ['Her h1’e ayrı style özniteliği', 'h1’leri tek tek resim yapmak', 'HTML’de yorum satırı kullanmak'], 'Tek yerden yönetmek için <code>&lt;style&gt;</code> veya dış CSS dosyası kullanılır.');
+    mc('yer', 2, 'Yalnızca tek bir paragrafın rengini değiştirmek için en kısa yol hangisidir?', 'Satır içi style', ['Dış CSS dosyası oluşturmak', 'Sayfayı yeniden yazmak', 'HTML yorumu eklemek'], 'Tek eleman için <code>&lt;p style="color:red;"&gt;</code> yeterlidir.');
+    mc('sec', 2, '<code>h1, h2 { color:green; }</code> kodu ne yapar?', 'h1 ve h2 başlıklarının yazısını yeşil yapar', ['Sadece h1’i yeşil yapar', 'h1’in içindeki h2’yi yeşil yapar', 'Hata verir'], 'Virgül, birden fazla seçiciyi birlikte seçer.');
+    mc('sec', 2, '<code>a:hover { background-color:#f00; }</code> kodu ne yapar?', 'Fare bağlantının üzerine gelince arka planını kırmızı yapar', ['Bağlantının yazısını kırmızı yapar', 'Bağlantıya tıklayınca sayfayı kapatır', 'Her zaman bağlantıyı kırmızı yapar'], '<code>:hover</code> fare üzerindeyken, <code>background-color</code> arka planı, <code>#f00</code> kırmızıyı verir.');
+    mc('hiza', 2, 'Bir paragrafta satır sonlarının sağ ve sol kenarda düzgün (iki yana yaslı) görünmesi için hangisi yazılır?', 'text-align:justify;', ['text-align:center;', 'text-align:both;', 'float:justify;'], '<code>justify</code> metni iki yana yaslar.');
+    tf('padding', 2, 'Bir elemana arka plan rengi verildiğinde padding alanı da bu renkle boyanır.', true, 'Padding eleman içindedir, arka plan içinden başlar.');
+    tf('margin', 2, 'Margin alanı elemanın arka plan rengiyle boyanır.', false, 'Margin eleman dışıdır, arka plan rengi ile boyanmaz.');
+    mc('boyut', 2, '<code>width:50%;</code> ifadesindeki yüzde neye göre hesaplanır?', 'Elemanın içinde bulunduğu kutunun genişliğine göre', ['Ekran yüksekliğine göre', 'Sayfadaki yazı sayısına göre', 'Resim boyutuna göre'], 'Yüzde değeri üst elemanın genişliğine göredir.');
+    mc('yazim', 2, 'Aşağıdaki kodda hata hangisidir?', 'Özellik ile değer arasında = kullanılmış', ['Süslü parantez kullanılmış', 'Seçici p yazılmış', 'Değer red yazılmış'], 'CSS’te <code>:</code> kullanılır, <code>=</code> kullanılmaz.', 'p {\n  color=red;\n}');
+    mc('yazim', 2, 'Aşağıdaki kodda hata hangisidir?', 'Birinci satırın sonunda ; eksik', ['Sonda } eksik', 'Seçici hatalı', 'Renk adı hatalı'], 'Her bildirim ; ile bitmelidir (sonuncuda zorunlu değil ama alışkanlık olarak yazılmalıdır).', 'p {\n  color:red\n  text-align:center;\n}');
+    mc('renk', 2, '<code>background-color:#0000ff;</code> hangi rengi verir?', 'Mavi', ['Kırmızı', 'Yeşil', 'Beyaz'], '<code>#rrggbb</code>: son iki hane mavi miktarıdır.');
+    tf('yer', 2, '<code>&lt;p style="color:red; text-align:center;"&gt;</code> yazımında iki bildirim aynı style içinde yazılabilir.', true, 'Birden fazla bildirim <code>;</code> ile ayrılır.');
+    mc('hiza', 2, 'Aşağıdaki kod ne yapar?', 'Başlığı sağa yaslar', ['Başlığı ortalar', 'Başlığı gizler', 'Başlığı kırmızı yapar'], '<code>text-align:right</code> yazıyı sağa hizalar.', 'h1 {\n  text-align:right;\n}');
+    mc('border', 2, '<code>border:2px solid green;</code> kodundaki üç bölüm sırasıyla nedir?', 'Kalınlık, çizgi türü, renk', ['Renk, kalınlık, tür', 'Tür, renk, kalınlık', 'Köşe, renk, kalınlık'], 'Alışılmış sıra: kalınlık, tür, renk.');
+    mc('float', 2, 'Aşağıdaki kodda resim ne yapar?', 'Resim sağa yaslanır, yazı soluna akar', ['Resim sola yaslanır', 'Resim silinir', 'Resim ortalanır'], '<code>float:right</code> sağa yaslar.', 'img {\n  float:right;\n  width:200px;\n}');
+    mc('arka', 2, 'Aşağıdaki kodun sonucunda kutu nasıl görünür?', 'Mavi arka planlı, yazısı beyaz', ['Beyaz arka planlı, yazısı mavi', 'Tamamen mavi, yazı görünmez', 'Sadece kenarlığı mavi'], '<code>background-color</code> arka planı, <code>color</code> yazıyı belirler.', '.kutu {\n  background-color:blue;\n  color:white;\n}');
+    tf('yazim', 2, '<code>p { Color:RED; }</code> yazımı çalışır, çünkü CSS özellik ve renk adlarında büyük-küçük harf farkı yapmaz.', true, 'Özellik adları ve renk adları büyük-küçük harfe duyarsızdır, ama küçük harf yazmak iyi alışkanlıktır. Class ve id adları ise duyarlıdır.');
+    tf('sinif', 2, 'CSS’te <code>.Kutu</code> ile <code>.kutu</code> aynı class’tır.', false, 'Class ve id adlarında büyük-küçük harf önemlidir.');
+    mc('padding', 2, '<code>padding-top</code> ve <code>margin-top</code> arasındaki fark nedir?', 'padding-top kutunun içinde, margin-top kutunun dışında boşluk verir', ['İkisi aynıdır', 'padding-top yazıyı büyütür', 'margin-top kenarlığın rengini değiştirir'], 'Padding iç, margin dış boşluktur.');
+
+    /* ===== ZOR ===== */
+    mc('sec', 3, 'Aynı <code>p</code> elemanına aşağıdaki iki kural uygulanıyor. Yazı hangi renk olur?', 'Mavi', ['Kırmızı', 'Siyah', 'Hata verir'], 'Aynı öncelikteki kurallarda sonra yazılan geçerlidir.', 'p { color:red; }\np { color:blue; }');
+    mc('sinif', 3, '<code>&lt;p id="a" class="b"&gt;</code> elemanına aşağıdaki kurallar uygulanırsa yazı hangi renk olur?', 'Mavi', ['Kırmızı', 'Siyah', 'İki renk karışır'], 'Id seçicisi class seçicisinden daha güçlüdür; sıra önemli değildir.', '#a { color:blue; }\n.b { color:red; }');
+    mc('yer', 3, 'Bir <code>h1</code> hem <code>&lt;style&gt;</code> içinde <code>color:red</code> hem de satır içi <code>style="color:blue"</code> ile tanımlandı. Hangi renk görünür?', 'Mavi (satır içi daha güçlüdür)', ['Kırmızı (style etiketi daha güçlüdür)', 'Siyah', 'İkisi karışır'], 'Öncelik: satır içi &gt; id &gt; class &gt; etiket seçicisi.');
+    mc('sec', 3, 'Aşağıdakilerden hangisi doğru öncelik sırasıdır? (Güçlüden zayıfa)', 'Satır içi, id, class, etiket', ['Etiket, class, id, satır içi', 'Class, id, etiket, satır içi', 'id, satır içi, etiket, class'], 'En özele giden en güçlüdür.');
+    mc('padding', 3, '<code>padding:10px 20px 30px;</code> yazılırsa sol iç boşluk kaç piksel olur?', '20px', ['10px', '30px', '0px'], 'Üç değerde: üst, sağ-sol, alt. Yani sol de 20px.');
+    mc('margin', 3, '<code>margin:10px 20px 30px 40px;</code> yazılırsa sol dış boşluk kaç piksel olur?', '40px', ['10px', '20px', '30px'], 'Sıra: üst, sağ, alt, sol. Sol 40px.');
+    mc('margin', 3, 'Genişliği verilmiş bir blok kutuyu sayfada yatay ortalamak için hangisi kullanılır?', 'margin:0 auto;', ['text-align:auto;', 'float:center;', 'padding:auto 0;'], 'Üst-alt 0, sağ-sol auto: kutu ortalanır. Genişlik verilmiş olmalıdır.');
+    mc('radius', 3, 'Aşağıdaki kodla hangi köşeler yuvarlak olur?', 'Sol üst ve sağ alt', ['Sol alt ve sağ üst', 'Dört köşe', 'Sadece sağ üst'], '<code>border-radius:20px 0;</code> iki değerde: sol-üst &amp; sağ-alt = ilk, sağ-üst &amp; sol-alt = ikinci.', 'div {\n  border-radius:20px 0;\n}');
+    mc('radius', 3, 'Hem sol üst hem sağ alt köşeyi 20px yuvarlatıp diğerlerini düz bırakan çözüm hangisidir?', 'border-top-left-radius:20px; border-bottom-right-radius:20px;', ['border-left-top-radius:20px; border-right-bottom-radius:20px;', 'border-radius:left-top 20px;', 'radius:20px 20px;'], 'Doğru adlar <code>border-top-left-radius</code> ve <code>border-bottom-right-radius</code>.');
+    mc('boyut', 3, '<code>box-sizing</code> verilmemiş bir kutuda <code>width:200px; padding:20px; border:5px solid black;</code> yazılırsa kutunun ekranda kapladığı toplam genişlik kaç pikseldir?', '250px', ['200px', '225px', '240px'], '200 + (20+20) + (5+5) = 250px. Padding ve border genişliğe eklenir.');
+    mc('float', 3, 'Float yapılmış çocuk elemanları olan kutunun yüksekliği 0 görünüyor. Aşağıdakilerden hangisi çözüm sağlar?', 'Kutuya overflow:hidden; vermek veya sona clear:both olan boş bir eleman koymak', ['Kutuya float:none vermek ve yazıyı silmek', 'Kutuya margin:auto vermek', 'Kutunun rengini değiştirmek'], 'Float eden elemanlar akıştan çıktığı için üst kutu çökebilir; <code>overflow:hidden</code> veya <code>clear:both</code> ile toparlanır.');
+    mc('float', 3, '<code>float:left</code> olan üç kutu ve altında <code>footer</code> var. Footer’a <code>clear:both</code> verildiğinde ne olur?', 'Footer üç kutunun altına iner', ['Footer silinir', 'Kutular alt alta dizilir', 'Kutular sağa geçer'], '<code>clear:both</code> iki yandaki float etkisini temizler.');
+    mc('sec', 3, '<code>h1.baslik { color:red; }</code> kodu neyi seçer?', 'class’ı baslik olan h1 elemanlarını', ['Tüm h1 ve tüm baslik class’lı elemanları', 'id’si baslik olan h1’i', 'h1’in içindeki baslik etiketini'], 'Etiketin hemen arkasına yazılan nokta, o etiketin class’ını seçer.');
+    mc('sec', 3, '<code>nav a { color:white; }</code> kodu neyi seçer?', 'nav içindeki a etiketlerini', ['Sadece nav’ı', 'nav ve a’yı birlikte', 'a’nın içindeki nav’ı'], 'Boşluk, “içindeki” anlamına gelir; virgül ise “ve” anlamına.');
+    mc('sec', 3, '<code>nav, a { color:white; }</code> kodu neyi seçer?', 'Hem nav’ı hem a etiketlerini', ['Sadece nav içindeki a’yı', 'Sadece a’yı', 'Hiçbirini'], 'Virgül ayrı ayrı seçer.');
+    mc('yazim', 3, 'Aşağıdaki kodda kaç tane hata vardır?', '3', ['1', '2', '4'], '1) <code>color red</code>: iki nokta yok, 2) <code>background-colour</code> yanlış yazılmış, 3) <code>}</code> yerine <code>)</code> kapatılmış.', '.kutu {\n  color red;\n  background-colour:blue;\n)');
+    mc('yazim', 3, 'Hangisi geçerli bir CSS özelliği DEĞİLDİR?', 'text-align:centre;', ['text-align:center;', 'border-bottom:1px solid red;', 'margin-block:5px;'], 'Değer <code>centre</code> değil <code>center</code> olmalıdır.');
+    mc('border', 3, 'Aşağıdaki kodda kutuda kaç kenarda çizgi görünür?', '2 (üst ve alt)', ['1', '3', '4'], 'Yalnızca <code>border-top</code> ve <code>border-bottom</code> verilmiş.', '.kutu {\n  border-top:2px solid red;\n  border-bottom:2px solid red;\n}');
+    mc('border', 3, '<code>border:3px solid red; border-left:none;</code> yazılırsa ne olur?', 'Sol kenar dışındaki üç kenarda çizgi görünür', ['Dört kenarda da çizgi görünür', 'Hiç çizgi görünmez', 'Sadece sol kenarda çizgi görünür'], 'Sonra yazılan <code>border-left:none</code> sol çizgiyi kaldırır.');
+    mc('hiza', 3, '<code>text-align:center;</code> özelliği hangi elemanı ortalar?', 'Elemanın içindeki yazıyı ve satır içi içeriği', ['Elemanın kendisini sayfada ortalar', 'Elemanın dışındaki boşluğu', 'Sadece resmi'], 'Kutuyu ortalamak için <code>margin:0 auto</code> kullanılır.');
+    mc('sec', 3, '<code>a:hover { }</code> içine yazılan kural ne zaman geçerli olur?', 'Yalnızca fare bağlantının üzerindeyken', ['Sayfa açıldığında kalıcı olarak', 'Bağlantıya tıklayıp bıraktıktan sonra sonsuza dek', 'Fare sayfanın herhangi bir yerindeyken'], 'Fare üzerinden çekilince eski görünüm geri gelir.');
+    mc('yer', 3, 'Dış bir CSS dosyasını sayfaya bağlamak için hangi etiket kullanılır?', '<link rel="stylesheet" href="stil.css">', ['<style src="stil.css">', '<css href="stil.css">', '<script href="stil.css">'], '<code>&lt;link&gt;</code> etiketi <code>&lt;head&gt;</code> içine yazılır.');
+    tf('sinif', 3, 'Bir elemana hem id hem de class verilebilir.', true, 'Evet: <code>&lt;div id="ust" class="kutu"&gt;</code> geçerlidir.');
+    tf('float', 3, '<code>float:left</code> verilen eleman, normal akışın dışına çıkar ve sonraki yazı onun yanından akar.', true, 'Float elemanlar akıştan çıkıp yaslanır.');
+    tf('hiza', 3, '<code>text-align:justify</code> kullanıldığında paragrafın son satırı da iki yana yaslanır.', false, 'Son satır genellikle iki yana yaslanmaz, sola yaslı kalır.');
+    tf('margin', 3, '<code>margin-inline:auto</code> ile genişliği verilmiş bir blok kutu yatay ortalanabilir.', true, '<code>margin:0 auto</code> ile aynı etkiyi verir.');
+    tf('yazim', 3, '<code>p { color:red; ; }</code> gibi fazladan bir ; koymak sayfayı bozar.', false, 'Boş bildirimler yok sayılır, ama temiz yazmak gerekir.');
+
+    /* ===== YAZMA SORULARI (sabit) ===== */
+    ty('border', 1, 'Aşağıdaki <code>div</code> için 2 piksel kalınlığında yeşil, tek çizgili (düz) border ekleyen CSS satırını yazınız.', R(null, 'border:2px solid green'), 'Kalınlık, tür, renk: <code>border:2px solid green;</code>', '<div class="kutu">Merhaba</div>');
+    ty('border', 2, 'Aşağıdaki HTML’deki <code>kutu</code> class’ına 3px kalınlığında kırmızı kesik çizgili kenarlık veren CSS kodunu yazınız.', R('.kutu', 'border:3px dashed red'), 'Class seçicisi nokta ile başlar.', '<div class="kutu">Merhaba</div>');
+    ty('sinif', 2, 'Aşağıdaki HTML’deki <code>id="ust"</code> kutusunun arka planını sarı yapan CSS kodunu yazınız.', R('#ust', 'background-color:yellow'), 'Id seçicisi # ile başlar.', '<div id="ust">Başlık</div>');
+    ty('yer', 2, 'Aşağıdaki paragrafın yazı rengini satır içi CSS ile mavi yapınız. Etiketin tamamını yazınız.', R('@style', 'color:blue', ''), 'Satır içi: <code>style="color:blue;"</code> yazılır.', '<p>Merhaba dünya</p>');
+    ty('hiza', 1, 'Tüm <code>h1</code> başlıklarını ortalayan CSS kodunu yazınız.', R('h1', 'text-align:center'), '<code>h1 { text-align:center; }</code>');
+    ty('radius', 2, '<code>resim</code> class’lı kare bir görseli daire yapan CSS kodunu yazınız.', R('.resim', 'border-radius:50%'), '<code>border-radius:50%</code> daire yapar.', '<img class="resim" src="a.jpg">');
+    ty('float', 2, 'Sayfadaki <code>menu</code> class’lı kutuyu sola yaslayan CSS kodunu yazınız.', R('.menu', 'float:left'), '<code>.menu { float:left; }</code>', '<div class="menu">…</div>');
+    ty('float', 2, '<code>footer</code> etiketinin float’lı kutuların altına inmesini sağlayan CSS kodunu yazınız.', R('footer', 'clear:both'), '<code>footer { clear:both; }</code>');
+    ty('margin', 3, 'Tüm <code>p</code> etiketlerine üstten ve alttan 10px, soldan ve sağdan 20px dış boşluk veren CSS kodunu margin-block ve margin-inline kullanarak yazınız.', [R('p', 'margin-block:10px;margin-inline:20px'), R('p', 'margin-inline:20px;margin-block:10px')], '<code>margin-block</code> üst-alt, <code>margin-inline</code> sol-sağdır.');
+    ty('padding', 3, '<code>.kutu</code> class’ına üstten 5px, sağdan 10px, alttan 15px, soldan 20px iç boşluk veren CSS kodunu tek satırda (kısaltma ile) yazınız.', R('.kutu', 'padding:5px 10px 15px 20px'), 'Sıra: üst, sağ, alt, sol.');
+
+    /* ===== Rastgele üretilen yazma soruları ===== */
+    const COL = [['kırmızı', 'red'], ['mavi', 'blue'], ['yeşil', 'green'], ['sarı', 'yellow'], ['turuncu', 'orange'], ['mor', 'purple'], ['pembe', 'pink'], ['siyah', 'black']];
+    const ELS = ['h1', 'h2', 'p', 'div', 'a', 'footer', 'li', 'nav'];
+    const CLS = ['kutu', 'menu', 'baslik', 'resim', 'haber', 'yazi'];
+    const YON = [['üst', 'top'], ['alt', 'bottom'], ['sol', 'left'], ['sağ', 'right']];
+    const cap = x => x[0].toUpperCase() + x.slice(1);
+    const col = () => pick(COL), px = (a, b, s = 5) => (a + rnd(Math.floor((b - a) / s) + 1) * s);
+    const sec = () => {const c = rnd(2) ? pick(CLS) : null; return c ? {s: '.' + c, t: '<code>' + c + '</code> class’ına sahip elemanlar', h: `<div class="${c}">…</div>`} : {s: pick(ELS), t: null}};
+    const hedef = () => {const x = sec(); if (x.t) return x; const e = x.s; return {s: e, t: 'tüm <code>' + e + '</code> etiketleri', h: null}};
+    const gq = (t, l, q, exp, e, code) => ({type: 'ty', t, l, q, code, exp: [].concat(exp), e});
+    GEN.push(() => {const h = hedef(), c = col(); return gq('renk', 1, `${cap(h.t)} için yazı rengi <b>${c[0]}</b> olacak şekilde CSS kodunu yazınız.`, R(h.s, 'color:' + c[1]), 'Yazı rengi için <code>color</code> kullanılır.', h.h)});
+    GEN.push(() => {const h = hedef(), c = col(); return gq('arka', 1, `${cap(h.t)} için arka plan rengi <b>${c[0]}</b> olacak şekilde CSS kodunu yazınız.`, R(h.s, 'background-color:' + c[1]), 'Arka plan için <code>background-color</code>.', h.h)});
+    GEN.push(() => {const h = hedef(), w = px(100, 500), ht = px(50, 300); return gq('boyut', 2, `${cap(h.t)} için genişlik <b>${w} piksel</b>, yükseklik <b>${ht} piksel</b> verecek CSS kodunu yazınız.`, R(h.s, `width:${w}px;height:${ht}px`), '<code>width</code> ve <code>height</code>, değerin sonuna <code>px</code> yazılır.', h.h)});
+    GEN.push(() => {const m = pick([['ortalayan', 'center'], ['sağa yaslayan', 'right'], ['sola yaslayan', 'left'], ['iki yana yaslayan', 'justify']]); const h = hedef(); return gq('hiza', 1, `${cap(h.t)} için yazıyı ${m[0]} CSS kodunu yazınız.`, R(h.s, 'text-align:' + m[1]), '<code>text-align</code> değerleri: left, right, center, justify.', h.h)});
+    GEN.push(() => {const h = hedef(), pr = pick([['dış boşluk', 'margin'], ['iç boşluk', 'padding']]), y = pick(YON), n = px(5, 60); return gq(pr[1], 2, `${cap(h.t)} için yalnızca <b>${y[0]}</b> tarafa <b>${n}px</b> ${pr[0]} veren CSS kodunu yazınız. (Tek yön yazımıyla)`, R(h.s, `${pr[1]}-${y[1]}:${n}px`), `<code>${pr[1]}-${y[1]}</code> tek yöne boşluk verir.`, h.h)});
+    GEN.push(() => {
+      const h = hedef(), pr = pick([['dış boşluk', 'margin'], ['iç boşluk', 'padding']]), n = px(5, 50); const ix = rnd(2); const a = ix ? 'sol ve sağ' : 'üst ve alt', k = ix ? 'inline' : 'block', y = ix ? ['left', 'right'] : ['top', 'bottom'];
+      return gq(pr[1], 3, `${cap(h.t)} için <b>${a}</b> taraflara <b>${n}px</b> ${pr[0]} veren CSS kodunu <code>${pr[1]}-${k}</code> özelliğiyle yazınız.`, [R(h.s, `${pr[1]}-${k}:${n}px`), R(h.s, `${pr[1]}-${y[0]}:${n}px;${pr[1]}-${y[1]}:${n}px`)], `<code>${pr[1]}-${k}</code> ${a} yönü birlikte ayarlar.`, h.h)
+    });
+    GEN.push(() => {const h = hedef(), c = col(), n = px(1, 8, 1), t = pick([['düz (tek çizgili)', 'solid'], ['kesik', 'dashed'], ['noktalı', 'dotted']]); return gq('border', 2, `${cap(h.t)} için <b>${n} piksel</b> kalınlığında, <b>${c[0]}</b>, <b>${t[0]}</b> çizgi ekleyen CSS kodunu yazınız.`, R(h.s, `border:${n}px ${t[1]} ${c[1]}`), 'Kısaltma: kalınlık, tür, renk.', h.h)});
+    GEN.push(() => {const h = hedef(), y = pick(YON), c = col(), n = px(1, 6, 1); return gq('border', 3, `${cap(h.t)} için yalnızca <b>${y[0]}</b> kenara <b>${n}px</b> kalınlığında <b>${c[0]}</b> düz çizgi ekleyen CSS kodunu yazınız.`, R(h.s, `border-${y[1]}:${n}px solid ${c[1]}`), `<code>border-${y[1]}</code> tek kenarı ayarlar.`, h.h)});
+    GEN.push(() => {const h = hedef(), n = px(5, 40); return gq('radius', 1, `${cap(h.t)} için köşelerini <b>${n}px</b> yuvarlatan CSS kodunu yazınız.`, R(h.s, `border-radius:${n}px`), '<code>border-radius</code> köşeleri yuvarlar.', h.h)});
+    GEN.push(() => {const h = hedef(), dk = pick([['üst', 'top'], ['alt', 'bottom']]), yt = pick([['sol', 'left'], ['sağ', 'right']]), n = px(5, 40); return gq('radius', 3, `${cap(h.t)} için yalnızca <b>${dk[0]} ${yt[0]}</b> köşeyi <b>${n}px</b> yuvarlatan CSS kodunu yazınız.`, R(h.s, `border-${dk[1]}-${yt[1]}-radius:${n}px`), `Doğru ad: <code>border-${dk[1]}-${yt[1]}-radius</code> (önce dikey, sonra yatay yön).`, h.h)});
+    GEN.push(() => {const h = sec(), y = pick([['sola', 'left'], ['sağa', 'right']]); return gq('float', 2, `${cap(h.t || 'tüm <code>' + h.s + '</code> etiketleri')} için ${y[0]} yaslayan CSS kodunu yazınız.`.replace('elemanlara', 'elemanları').replace('etiketlerine', 'etiketlerini'), R(h.s, 'float:' + y[1]), '<code>float:left</code> veya <code>float:right</code>.', h.h)});
+    GEN.push(() => {const e = pick(ELS), a = col(), b = col(); return gq('yer', 2, `Aşağıdaki etikete <b>satır içi CSS</b> ile arka plan rengi <b>${a[0]}</b>, yazı rengi <b>${b[0]}</b> veriniz. Etiketi yazmanıza gerek yok, yalnızca style özniteliğini yazınız.`, R('@style', `background-color:${a[1]};color:${b[1]}`), 'Satır içi CSS: <code>style="özellik:değer; özellik:değer;"</code>', '<' + e + '>Merhaba</' + e + '>')});
+    GEN.push(() => {const e = pick(['a', 'li', 'nav a']), a = col(); return gq('sec', 3, `Fare <code>${e}</code> üzerine geldiğinde arka planı <b>${a[0]}</b> yapan CSS kodunu yazınız.`, R(e + ':hover', 'background-color:' + a[1]), '<code>:hover</code> seçicinin hemen arkasına, boşluksuz yazılır.')});
+    GEN.push(() => {const h = hedef(), a = col(), b = col(), n = px(5, 25), m = px(5, 30); return gq('margin', 3, `${cap(h.t)} için yazı rengi <b>${a[0]}</b>, arka plan rengi <b>${b[0]}</b>, üst ve alta <b>${n}px</b>, sola <b>${m}px</b> dış boşluk (margin) veren CSS kodunu yazınız.`.replace('elemanlara', 'elemanlara').replace('etiketlerine', 'etiketlerine'), [R(h.s, `color:${a[1]};background-color:${b[1]};margin-top:${n}px;margin-bottom:${n}px;margin-left:${m}px`), R(h.s, `color:${a[1]};background-color:${b[1]};margin-block:${n}px;margin-left:${m}px`)], 'Bir kuralın içinde birden fazla bildirim <code>;</code> ile ayrılarak yazılır.', h.h)});
+    GEN.push(() => {const id = pick(['ust', 'alt', 'menu', 'ana']), a = col(), n = px(100, 400); return gq('sinif', 2, `HTML’deki <code>id="${id}"</code> olan elemanın arka planını <b>${a[0]}</b>, genişliğini <b>${n}px</b> yapan CSS kodunu yazınız.`, R('#' + id, `background-color:${a[1]};width:${n}px`), 'Id seçicisi <code>#</code> ile başlar.', `<div id="${id}">…</div>`)});
+
+    /* ===== Resimli sorular: resim, sayfada gerçek CSS ile çizilir ===== */
+    const vq = (t, l, q, img, ok, wr, e) => ({type: 'mc', t, l, q, img, o: [ok, ...wr], e});
+    const PAS = ['#ffe8a3', '#cdeccf', '#cfe1ff', '#ffd6e0'];
+    const LOREM = 'Barış Manço, Anadolu rock müziğinin en sevilen isimlerinden biridir. Şarkılarını bugün de çocuklar ve büyükler dinliyor.';
+    /* 1) Resimde hangi özellikler kullanılmış? (çoklu seçim) */
+    GEN.push(() => {
+      const u = {bg: true, color: rnd(2), border: rnd(2), radius: rnd(2), align: rnd(2), pad: rnd(4) > 0};
+      if (u.radius && !u.border && rnd(2)) u.border = 1;
+      const st = ['background-color:' + pick(PAS)];
+      if (u.color) st.push('color:' + pick(['#b4232a', '#0b3d91', '#1b5e20']));
+      if (u.border) st.push('border:' + pick(['3px solid #222', '4px dashed #333', '2px solid #b4232a']));
+      if (u.radius) st.push('border-radius:' + pick([10, 16, 24]) + 'px');
+      if (u.align) st.push('text-align:' + pick(['center', 'right']));
+      if (u.pad) st.push('padding:' + pick([14, 20]) + 'px');
+      const img = `<div style="${st.join(';')};width:75%;font:15px/1.5 Georgia,serif">CSS öğreniyorum!<br>Kutu, yazı ve renkler.</div>`;
+      const names = [['background-color', 'bg'], ['color', 'color'], ['border', 'border'], ['border-radius', 'radius'], ['text-align', 'align'], ['padding', 'pad'], ['float', null], ['clear', null]];
+      return {
+        type: 'ms', t: 'border', l: 3, q: 'Resimdeki kutuda aşağıdaki özelliklerden <b>hangileri</b> kullanılmıştır? (Birden fazla seçenek işaretleyin)', img,
+        o: names.map(n => n[0]), ok: names.map((n, i) => n[1] && u[n[1]] ? i : -1).filter(i => i >= 0),
+        e: 'Kutunun biçimini veren özellikler: ' + names.filter(n => n[1] && u[n[1]]).map(n => '<code>' + n[0] + '</code>').join(', ') + '.'
+      };
+    });
+    /* 2) Kutu modeli: harfle işaretlenmiş alan */
+    GEN.push(() => {
+      const chip = (c, x) => `<i style="position:absolute;${x};width:20px;height:20px;border-radius:50%;background:#14213d;color:#fff;font:700 12px/20px sans-serif;text-align:center;font-style:normal">${c}</i>`;
+      const img = `<div style="position:relative;background:#f1f1f1;border:1px dashed #888;padding:26px;width:min(100%,330px);margin:auto">${chip('A', 'top:3px;left:3px')}
+  <div style="position:relative;background:#2457d6;padding:26px">${chip('B', 'top:3px;left:3px')}
+   <div style="position:relative;background:#ffe9a8;padding:26px">${chip('C', 'top:3px;left:3px')}
+    <div style="position:relative;background:#cfe1ff;padding:14px;text-align:center;font:600 13px sans-serif">${chip('D', 'top:-1px;left:-1px;display:none')}içerik (D)</div></div></div></div>`;
+      const info = {A: ['margin (dış boşluk)'], B: ['border (kenarlık)'], C: ['padding (iç boşluk)'], D: ['width / height (içerik boyutu)']};
+      const k = pick(['A', 'B', 'C', 'D']); const all = ['margin (dış boşluk)', 'border (kenarlık)', 'padding (iç boşluk)', 'width / height (içerik boyutu)'];
+      return vq('padding', 2, `Resimde <b>${k}</b> ile gösterilen alan hangi CSS özelliğiyle ayarlanır?`, img, info[k][0], all.filter(x => x !== info[k][0]), 'Dıştan içe: margin (dış boşluk, gri), border (kenarlık, mavi), padding (iç boşluk, sarı), içerik (açık mavi).');
+    });
+    /* 3) Resimdeki görünüm hangi kodla elde edilir? */
+    const MINI = [
+      {h: '<div style="background:#2457d6;color:#fff;border-radius:18px;padding:14px;width:70%;font:14px sans-serif">Köşeleri yuvarlak kutu</div>', a: 'border-radius:18px;', w: ['border:18px solid blue;', 'padding:18px;', 'float:left;'], l: 1},
+      {h: '<div style="border:3px dashed #c0392b;padding:12px;width:70%;font:14px sans-serif">Kesik çizgili kenarlık</div>', a: 'border:3px dashed red;', w: ['border:3px dotted red;', 'border-radius:3px;', 'background-color:red;'], l: 1},
+      {h: '<div style="font:14px/1.6 Georgia,serif;text-align:center;background:#f6f6f6;padding:8px">Ortalanmış yazı<br>ikinci satır</div>', a: 'text-align:center;', w: ['text-align:justify;', 'margin:0 auto;', 'float:center;'], l: 1},
+      {h: '<div style="font:14px/1.6 Georgia,serif;text-align:right;background:#f6f6f6;padding:8px">Sağa yaslı yazı<br>ikinci satır</div>', a: 'text-align:right;', w: ['float:right;', 'text-align:left;', 'margin-left:auto;'], l: 1},
+      {h: '<div style="font:13px/1.5 Georgia,serif;overflow:hidden"><div style="float:left;width:70px;height:70px;background:#e8742c;margin:0 10px 4px 0;color:#fff;font:12px/70px sans-serif;text-align:center">resim</div>' + LOREM + '</div>', a: 'float:left;', w: ['float:right;', 'clear:left;', 'text-align:left;'], l: 1},
+      {h: '<div style="font:13px/1.5 Georgia,serif;overflow:hidden"><div style="float:right;width:70px;height:70px;background:#5bb5a2;margin:0 0 4px 10px;color:#fff;font:12px/70px sans-serif;text-align:center">resim</div>' + LOREM + '</div>', a: 'float:right;', w: ['float:left;', 'text-align:right;', 'clear:right;'], l: 1},
+      {h: '<div style="font:13px/1.5 Georgia,serif;text-align:justify;width:250px;background:#f6f6f6;padding:6px">' + LOREM + ' Her satır sağdan ve soldan düzgün biter.</div>', a: 'text-align:justify;', w: ['text-align:center;', 'text-align:left;', 'margin:auto;'], l: 2},
+      {h: '<div style="background:#d9487a;color:#fff;width:150px;padding:12px;margin:0 auto;font:14px sans-serif;text-align:center">ortadaki kutu</div>', a: 'width:150px; margin:0 auto;', w: ['width:150px; text-align:center;', 'width:150px; float:center;', 'width:150px; padding:auto;'], l: 3, e: 'Kutuyu sayfada yatay ortalamak için genişlik verilir ve <code>margin:0 auto;</code> yazılır. <code>text-align:center</code> kutunun içindeki yazıyı ortalar.'},
+      {h: '<div style="font:13px/1.5 sans-serif"><div style="overflow:hidden"><div style="float:left;width:30%;height:44px;background:#f2a93b"></div><div style="float:left;width:30%;height:44px;background:#e8742c"></div></div><div style="clear:both;background:#222;color:#fff;padding:6px;text-align:center">footer</div></div>', a: 'clear:both;', w: ['float:left;', 'text-align:clear;', 'margin:both;'], l: 2, e: 'Footer, float’lı kutuların altında kalmak için <code>clear:both</code> kullanır.'},
+    ];
+    const topicOf = a => a.startsWith('border-radius') ? 'radius' : a.startsWith('border') ? 'border' : a.startsWith('text-align') ? 'hiza' : a.startsWith('width') ? 'margin' : 'float';
+    GEN.push(() => {const m = pick(MINI); return vq(topicOf(m.a), m.l, 'Resimdeki görünümü elde etmek için aşağıdaki CSS satırlarından hangisi kullanılmıştır?', m.h, m.a, m.w, m.e || 'Görünümü oluşturan kod: <code>' + m.a + '</code>');});
+    /* 4) Köşe / kenar işaretli resim */
+    GEN.push(() => {
+      const c = pick([['top', 'left', 'sol üst'], ['top', 'right', 'sağ üst'], ['bottom', 'left', 'sol alt'], ['bottom', 'right', 'sağ alt']]);
+      const pos = {'top': 'top:-6px', 'bottom': 'bottom:-6px', 'left': 'left:-6px', 'right': 'right:-6px'};
+      const img = `<div style="position:relative;background:#cfe1ff;border:3px solid #14213d;width:200px;height:110px;margin:12px auto;border-${c[0]}-${c[1]}-radius:40px"><i style="position:absolute;${pos[c[0]]};${pos[c[1]]};width:20px;height:20px;border-radius:50%;background:#e03131"></i></div>`;
+      const name = `border-${c[0]}-${c[1]}-radius`;
+      const ws = ['top-left', 'top-right', 'bottom-left', 'bottom-right'].filter(x => x !== c[0] + '-' + c[1]).map(x => `border-${x}-radius`);
+      return vq('radius', 3, 'Resimde kırmızı noktayla gösterilen köşeyi yuvarlatan CSS özelliği hangisidir?', img, name, ws.concat(['border-radius-' + c[0] + '-' + c[1]]).slice(0, 3), 'Gösterilen köşe: ' + c[2] + '. Yazım: <code>border-dikeyYön-yatayYön-radius</code>, yani <code>' + name + '</code>.');
+    });
+    GEN.push(() => {
+      const y = pick(YON), sd = {top: 'border-top', bottom: 'border-bottom', left: 'border-left', right: 'border-right'};
+      const img = `<div style="background:#f6f6f6;width:210px;height:100px;margin:10px auto;border:0;${sd[y[1]]}:8px solid #e03131;font:13px sans-serif;text-align:center;line-height:100px">kutu</div>`;
+      return vq('border', 2, 'Resimdeki kutunun kırmızı çizgisi aşağıdaki CSS satırlarından hangisiyle çizilmiştir?', img, `border-${y[1]}:8px solid red;`, YON.filter(z => z[1] !== y[1]).map(z => `border-${z[1]}:8px solid red;`).concat(['border:8px solid red;']).slice(0, 3), 'Çizgi ' + y[0] + ' kenardadır: <code>border-' + y[1] + '</code>. <code>border</code> dört kenarı birden çizer.');
+    });
+    /* 5) Sayfa düzeni: sağdaki kenar kutusu */
+    GEN.push(() => {
+      const z = pick([['sağdaki (turuncu) kutuyu', 'float:right;', ['float:left;', 'clear:right;', 'text-align:right;']], ['soldaki (mavi) kutuyu', 'float:left;', ['float:right;', 'clear:left;', 'text-align:left;']]]);
+      const img = `<div style="font:12px sans-serif;overflow:hidden;border:1px solid #bbb"><div style="background:#222;color:#fff;padding:8px;text-align:center">header</div><div style="overflow:hidden;padding:6px"><div style="float:left;width:58%;height:80px;background:#8fb8ff">main</div><div style="float:right;width:36%;height:80px;background:#ffb27a">aside</div></div><div style="clear:both;background:#222;color:#fff;padding:6px;text-align:center">footer</div></div>`;
+      const side = z[1] === 'float:right;' ? 'aside' : 'main';
+      return vq('float', 2, `Resimdeki sayfa düzeninde ${z[0]} (${side}) kendi tarafına yaslayan özellik hangisidir?`, img, z[1], z[2], '<code>float:left</code> sola, <code>float:right</code> sağa yaslar. Footer’ın altta kalması için <code>clear:both</code> gerekir.');
+    });
+
+    /* ===== Sınav motoru ===== */
+    const app = document.getElementById('app');
+    const LV = {1: 'Kolay', 2: 'Orta', 3: 'Zor'};
+    let cfg = {level: 'mix', n: 20, topics: Object.keys(KONU)}, run = null;
+    const store = {get() {try {return JSON.parse(localStorage.getItem('cssSinavSeen') || '[]')} catch (e) {return []} }, set(v) {try {localStorage.setItem('cssSinavSeen', JSON.stringify(v.slice(-150)))} catch (e) { } } };
+    const hash = s => {let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return h};
+    const qkey = q => hash(q.type + q.q + (q.code || '') + (q.img || '').slice(0, 80) + (q.exp ? q.exp[0].show : ''));
+
+    function buildQuiz() {
+      const seen = new Set(store.get());
+      const tp = new Set(cfg.topics), lv = cfg.level === 'mix' ? [1, 2, 3] : [+cfg.level];
+      let pool = BANK.map(q => ({...q}));
+      const gen = []; for (let i = 0; i < 90; i++) {try {gen.push(pick(GEN)())} catch (e) { } }
+      const tyg = gen.filter(q => q.type === 'ty').slice(0, 45); pool = pool.concat(gen.filter(q => q.type !== 'ty'), tyg);
+      const uniq = new Map(); pool.forEach(q => {const k = q.q + '|' + (q.code || ''); if (!uniq.has(k)) uniq.set(k, q)});
+      pool = [...uniq.values()].filter(q => tp.has(q.t));
+      const order = a => shuf(a).sort((x, y) => (seen.has(qkey(x)) ? 1 : 0) - (seen.has(qkey(y)) ? 1 : 0));
+      const by = l => order(pool.filter(q => q.l === l));
+      const n = cfg.n; let want;
+      if (cfg.level === 'mix') {want = {1: Math.round(n * .3), 2: Math.round(n * .45)}; want[3] = n - want[1] - want[2];}
+      else want = {[cfg.level]: n};
+      let out = [];
+      lv.forEach(l => {out = out.concat(by(l).slice(0, want[l]))});
+      if (out.length < n) {const have = new Set(out); out = out.concat(order(pool.filter(q => !have.has(q))).slice(0, n - out.length));}
+      out = shuf(out).slice(0, n);
+      return out.map(q => {
+        if (q.type === 'mc') {const ord = shuf(q.o.map((_, i) => i)); return {...q, ord, okIdx: ord.indexOf(0)}}
+        if (q.type === 'tf') return {...q, ord: [0, 1], okIdx: q.ok};
+        if (q.type === 'ms') {const ord = q.o.map((_, i) => i); return {...q, ord, okSet: new Set(q.ok)}}
+        return q;
+      });
+    }
+    function start() {
+      const qs = buildQuiz(); store.set(store.get().concat(qs.map(qkey)));
+      run = {qs, i: 0, res: [], checked: false}; renderQ(); window.scrollTo(0, 0);
+    }
+    /* ---------- Başlangıç ekranı ---------- */
+    function renderStart() {
+      const chip = (type, name, val, label, on) => `<label class="chip"><input type="${type}" name="${name}" value="${val}" ${on ? 'checked' : ''}>${label}</label>`;
+      app.innerHTML = `<div class="top"><div class="brand">CSS <mark>Sınavı</mark></div><div class="sub">${BANK.length}+ hazır soru, sınırsız rastgele üretim</div></div>
+  <div class="card"><h2>Sınavı hazırla</h2>
+  <p class="sub" style="margin:0">Her başlatışta sorular, seçenek sıraları ve sayılar yeniden seçilir. Resimli, kod okuma ve kod yazma soruları vardır.</p>
+  <div class="lbl">Zorluk</div><div class="row">${[['mix', 'Karışık (kolay + orta + zor)'], [1, 'Kolay'], [2, 'Orta'], [3, 'Zor']].map(x => chip('radio', 'lv', x[0], x[1], String(cfg.level) === String(x[0]))).join('')}</div>
+  <div class="lbl">Soru sayısı</div><div class="row">${[10, 20, 30, 40, 60].map(x => chip('radio', 'n', x, x + ' soru', cfg.n === x)).join('')}</div>
+  <div class="lbl">Konular</div><div class="row">${Object.entries(KONU).map(([k, v]) => chip('checkbox', 'tp', k, v, cfg.topics.includes(k))).join('')}</div>
+  <button class="btn big" id="go">Sınavı başlat</button></div>`;
+      app.querySelectorAll('input[name=lv]').forEach(i => i.onchange = () => cfg.level = i.value);
+      app.querySelectorAll('input[name=n]').forEach(i => i.onchange = () => cfg.n = +i.value);
+      app.querySelectorAll('input[name=tp]').forEach(i => i.onchange = () => {cfg.topics = [...app.querySelectorAll('input[name=tp]:checked')].map(x => x.value); document.getElementById('go').disabled = !cfg.topics.length});
+      document.getElementById('go').onclick = start;
+    }
+    /* ---------- Soru ekranı ---------- */
+    function renderQ() {
+      const q = run.qs[run.i]; run.checked = false;
+      let inp = '';
+      if (q.type === 'mc' || q.type === 'tf') inp = '<div class="opts">' + q.ord.map((o, k) => `<label class="opt"><input type="radio" name="a" value="${k}"><span>${esc(q.o[o])}</span></label>`).join('') + '</div>';
+      else if (q.type === 'ms') inp = '<div class="opts">' + q.o.map((o, k) => `<label class="opt"><input type="checkbox" name="a" value="${k}"><span><code>${esc(o)}</code></span></label>`).join('') + '</div>';
+      else inp = '<textarea id="ta" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="CSS kodunuzu buraya yazın"></textarea>';
+      app.innerHTML = `<div class="top"><div class="brand">CSS <mark>Sınavı</mark></div><div class="sub">${run.i + 1} / ${run.qs.length}</div></div>
+  <div class="bar"><i style="width:${run.i / run.qs.length * 100}%"></i></div>
+  <div class="card"><div class="meta"><span class="tag l${q.l}">${LV[q.l]}</span><span class="tag">${KONU[q.t]}</span>${q.type === 'ms' ? '<span class="tag">Çoklu seçim</span>' : ''}${q.type === 'ty' ? '<span class="tag">Kod yazma</span>' : ''}</div>
+  <p class="q">${q.q}</p>${q.code ? `<pre class="kod">${esc(q.code)}</pre>` : ''}${q.img ? `<div class="gorsel"><span class="etk">RESİM</span>${q.img}</div>` : ''}
+  ${inp}<div id="fb"></div>
+  <div class="actions"><button class="btn ghost" id="quit">Sınavı bırak</button><button class="btn" id="chk" disabled>Kontrol et</button></div></div>`;
+      const chk = document.getElementById('chk'), ta = document.getElementById('ta');
+      const ready = () => {chk.disabled = ta ? !ta.value.trim() : !app.querySelector('input[name=a]:checked')};
+      app.querySelectorAll('input[name=a]').forEach(i => i.onchange = () => {app.querySelectorAll('.opt').forEach(o => o.classList.toggle('sel', o.querySelector('input').checked)); ready()});
+      if (ta) {ta.oninput = ready; ta.onkeydown = e => {if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !chk.disabled) check()}; ta.focus({preventScroll: true})}
+      chk.onclick = check; document.getElementById('quit').onclick = () => {if (run.i > 0 || confirmQuit()) renderStart()};
+    }
+    const confirmQuit = () => true;
+    function check() {
+      const q = run.qs[run.i]; let ok = false, warn = '', given = '', right = '';
+      if (q.type === 'mc' || q.type === 'tf') {
+        const v = +app.querySelector('input[name=a]:checked').value; ok = v === q.okIdx; given = q.o[q.ord[v]]; right = q.o[q.ord[q.okIdx]];
+        app.querySelectorAll('.opt').forEach((o, k) => {o.querySelector('input').disabled = true; if (k === q.okIdx) o.classList.add('ok'); else if (k === v) o.classList.add('bad')});
+      } else if (q.type === 'ms') {
+        const got = new Set([...app.querySelectorAll('input[name=a]:checked')].map(x => +x.value));
+        ok = got.size === q.okSet.size && [...got].every(x => q.okSet.has(x)); given = [...got].map(x => q.o[x]).join(', '); right = [...q.okSet].map(x => q.o[x]).join(', ');
+        app.querySelectorAll('.opt').forEach((o, k) => {o.querySelector('input').disabled = true; const want = q.okSet.has(k), has = got.has(k); if (want) o.classList.add(has ? 'ok' : 'bad'); else if (has) o.classList.add('bad')});
+      } else {
+        const ta = document.getElementById('ta'); given = ta.value; const r = checkTy(given, q.exp); ok = r.ok; warn = r.warn || ''; right = q.exp[0].show; ta.readOnly = true;
+      }
+      run.res.push({q, ok, given, right}); run.checked = true;
+      const showRight = !ok && (q.type === 'ty' || q.type === 'ms');
+      document.getElementById('fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}"><b>${ok ? 'Doğru!' : 'Yanlış.'}</b>${warn ? warn + '<br>' : ''}${q.e || ''}${showRight ? `<pre>${esc(right)}</pre>` : ''}${ok && q.type === 'ty' && q.exp.length > 0 && false ? '' : ''}</div>`;
+      const chk = document.getElementById('chk'); chk.disabled = false; chk.textContent = run.i + 1 < run.qs.length ? 'Sonraki soru' : 'Sonucu gör'; chk.onclick = next; chk.focus({preventScroll: true});
+    }
+    function next() {run.i++; if (run.i < run.qs.length) {renderQ(); window.scrollTo(0, 0)} else renderEnd()}
+    /* ---------- Sonuç ---------- */
+    function renderEnd() {
+      const tot = run.res.length, ok = run.res.filter(r => r.ok).length, pc = Math.round(ok / tot * 100);
+      const msg = pc >= 90 ? 'Harika, bu konularda çok iyisin.' : pc >= 70 ? 'İyi gidiyorsun. Yanlışlarına bir daha bak.' : pc >= 50 ? 'Fena değil. Yanlış yaptığın konulara biraz daha çalış.' : 'Biraz daha tekrar gerekli. Konu anlatımına dön ve tekrar dene.';
+      const bt = {}; run.res.forEach(r => {const k = r.q.t; (bt[k] = bt[k] || [0, 0]); bt[k][1]++; if (r.ok) bt[k][0]++});
+      const bl = {}; run.res.forEach(r => {const k = r.q.l; (bl[k] = bl[k] || [0, 0]); bl[k][1]++; if (r.ok) bl[k][0]++});
+      const bar = (n, a) => `<div class="tb"><span>${n}</span><span class="t"><i style="width:${a[0] / a[1] * 100}%"></i></span><span>${a[0]}/${a[1]}</span></div>`;
+      const wrong = run.res.filter(r => !r.ok);
+      app.innerHTML = `<div class="top"><div class="brand">CSS <mark>Sınavı</mark></div><div class="sub">Sonuç</div></div>
+  <div class="card"><div class="sub">Doğru sayısı</div><div class="score">${ok} / ${tot}</div><div style="font-weight:600">%${pc}</div><p>${msg}</p>
+  <div class="lbl">Zorluğa göre</div>${[1, 2, 3].filter(l => bl[l]).map(l => bar(LV[l], bl[l])).join('')}
+  <div class="lbl">Konulara göre</div>${Object.keys(bt).map(k => bar(KONU[k], bt[k])).join('')}
+  <div class="row" style="margin-top:20px"><button class="btn" id="again">Yeni sınav (farklı sorular)</button><button class="btn ghost" id="set">Ayarları değiştir</button></div></div>
+  ${wrong.length ? `<div class="card" style="margin-top:16px"><h2>Yanlış yaptığın sorular (${wrong.length})</h2>${wrong.map((r, i) => `<div class="rev"><div class="meta"><span class="tag l${r.q.l}">${LV[r.q.l]}</span><span class="tag">${KONU[r.q.t]}</span></div><div>${r.q.q}</div>${r.q.code ? `<pre class="kod" style="margin-top:8px">${esc(r.q.code)}</pre>` : ''}${r.q.img ? `<div class="gorsel" style="margin-top:8px">${r.q.img}</div>` : ''}<div class="fb bad" style="margin-top:8px"><b>Senin cevabın</b><pre>${esc(r.given)}</pre><b style="margin-top:8px">Doğru cevap</b><pre>${esc(r.right)}</pre>${r.q.e || ''}</div></div>`).join('')}</div>` : ''}`;
+      document.getElementById('again').onclick = start; document.getElementById('set').onclick = renderStart; window.scrollTo(0, 0);
+    }
+    renderStart();
+
+  </script>
+
+</body>
+
+</html>
