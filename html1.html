@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Öğreniyoruz</title>
+</head>
+<style>
+    /*
+    1- sayfanıza bir arkaplan rengi verin?
+    2- Main ve aside genişlik vererek yan yana alınız? 70% main 30%aside olabilir,
+    yan yana almak için boyut verdikten sonra solda olana float:left; sağda olana ise float:right veriyoruz.
+    Sonra gelen etikete clear: both; dememiz gerekiyor. 
+    3- header etiketine; üst ve alttan 20px iç boşluk verip ortalatalım, 100px yükseklik verelim. Uygun şekilde yazılarımızı büyütelim. yan yana alalım. Dikeyde Ortalatalım.
+
+    4- nav etiketimize bir arkaplan rengi verelim., a etiketlerini istediğimiz gibi düzenleyelim. ve hover olayında yazı rengini değiştirelim.
+
+    5-footer 50 px yükseklik verelim adınmızı ve soyadımızı ekleyim. Ve ortalatalım. istediğimiz renkleri verelim.
+
+    6- h2 etiketlerini istediğimiz renklerde yapalım, üst alt 15px ve soldan 20px boşluk bırakalım. bir font seçelim.
+    7-paragrafların içindeki a etiketlerinin rengini değiştirelim paragrafa verdiğimiz renkle bir yapalım. yazı rengini paragrafla bir yapalım, altındaki çizgiyi kaldıralım. hover olunca sadece alt çizgi ekleyelim. text-decoration:underline; 
+    8-ekip clasımızı yanyana alalım. 10px iç boşluk verelim.,  
+    9-ilk ekip clasımızın olduğu dive bir id verelim ve bu id ye 3px solid istediğimiz bir renkte border ekleyelim ve sol alt ile sağ üst 20px yuvarlatalım.
+    10- ikinci ekip clasımızın olduğu dive bir id verelim ve bu id ye 3px solid istediğimiz bir renkte border ekleyelim ve sol üst ile sağ altı 20px yuvarlatalım.
+    11- paragraflarımıza hizalamayı justfy yapalım, line-height i yani satır yüksekliğini 1.5 yapalım. px değil dikkat edelim., yazı büyüklüğünü 20px yapalım.
+    
+    12 aside, 10px pading verelim, 
+    13 li etiketlerine istediğiniz özellikleri verin.
+    14- css clasımıza 25 px yazı büyüklüğü, yazı rengini farklı verelim.
+    15 resimlerimize 10px radius verelim
+    */
+</style>
+
+<body>
+    <header>
+
+        <h1>11-A</h1>
+        <p>CSS öğrenmeye çalışıyoruz ama biraz isteksisiz neden?</p>
+
+    </header>
+    <nav>
+        <a href="#">Anasayfa</a> |
+        <a href="#">HTML</a> |
+        <a href="#">CSS</a> |
+        <a href="#">JavaScript</a>
+        <a href="#">JavaScript</a>
+        <a href="#">JavaScript</a>
+    </nav>
+    <main>
+        <section id="bolum1">
+            <h2>CSS Nedir?</h2>
+            <p>CSS (Cascading Style Sheets), web sayfalarının görünümünü ve düzenini kontrol etmek için kullanılan bir
+                stil dilidir. HTML ile birlikte kullanılır ve web sayfalarına renk, yazı tipi, kenarlık ve diğer stil
+                özelliklerini eklemeye olanak tanır.</p>
+            <p>CSS dilini geliştiren ekip: Håkon Wium Lie ve Bert Bos'tur.</p>
+            <div class="ekip">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9atR5PZFz5pRu6SfT0y1Dr6fU5fUTGjN5uohuXfGfoSo2KffPVPv7Ebi6&s=10"
+                    alt="CSS Image">
+                <p><span id="css">Håkon Wium Lie</span>6 Temmuz 1965 doğumlu, Norveçli bir web öncüsü, standartlar
+                    aktivisti ve Prince CSS tabanlı PDF oluşturma yazılımının geliştiricisi YesLogic'in başkanıdır . En
+                    çok , 1994 yılında CERN'de Tim Berners-Lee ve Robert Cailliau ile çalışırken Basamaklı Stil
+                    Sayfaları (CSS) geliştirmesiyle tanınır. 1998'den tarayıcının 2016'da yeni sahiplerine satılmasına
+                    kadar Opera Software'in baş teknoloji sorumlusuydu. <a href="https://en-wikipedia-org.translate.goog/wiki/H%C3%A5kon_Wium_Lie?_x_tr_sl=en&_x_tr_tl=tr&_x_tr_hl=tr&_x_tr_pto=tc"> Okumak için tıkla</a></p>
+            </div>
+                <div class="ekip">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAXNAFhKeZSBnmOR2VVq46CoSLk7ZmV07UVdoqVHjlS8zSM1fq4yzAZyJB&s=10"
+                        alt="CSS Image">
+                    <p><span class="css">Bert Bos</span>1963 doğumlu, stil sayfası önerisi için test uygulaması olarak
+                        geliştirdiği bir web tarayıcısı olan Argo'nun geliştirilmesiyle tanınan bir bilgisayar
+                        bilimcisidir. </p>
+                    <a href="https://tr.wikipedia.org/wiki/Bert_Bos"> Okumak için tıkla</a>
+                </div>
+        </section>
+        <section>
+            <h2>CSS Kullanımı</h2>
+            <p>CSS, HTML öğelerine stil eklemek için üç farklı yöntemle kullanılabilir:
+            <ul type="disc">
+                <li>Inline CSS: HTML öğelerinin "style" özniteliği kullanılarak doğrudan stil eklenir. Örnek:
+                    <code>&lt;h1 style="color: blue;"&gt;Başlık&lt;/h1&gt;</code>
+                </li>
+                <li>Dahili CSS: HTML belgesinin &lt;head&gt; bölümünde &lt;style&gt; etiketi kullanılarak stil eklenir.
+                    Örnek: <code>&lt;style&gt; h1 { color: blue; } &lt;/style&gt;</code></li>
+                <li>Harici CSS: Stil kuralları ayrı bir .css dosyasında tanımlanır ve HTML belgesine &lt;link&gt;
+                    etiketi ile bağlanır. Örnek: <code>&lt;link rel="stylesheet" href="styles.css"&gt;</code></li>
+                </p>
+        </section>
+        <section>
+            <h2>CSS Seçiciler</h2>
+            <p>CSS seçiciler, hangi HTML öğelerinin stil kurallarına tabi olacağını belirlemek için kullanılır.
+                Örnekler:
+            <ul type="disc">
+                <li>Element Seçici: Belirli bir HTML öğesini seçer. Örnek: <code>p { color: red; }</code></li>
+                <li>ID Seçici: Belirli bir ID'ye sahip öğeyi seçer. Örnek:
+                    <code>#header { background-color: blue; }</code>
+                </li>
+                <li>Sınıf Seçici: Belirli bir sınıfa sahip öğeleri seçer. Örnek: <code>.menu { font-size: 16px; }</code>
+                </li>
+                <li>Grup Seçici: Birden fazla öğeyi aynı anda seçer. Örnek:
+                    <code>h1, h2, h3 { margin-bottom: 10px; }</code>
+                </li>
+            </ul>
+        </section>
+        <section>
+            <h2>CSS Özellikleri</h2>
+            <p>CSS özellikleri, HTML öğelerinin stilini belirlemek için kullanılır. Örnekler:</p>
+            <ul>
+                <li>background-color: Arka plan rengini ayarlar. Örnek: <code>background-color: yellow;</code></li>
+                <li>color: Metin rengini ayarlar. Örnek: <code>color: green;</code></li>
+                <li>font-size: Yazı tipinin boyutunu ayarlar. Örnek: <code>font-size: 18px;</code></li>
+                <li>margin: Dış boşlukları ayarlar. Örnek: <code>margin: 10px;</code></li>
+                <li>padding: İç boşlukları ayarlar. Örnek: <code>padding: 5px;</code></li>
+                <li>border: Kenarlık ekler. Örnek: <code>border: 1px solid black;</code></li>
+                <li>text-align: Metin hizalamasını ayarlar. Örnek: <code>text-align: center;</code></li>
+                <li>text-decoration:none; alt çizgiyi kaldırır.Örnek: <code>text-decoration:none;</code></li>
+                <li>border-radius: Kenarlık köşelerini yuvarlatır. Örnek: <code>border-radius: 10px;</code></li>
+                 
+            </ul>
+        </section>
+    </main>
+    <aside>
+        <h2>Örnek CSS Kodları</h2>
+        <p class="kodlar">Öğrendiğimiz css kodları</p>
+        <marquee behavior="scroll" direction="up" scrollamount="5" height="800px">
+            <ol>
+                <li>background-color: #f0f0f0; </li>
+                <li>color: #333333; </li>
+                <li> padding: 20px; </li>
+                <li> padding-inline:20px;</li>
+                <li> padding-block:20px;</li>
+                <li> text-align: center;</li>
+                <li>font-family: Arial, sans-serif; </li>
+                <li>line-height: 1.6; </li>
+                <li>margin: 10px; </li>
+                <li>text-decoration: none; </li>
+                <li> border-radius: 5px; </li>
+                <li>border: 1px solid #cccccc; </li>
+                <li>font-size: 20px; </li>
+                <li> list-style-type: none; </li>
+
+            </ol>
+            <h2> Öğreneceğimiz CSS Kodları</h2>
+            <p class="kodlar">Öğreneceğimiz css kodları</p>
+            <ul>
+                <li>display: flex; </li>
+                <li>justify-content: center; </li>
+                <li>align-items: center; </li>
+                <li>flex-direction: column; </li>
+                <li>flex-wrap: wrap; </li>
+                <li>position: relative; </li>
+                <li>top: 10px; </li>
+                <li>left: 20px; </li>
+                <li>z-index: 1; </li>
+                <li>overflow: hidden; </li>
+            </ul>
+
+        </marquee>
+    </aside>
+    <footer>
+        <p>&copy; 11 A sınıfı ile 2024 CSS Öğreniyoruz. </p>
+    </footer>
+</body>
+
+</html>
