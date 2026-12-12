@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Konu Anlatımı</title>
+    <link rel="stylesheet" href="css.css">
+</head>
+
+<body>
+    <header>
+        <img src="resimler/header.jpeg" alt="CSS Konu Anlatımı">
+        <h1 class="ana">CSS Konu Anlatımı</h1>
+    </header>
+
+    <nav>
+        <a href="#renk">Renkler</a>
+        <a href="#boyut">Boyut</a>
+        <a href="#hiza">Yazı Hizası</a>
+        <a href="#margin">Boşluklar</a>
+        <a href="#border">Kenarlık</a>
+        <a href="#float">Float</a>
+        <a href="#sinif">Seçiciler</a>
+        <a href="#hover">Hover</a>
+        <a href="#yazim">Yazım Kuralları</a>
+    </nav>
+
+    <main>
+
+        <!-- 1) color -->
+        <section id="renk">
+            <h2 class="baslik">1. color: Yazı Rengi</h2>
+            <article>
+                <p><b>color</b> özelliği yazının rengini değiştirir. Renk adı İngilizce yazılır.</p>
+                <div class="kod">
+                    .r1 { color:red; }<br>
+                    .r2 { color:blue; }<br>
+                    .r3 { color:green; }
+                </div>
+                <div class="sonuc">
+                    <b>Sonuç:</b>
+                    <p class="r1">Bu yazı kırmızı (red).</p>
+                    <p class="r2">Bu yazı mavi (blue).</p>
+                    <p class="r3">Bu yazı yeşil (green).</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- 2) background-color -->
+        <section id="arka">
+            <h2 class="baslik">2. background-color: Arka Plan Rengi</h2>
+            <article>
+                <p><b>background-color</b> elemanın arkasını boyar. Yazı rengi ile arka plan rengini birlikte kullanırken yazı okunmalıdır.</p>
+                <div class="kod">
+                    .a1 { background-color:yellow; }<br>
+                    .a2 { background-color:lightblue; }<br>
+                    .a3 { background-color:black; color:white; }
+                </div>
+                <div class="sonuc">
+                    <b>Sonuç:</b>
+                    <p class="a1">Sarı arka plan</p>
+                    <p class="a2">Açık mavi arka plan</p>
+                    <p class="a3">Siyah arka plan, beyaz yazı</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- 3) width / height -->
+        <section id="boyut">
+            <h2 class="baslik">3. width ve height: Genişlik ve Yükseklik</h2>
+            <article>
+                <p><b>width</b> genişliği, <b>height</b> yüksekliği belirler. Değer piksel (px) veya yüzde (%) olabilir.</p>
+                <div class="kod">
+                    .g1 { width:100px; height:40px; }<br>
+                    .g2 { width:250px; height:40px; }<br>
+                    .g3 { width:50%; height:40px; }
+                </div>
+                <div class="sonuc">
+                    <b>Sonuç:</b>
+                    <div class="g1">100px</div>
+                    <div class="g2">250px</div>
+                    <div class="g3">%50</div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 4) text-align -->
+        <section id="hiza">
+            <h2 class="baslik">4. text-align: Yazı Hizası</h2>
+            <article>
+                <p><b>text-align</b> özelliği yazıyı hizalar. Değerleri: <b>left</b> (sola), <b>center</b> (ortaya), <b>right</b> (sağa), <b>justify</b> (iki yana yasla). Paragrafın satır sonlarının düzgün görünmesi için <b>justify</b> kullanılır.</p>
+                <div class="kod">
+                    .hs { text-align:left; }<br>
+                    .ho { text-align:center; }<br>
+                    .hg { text-align:right; }<br>
+                    .hy { text-align:justify; }
+                </div>
+                <div class="sonuc">
+                    <b>Sonuç:</b>
+                    <p class="hs">Sola yaslı yazı</p>
+                    <p class="ho">Ortalanmış yazı</p>
+                    <p class="hg">Sağa yaslı yazı</p>
+                    <p class="hy">İki yana yaslı yazıda her satır, sağ ve sol kenarda tam olarak aynı hizada biter. Bu yüzden uzun paragraflar düzgün ve derli toplu görünür. Son satır ise sola yaslı kalır.</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- 5) margin ve padding -->
+        <section id="margin">
+            <h2 class="baslik">5. margin: Dış Boşluk</h2>
+            <article>
+                <p><b>margin</b> elemanın <u>dışında</u> boşluk bırakır. Tek yön için <b>margin-top, margin-bottom, margin-left, margin-right</b>; sol-sağ için <b>margin-inline</b>; üst-alt için <b>margin-block</b> yazılır.</p>
+                <div class="kod">
+                    .m1 { margin-left:60px; }<br>
+                    .m2 { margin-inline:40px; }<br>
+                    .m3 { margin-block:20px; }<br>
+                    .m4 { margin:10px 100px; }
+                </div>
+                <div class="sonuc">
+                    <b>Sonuç:</b>
+                    <div class="mk m1">margin-left:60px</div>
+                    <div class="mk m2">margin-inline:40px</div>
+                    <div class="mk m3">margin-block:20px</div>
+                    <div class="mk m4">margin:10px 100px</div>
+                </div>
+                <p><b>İpucu:</b> <b>margin:10px 20px 30px 40px</b> yazılırsa sıra <i>üst, sağ, alt, sol</i> şeklindedir.</p>
+            </article>
+        </section>
+
+        <section id="padding">
+            <h2 class="baslik">6. padding: İç Boşluk</h2>
+            <article>
+                <p><b>padding</b> elemanın <u>içinde</u>, yazı ile kenar arasında boşluk bırakır. Arka plan rengi padding alanını da boyar. <b>padding-top, padding-left, padding-inline, padding-block</b> gibi yönlü yazımları margin ile aynıdır.</p>
+                <div class="kod">
+                    .pd1 { padding:30px; }<br>
+                    .pd2 { padding-inline:80px; }<br>
+                    .pd3 { padding-block:25px; }<br>
+                    .pd4 { padding-left:50px; }
+                </div>
+                <div class="sonuc">
+                    <b>Sonuç:</b>
+                    <div class="pk pd1">padding:30px</div>
+                    <div class="pk pd2">padding-inline:80px</div>
+                    <div class="pk pd3">padding-block:25px</div>
+                    <div class="pk pd4">padding-left:50px</div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 7) border -->
+        <section id="border">
+            <h2 class="baslik">7. border: Kenarlık</h2>
+            <article>
+                <p><b>border</b> özelliği üç değer alır: <i>kalınlık, çizgi türü, renk</i>. Türler: <b>solid</b> (düz), <b>dashed</b> (kesik), <b>dotted</b> (noktalı). Tek kenar için <b>border-top, border-bottom, border-left, border-right</b> yazılır.</p>
+                <div class="kod">
+                    .bo1 { border:3px solid red; }<br>
+                    .bo2 { border:3px dashed blue; }<br>
+                    .bo3 { border:4px dotted green; }<br>
+                    .bo4 { border-bottom:4px solid purple; }<br>
+                    .bo5 { border-left:10px solid orange; }
+                </div>
+                <div class="sonuc">
+                    <b>Sonuç:</b>
+                    <div class="bk bo1">solid: düz çizgi</div>
+                    <div class="bk bo2">dashed: kesik çizgi</div>
+                    <div class="bk bo3">dotted: noktalı çizgi</div>
+                    <div class="bk bo4">Sadece alt kenar</div>
+                    <div class="bk bo5">Sadece sol kenar</div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 8) border-radius -->
+        <section id="radius">
+            <h2 class="baslik">8. border-radius: Köşe Yuvarlatma</h2>
+            <article>
+                <p><b>border-radius</b> köşeleri yuvarlatır. Kare bir resme <b>50%</b> verilirse daire olur. Tek köşe için <b>border-top-left-radius</b> gibi yazılır (önce dikey, sonra yatay yön).</p>
+                <div class="kod">
+                    .ry1 { border-radius:20px; }<br>
+                    .ry2 { border-top-left-radius:40px; }<br>
+                    .daire { width:150px; border-radius:50%; }
+                </div>
+                <div class="sonuc">
+                    <b>Sonuç:</b>
+                    <div class="ry ry1">border-radius:20px</div>
+                    <div class="ry ry2">border-top-left-radius:40px</div>
+                    <img class="daire" src="resimler/daire.jpg" alt="Daire resim">
+                </div>
+            </article>
+        </section>
+
+        <!-- 9) float ve clear -->
+        <section id="float">
+            <h2 class="baslik">9. float ve clear: Yaslama</h2>
+            <article>
+                <p><b>float:left</b> elemanı sola, <b>float:right</b> sağa yaslar; yazı elemanın yanından akar. Float yapılan elemanların altına inmesi gereken eleman için <b>clear:both</b> yazılır.</p>
+                <div class="kod">
+                    .sol { float:left; width:120px; margin-right:15px; }<br>
+                    .sag { float:right; width:120px; margin-left:15px; }<br>
+                    .cubuk { clear:both; }
+                </div>
+                <div class="sonuc">
+                    <p><b>Sonuç:</b></p>
+                    <img class="sol" src="resimler/ornek1.jpg" alt="Sola yaslı resim">
+                    <p>Bu resim sola yaslandı. Yazı resmin sağ tarafından akmaya devam eder. Resmin altına gelince yazı, resmin altından da devam edebilir.</p>
+                    <img class="sag" src="resimler/ornek2.jpg" alt="Sağa yaslı resim">
+                    <p>Bu resim ise sağa yaslandı. Yazı bu defa resmin sol tarafından akar. İki resim yan yana yaslanmıştır.</p>
+                    <div class="cubuk">clear:both olan çubuk, resimlerin altına iner</div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 10) class ve id -->
+        <section id="sinif">
+            <h2 class="baslik">10. class ve id: Seçiciler</h2>
+            <article>
+                <p><b>class</b> birçok elemanda kullanılır, CSS’te başına <b>.</b> (nokta) konur. <b>id</b> sayfada bir kez kullanılır, CSS’te başına <b>#</b> (diyez) konur. Bir elemanda ikisi birlikte varsa <b>id</b> daha güçlüdür.</p>
+                <div class="kod">
+                    .kutu { border:2px solid black; padding:10px; background-color:lightyellow; }<br>
+                    #ozel { background-color:pink; }
+                </div>
+                <div class="sonuc">
+                    <b>Sonuç:</b>
+                    <div class="kutu">class="kutu" olan 1. kutu</div>
+                    <div class="kutu">class="kutu" olan 2. kutu</div>
+                    <div class="kutu" id="ozel">class="kutu" ve id="ozel" olan kutu: id kazanır, arka plan pembe olur.</div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 11) satır içi ve style etiketi -->
+        <section id="satir">
+            <h2 class="baslik">11. CSS Nereye Yazılır?</h2>
+            <article>
+                <p>CSS üç yerde yazılabilir:</p>
+                <ol>
+                    <li><b>Satır içi:</b> etiketin içine <b>style</b> özniteliğiyle yazılır.</li>
+                    <li><b>Sayfa içi:</b> <b>&lt;style&gt;</b> etiketinin içine, <b>&lt;head&gt;</b> bölümünde yazılır.</li>
+                    <li><b>Dış dosya:</b> <b>.css</b> uzantılı dosyaya yazılır, <b>&lt;link&gt;</b> ile bağlanır. Bu sayfa böyle yazılmıştır.</li>
+                </ol>
+                <div class="kod">
+                    &lt;p style="color:white; background-color:purple; padding:10px;"&gt;<br>
+                    Bu paragraf satır içi CSS ile boyandı.<br>
+                    &lt;/p&gt;
+                </div>
+                <div class="sonuc">
+                    <b>Sonuç:</b>
+                    <p style="color:white; background-color:purple; padding:10px;">Bu paragraf satır içi CSS ile boyandı.</p>
+                </div>
+                <p><b>Öncelik sırası:</b> satır içi &gt; id &gt; class &gt; etiket.</p>
+            </article>
+        </section>
+
+        <!-- 12) hover -->
+        <section id="hover">
+            <h2 class="baslik">12. :hover: Fare Üzerine Gelince</h2>
+            <article>
+                <p><b>:hover</b> fare elemanın üzerine gelince kuralı çalıştırır. Fare çekilince eski hâline döner. Menü düğmelerinde çok kullanılır.</p>
+                <div class="kod">
+                    .dugme { background-color:black; color:white; padding-block:8px; padding-inline:18px; }<br>
+                    .dugme:hover { background-color:orange; color:black; }
+                </div>
+                <div class="sonuc">
+                    <b>Sonuç:</b> (Fareyi düğmelerin üzerine getirin)<br><br>
+                    <a class="dugme" href="#hover">Ana Sayfa</a>
+                    <a class="dugme" href="#hover">Hakkında</a>
+                    <a class="dugme" href="#hover">İletişim</a>
+                </div>
+            </article>
+        </section>
+
+        <!-- 13) yazım kuralları -->
+        <section id="yazim">
+            <h2 class="baslik">13. CSS Yazım Kuralları</h2>
+            <article>
+                <p>Her CSS kuralı aynı biçimde yazılır:</p>
+                <div class="kod">
+                    h1 {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;color:red;<br>
+                    }
+                </div>
+                <ol>
+                    <li><b class="secici">h1</b>: <i>seçici</i>. Hangi elemana uygulanacağını söyler.</li>
+                    <li><b>{ }</b>: süslü parantez. Bildirimler bunların arasına yazılır.</li>
+                    <li><b class="ozellik">color</b>: <i>özellik</i>. Neyin değişeceğini söyler.</li>
+                    <li><b>:</b> iki nokta, özellik ile değer arasına konur. (<u>=</u> kullanılmaz!)</li>
+                    <li><b class="deger">red</b>: <i>değer</i>. Nasıl değişeceğini söyler.</li>
+                    <li><b>;</b> noktalı virgül, her bildirimin sonuna konur.</li>
+                </ol>
+                <hr>
+                <p>Yorum satırı <b>/* yorum */</b> biçiminde yazılır. Birden fazla seçiciyi birlikte seçmek için virgül kullanılır: <b>h1, h2 { color:red; }</b></p>
+            </article>
+        </section>
+
+    </main>
+
+    <aside>
+        <div class="bolum">
+            <h3 class="baslik">Konu Listesi</h3>
+            <img src="resimler/logo.jpg" alt="CSS">
+            <ol>
+                <li><a href="#renk">color</a></li>
+                <li><a href="#arka">background-color</a></li>
+                <li><a href="#boyut">width, height</a></li>
+                <li><a href="#hiza">text-align</a></li>
+                <li><a href="#margin">margin</a></li>
+                <li><a href="#padding">padding</a></li>
+                <li><a href="#border">border</a></li>
+                <li><a href="#radius">border-radius</a></li>
+                <li><a href="#float">float, clear</a></li>
+                <li><a href="#sinif">class, id</a></li>
+                <li><a href="#satir">satır içi, style</a></li>
+                <li><a href="#hover">:hover</a></li>
+                <li><a href="#yazim">yazım kuralları</a></li>
+            </ol>
+        </div>
+        <div class="bolum">
+            <h3 class="baslik">Hatırlatma</h3>
+            <img src="resimler/yan1.jpg" alt="Hatırlatma">
+            <ul>
+                <li><b>.</b> class seçicisi</li>
+                <li><b>#</b> id seçicisi</li>
+                <li><b>;</b> her bildirimin sonu</li>
+                <li><b>{ }</b> bildirim kutusu</li>
+                <li><b>px</b> piksel</li>
+            </ul>
+        </div>
+        <div class="bolum">
+            <h3 class="baslik">Renk Adları</h3>
+            <ul>
+                <li class="r1">red: kırmızı</li>
+                <li class="r2">blue: mavi</li>
+                <li class="r3">green: yeşil</li>
+                <li class="r4">orange: turuncu</li>
+                <li class="r5">purple: mor</li>
+            </ul>
+        </div>
+    </aside>
+
+    <footer>
+        &copy; CSS Konu Anlatımı &middot; Okul projesi
+    </footer>
+</body>
+
+</html>

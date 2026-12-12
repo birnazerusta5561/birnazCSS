@@ -1,0 +1,182 @@
+/* ===== GENEL AYARLAR ===== */
+body {
+    width: 90%;
+    margin: auto;
+    background-color: #fbf4e6;
+    color: black;
+}
+
+/* ===== ÜST BÖLÜM ===== */
+header img {
+    width: 100%;
+}
+
+.ana {
+    text-align: center;
+    background-color: #e8742c;
+    color: white;
+    padding-block: 15px;
+    margin: 0;
+}
+
+/* ===== MENÜ ===== */
+nav {
+    background-color: black;
+    text-align: center;
+    padding-block: 15px;
+}
+
+nav a {
+    color: white;
+    padding-block: 15px;
+    padding-inline: 18px;
+}
+
+nav a:hover {
+    background-color: orange;
+    color: black;
+}
+
+/* ===== ANA BÖLÜM (solda) ve KENAR (sağda) ===== */
+main {
+    float: left;
+    width: 70%;
+    margin-top: 20px;
+}
+
+aside {
+    float: right;
+    width: 27%;
+    margin-top: 20px;
+}
+
+footer {
+    clear: both;
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding-block: 20px;
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+article p {
+    padding-inline: 20px;
+}
+
+article ol {
+    padding-inline-end: 20px;
+}
+
+/* ===== BAŞLIK, KOD KUTUSU, SONUÇ KUTUSU ===== */
+.baslik {
+    text-align: center;
+    background-color: black;
+    color: white;
+    padding-block: 10px;
+}
+
+.kod {
+    background-color: #222;
+    color: white;
+    padding: 12px;
+    margin: 10px 20px;
+    border-radius: 10px;
+}
+
+.sonuc {
+    background-color: white;
+    border: 3px dashed gray;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 10px 20px;
+}
+
+/* ===== 1) color ===== */
+.r1 { color: red; }
+.r2 { color: blue; }
+.r3 { color: green; }
+.r4 { color: orange; }
+.r5 { color: purple; }
+
+/* ===== 2) background-color ===== */
+.a1 { background-color: yellow; }
+.a2 { background-color: lightblue; }
+.a3 { background-color: black; color: white; }
+
+/* ===== 3) width ve height ===== */
+.g1 { width: 100px; height: 40px; background-color: orange; margin-bottom: 8px; }
+.g2 { width: 250px; height: 40px; background-color: lightblue; margin-bottom: 8px; }
+.g3 { width: 50%; height: 40px; background-color: lightgreen; }
+
+/* ===== 4) text-align ===== */
+.hs { text-align: left; background-color: lightgray; }
+.ho { text-align: center; background-color: lightgray; }
+.hg { text-align: right; background-color: lightgray; }
+.hy { text-align: justify; background-color: lightgray; }
+
+/* ===== 5) margin ===== */
+.mk { background-color: lightgreen; }
+.m1 { margin-left: 60px; }
+.m2 { margin-inline: 40px; }
+.m3 { margin-block: 20px; }
+.m4 { margin: 10px 100px; }
+
+/* ===== 6) padding ===== */
+.pk { background-color: lightblue; margin-bottom: 10px; }
+.pd1 { padding: 30px; }
+.pd2 { padding-inline: 80px; }
+.pd3 { padding-block: 25px; }
+.pd4 { padding-left: 50px; }
+
+/* ===== 7) border ===== */
+.bk { padding: 10px; margin-bottom: 10px; }
+.bo1 { border: 3px solid red; }
+.bo2 { border: 3px dashed blue; }
+.bo3 { border: 4px dotted green; }
+.bo4 { border-bottom: 4px solid purple; }
+.bo5 { border-left: 10px solid orange; }
+
+/* ===== 8) border-radius ===== */
+.ry { background-color: lightsalmon; padding: 15px; margin-bottom: 10px; }
+.ry1 { border-radius: 20px; }
+.ry2 { border-top-left-radius: 40px; }
+.daire { width: 150px; border-radius: 50%; }
+
+/* ===== 9) float ve clear ===== */
+.sol { float: left; width: 120px; margin-right: 15px; }
+.sag { float: right; width: 120px; margin-left: 15px; }
+.cubuk { clear: both; background-color: black; color: white; text-align: center; padding: 8px; }
+
+/* ===== 10) class ve id ===== */
+.kutu { border: 2px solid black; padding: 10px; margin-bottom: 8px; background-color: lightyellow; }
+#ozel { background-color: pink; }
+
+/* ===== 12) :hover ===== */
+.dugme { background-color: black; color: white; padding-block: 8px; padding-inline: 18px; margin-right: 10px; }
+.dugme:hover { background-color: orange; color: black; }
+
+/* ===== 13) yazım kuralları ===== */
+.secici { color: blue; }
+.ozellik { color: green; }
+.deger { color: red; }
+
+/* ===== SAĞ KENAR KUTULARI ===== */
+aside .bolum {
+    border: 5px solid black;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 20px;
+    background-color: white;
+}
+
+aside .baslik {
+    margin-top: 0;
+}
+
+aside img {
+    width: 100%;
+    border-radius: 10px;
+}
