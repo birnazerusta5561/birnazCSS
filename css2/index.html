@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Konu Anlatımı 2</title>
+    <link rel="stylesheet" href="css2.css">
+</head>
+
+<body>
+    <header>
+        <img src="resimler/header.jpg" alt="CSS Konu Anlatımı 2">
+        <h1 class="ana">CSS Konu Anlatımı 2</h1>
+    </header>
+
+    <nav>
+        <a href="#bg-color">Arka Plan</a>
+        <a href="#padding">Padding</a>
+        <a href="#margin">Margin</a>
+        <a href="#boxmodel">Box Model</a>
+        <a href="#block">Display</a>
+        <a href="#menu">Menü Uygulaması</a>
+    </nav>
+
+    <main>
+
+        <!-- 1) background-color -->
+        <section id="bg-color">
+            <h2 class="baslik">1. background-color: Arka Plan Rengi</h2>
+            <article>
+                <p><b>background</b> (arka plan) özellikleri bir elemanın arkasını renkle veya resimle doldurur. İlk özellik <b>background-color</b> (arka plan rengi): renk adıyla (<b>orange</b>) veya hex koduyla (<b>#2457d6</b>) yazılır.</p>
+                <div class="kod">
+                    .c1 { background-color:orange; }<br>
+                    .c2 { background-color:#2457d6; color:white; }
+                </div>
+                <div class="sonuc">
+                    <p><b>Sonuç:</b></p>
+                    <div class="kutu c1">background-color:orange;</div>
+                    <div class="kutu c2">background-color:#2457d6; color:white;</div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 2) background-image -->
+        <section id="bg-image">
+            <h2 class="baslik">2. background-image: Arka Plan Resmi</h2>
+            <article>
+                <p><b>background-image</b> (arka plan resmi) elemanın arkasına resim koyar. Resmin yolu <b>url( )</b> içine yazılır. Resim, kutudan küçükse kendini <u>tekrar ederek</u> kutuyu doldurur.</p>
+                <p><b>img</b> etiketi ile <b>background-image</b> farklıdır: <b>img</b> sayfanın içeriğidir, <b>background-image</b> ise sadece süstür; üzerine yazı yazılabilir.</p>
+                <div class="kod">
+                    .i1 { background-image:url(resimler/desen.jpg); height:100px; }
+                </div>
+                <div class="sonuc">
+                    <p><b>Sonuç:</b></p>
+                    <div class="kutu i1"><b class="etiket">Arka planda desen.jpg var</b></div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 3) background-repeat -->
+        <section id="bg-repeat">
+            <h2 class="baslik">3. background-repeat: Tekrar</h2>
+            <article>
+                <p><b>background-repeat</b> (arka plan tekrarı) resmin nasıl tekrar edeceğini belirler.</p>
+                <ul>
+                    <li><b>repeat</b>: hem yatay hem dikey tekrar eder (varsayılan).</li>
+                    <li><b>repeat-x</b>: sadece yatay (x ekseni) tekrar eder.</li>
+                    <li><b>repeat-y</b>: sadece dikey (y ekseni) tekrar eder.</li>
+                    <li><b>no-repeat</b>: tekrar etmez, bir kez görünür.</li>
+                </ul>
+                <div class="kod">
+                    .t { background-image:url(resimler/desen.jpg); }<br>
+                    .t1 { background-repeat:repeat; }<br>
+                    .t2 { background-repeat:repeat-x; }<br>
+                    .t3 { background-repeat:repeat-y; }<br>
+                    .t4 { background-repeat:no-repeat; }
+                </div>
+                <div class="sonuc">
+                    <p><b>Sonuç:</b></p>
+                    <div class="hucre4"><div class="kutu2 t t1"></div><p>repeat</p></div>
+                    <div class="hucre4"><div class="kutu2 t t2"></div><p>repeat-x</p></div>
+                    <div class="hucre4"><div class="kutu2 t t3"></div><p>repeat-y</p></div>
+                    <div class="hucre4"><div class="kutu2 t t4"></div><p>no-repeat</p></div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 4) background-position -->
+        <section id="bg-position">
+            <h2 class="baslik">4. background-position: Konum</h2>
+            <article>
+                <p><b>background-position</b> (arka plan konumu) resmin kutunun neresinde duracağını belirler. Önce <i>yatay</i>, sonra <i>dikey</i> konum yazılır. Konum anlaşılsın diye resim <b>no-repeat</b> yapılır.</p>
+                <p>Değerler: <b>left, center, right</b> (yatay), <b>top, center, bottom</b> (dikey). Piksel de yazılabilir: <b>20px 30px</b> (soldan 20, üstten 30).</p>
+                <div class="kod">
+                    .k { background-image:url(resimler/ikon.png); background-repeat:no-repeat; }<br>
+                    .ps1 { background-position:left top; }<br>
+                    .ps2 { background-position:center top; }<br>
+                    .ps3 { background-position:right top; }<br>
+                    .ps4 { background-position:center center; }<br>
+                    .ps5 { background-position:right bottom; }<br>
+                    .ps6 { background-position:20px 30px; }
+                </div>
+                <div class="sonuc">
+                    <p><b>Sonuç:</b></p>
+                    <div class="hucre3"><div class="kutu2 k ps1"></div><p>left top</p></div>
+                    <div class="hucre3"><div class="kutu2 k ps2"></div><p>center top</p></div>
+                    <div class="hucre3"><div class="kutu2 k ps3"></div><p>right top</p></div>
+                    <div class="hucre3"><div class="kutu2 k ps4"></div><p>center center</p></div>
+                    <div class="hucre3"><div class="kutu2 k ps5"></div><p>right bottom</p></div>
+                    <div class="hucre3"><div class="kutu2 k ps6"></div><p>20px 30px</p></div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 5) background-attachment -->
+        <section id="bg-attachment">
+            <h2 class="baslik">5. background-attachment: Sabitleme</h2>
+            <article>
+                <p><b>background-attachment</b> (arka plan sabitleme) sayfa kaydırılırken resmin ne yapacağını belirler.</p>
+                <ul>
+                    <li><b>scroll</b>: resim kutuyla birlikte kayar (varsayılan).</li>
+                    <li><b>fixed</b>: resim ekranda sabit kalır, kutu resmin üzerinden kayarken bir pencere gibi davranır.</li>
+                </ul>
+                <div class="kod">
+                    .s1 { background-image:url(resimler/buyuk.jpg); background-attachment:scroll; }<br>
+                    .s2 { background-image:url(resimler/buyuk.jpg); background-attachment:fixed; }
+                </div>
+                <div class="sonuc">
+                    <p><b>Sonuç:</b> Sayfayı yukarı aşağı kaydırın ve iki kutuyu karşılaştırın.</p>
+                    <div class="kutu3 s1"><b class="etiket">scroll: resim kutuyla birlikte kayar</b></div>
+                    <div class="kutu3 s2"><b class="etiket">fixed: resim yerinde durur</b></div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 6) background kısa yazım -->
+        <section id="bg-kisa">
+            <h2 class="baslik">6. background: Kısa Yazım</h2>
+            <article>
+                <p>Bütün arka plan özelliklerini tek satırda <b>background</b> ile yazabiliriz. Değerler boşlukla ayrılır, sıra şöyledir:</p>
+                <ol>
+                    <li><b>renk</b> (background-color)</li>
+                    <li><b>resim</b> (background-image)</li>
+                    <li><b>tekrar</b> (background-repeat)</li>
+                    <li><b>sabitleme</b> (background-attachment)</li>
+                    <li><b>konum</b> (background-position)</li>
+                </ol>
+                <p>Hepsini yazmak zorunda değiliz; yazmadıklarımız varsayılan değerini alır.</p>
+                <div class="kod">
+                    .kisa1, .kisa2, .kisa3 { height:60px; }<br>
+                    .kisa1 { background:orange; }<br>
+                    .kisa2 { background:url(resimler/desen.jpg) repeat-x; }<br>
+                    .kisa3 { background:#ffe9a8 url(resimler/ikon.png) no-repeat right center; }
+                </div>
+                <div class="sonuc">
+                    <p><b>Sonuç:</b></p>
+                    <div class="kutu kisa1">background:orange;</div>
+                    <div class="kutu kisa2"><b class="etiket">resim + repeat-x</b></div>
+                    <div class="kutu kisa3">renk + resim + no-repeat + konum</div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 7) padding -->
+        <section id="padding">
+            <h2 class="baslik">7. padding (İç Boşluk): 4, 3, 2, 1 Değer</h2>
+            <article>
+                <p><b>padding</b> elemanın <u>içinde</u>, yazı ile kenar arasında bıraktığı <b>iç boşluktur</b>. Sıra her zaman <b>saat yönündedir: üst, sağ, alt, sol</b>. Aşağıdaki kutularda mavi alan padding, sarı alan içeriktir.</p>
+                <div style=" width: 40%;float: left;">
+                    <ul>
+                    <li><b>4 değer:</b> <i>üst sağ alt sol</i></li>
+                    <li><b>3 değer:</b> <i>üst, sağ-sol, alt</i></li>
+                    <li><b>2 değer:</b> <i>üst-alt, sağ-sol</i></li>
+                    <li><b>1 değer:</b> dört yön de aynı</li>
+                </ul>
+                
+                <div class="kod">
+                    .pe4 { padding:10px 20px 30px 40px; }<br>
+                    .pe3 { padding:10px 40px 20px; }<br>
+                    .pe2 { padding:10px 40px; }<br>
+                    .pe1 { padding:25px; }
+                </div>
+                </div>
+                <div style=" width: 60%;float: right;"><img src="resimler/yan21.jpg"   alt=""></div>
+                <div class="sonuc" style="clear: both;">
+                    <p><b>Sonuç:</b></p>
+                    <div class="pa pe4"><div class="ic">4 değer: üst 10, sağ 20, alt 30, sol 40</div></div>
+                    <div class="pa pe3"><div class="ic">3 değer: üst 10, sağ-sol 40, alt 20</div></div>
+                    <div class="pa pe2"><div class="ic">2 değer: üst-alt 10, sağ-sol 40</div></div>
+                    <div class="pa pe1"><div class="ic">1 değer: dört yön 25</div></div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 8) margin -->
+        <section id="margin">
+            <h2 class="baslik">8. margin (Dış Boşluk): 4, 3, 2, 1 Değer</h2>
+            <article>
+                <p><b>margin</b> elemanın <u>dışında</u> bıraktığı <b>dış boşluktur</b>. Değerlerin sırası padding ile <b>aynıdır</b>: üst, sağ, alt, sol. Aşağıda gri alan dış boşluk, yeşil alan elemandır.</p>
+                <div class="kod">
+                    .me4 { margin:10px 20px 30px 40px; }<br>
+                    .me3 { margin:10px 40px 20px; }<br>
+                    .me2 { margin:10px 40px; }<br>
+                    .me1 { margin:25px; }
+                </div>
+                <div class="sonuc">
+                    <p><b>Sonuç:</b></p>
+                    <div class="mw"><div class="mb me4">4 değer: üst 10, sağ 20, alt 30, sol 40</div></div>
+                    <div class="mw"><div class="mb me3">3 değer: üst 10, sağ-sol 40, alt 20</div></div>
+                    <div class="mw"><div class="mb me2">2 değer: üst-alt 10, sağ-sol 40</div></div>
+                    <div class="mw"><div class="mb me1">1 değer: dört yön 25</div></div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 9) box model -->
+        <section id="boxmodel">
+            <h2 class="baslik">9. Box Model: Kutu Modeli</h2>
+            <article>
+                <p>Sayfadaki her eleman bir <b>kutudur</b>. Kutu, içten dışa dört katmandan oluşur:</p>
+                <ol>
+                    <li><b>content</b> (içerik): yazı veya resim. Boyutu <b>width</b> ve <b>height</b> ile verilir.</li>
+                    <li><b>padding</b> (iç boşluk): içerik ile kenarlık arasındaki boşluk.</li>
+                    <li><b>border</b> (kenarlık): kutunun çizgisi.</li>
+                    <li><b>margin</b> (dış boşluk): kutu ile diğer elemanlar arasındaki boşluk.</li>
+                </ol>
+                <div class="sonuc">
+                    <p><b>Resim:</b> (Margin görünmez olduğu için gri renkle gösterildi.)</p>
+                    <div class="bm-m"><b>margin (dış boşluk)</b>
+                        <div class="bm-b"><b>border (kenarlık)</b>
+                            <div class="bm-p"><b>padding (iç boşluk)</b>
+                                <div class="bm-c">content (içerik)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p><b>Toplam genişlik hesabı:</b> Bir kutunun ekranda kapladığı genişlik, <b>width</b> değerine padding ve border eklenerek bulunur. Margin kutunun dışında kalır ama yer kaplar.</p>
+                <div class="kod">
+                    .hesap { width:200px; padding:20px; border:5px solid red; margin:10px; }
+                </div>
+                <ul>
+                    <li>Kutunun genişliği: 200 + (20 + 20) + (5 + 5) = <b>250px</b></li>
+                    <li>Margin ile birlikte kapladığı yer: 250 + (10 + 10) = <b>270px</b></li>
+                </ul>
+                <div class="sonuc">
+                    <p><b>Sonuç:</b></p>
+                    <div class="hesap">width:200px</div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 10) display:block -->
+        <section id="block">
+            <h2 class="baslik">10. display: block (Blok)</h2>
+            <article>
+                <p><b>display</b> elemanın sayfada nasıl yerleşeceğini belirler. Üç önemli değeri vardır: <b>block, inline, inline-block</b>.</p>
+                <p><b>block</b> (blok) eleman her zaman <u>yeni satırdan</u> başlar ve yanına başka eleman almaz. <b>width, height, margin ve padding</b> tam çalışır. Örnekler: <b>div, p, h1-h6, ul, li</b> (varsayılan block'tur).</p>
+                <div class="kod">
+                    .db { display:block; width:150px; height:50px; background-color:orange; }
+                </div>
+                <div class="sonuc">
+                    <p><b>Sonuç:</b></p>
+                    <div class="db">block 1</div>
+                    <div class="db">block 2</div>
+                    <div class="db">block 3</div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 11) display:inline -->
+        <section id="inline">
+            <h2 class="baslik">11. display: inline (Satır İçi)</h2>
+            <article>
+                <p><b>inline</b> (satır içi) eleman yazının içinde <u>yan yana</u> durur, yeni satıra geçmez. <b>width ve height çalışmaz</b>; eleman yazısı kadar yer kaplar. Yukarı-aşağı <b>margin</b> da etkisizdir. Örnekler: <b>a, b, i, u, img</b>.</p>
+                <div class="kod">
+                    .dn { display:inline; width:150px; height:50px; background-color:lightblue; }
+                </div>
+                <div class="sonuc">
+                    <p><b>Sonuç:</b> (width ve height yazılmış, ama etkisi yok)</p>
+                    <div class="dn">inline 1</div>
+                    <div class="dn">inline 2</div>
+                    <div class="dn">inline 3</div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 12) display:inline-block -->
+        <section id="inline-block">
+            <h2 class="baslik">12. display: inline-block (Satır İçi Blok)</h2>
+            <article>
+                <p><b>inline-block</b> ikisinin karışımıdır: <b>inline</b> gibi elemanlar <u>yan yana</u> durur, <b>block</b> gibi <b>width, height, margin ve padding</b> çalışır. Yan yana kutular yapmak için kullanılır.</p>
+                <p><b>Not:</b> Kutuların arasındaki küçük boşluk, HTML'de elemanlar arasındaki satır sonundan gelir.</p>
+                <div class="kod">
+                    .dib { display:inline-block; width:150px; height:50px; background-color:lightgreen; margin:5px; }
+                </div>
+                <div class="sonuc">
+                    <p><b>Sonuç:</b></p>
+                    <div class="dib">inline-block 1</div>
+                    <div class="dib">inline-block 2</div>
+                    <div class="dib">inline-block 3</div>
+                </div>
+            </article>
+        </section>
+
+        <!-- 13) karşılaştırma ve menü -->
+        <section id="menu">
+            <h2 class="baslik">13. display Özeti ve Menü Uygulaması</h2>
+            <article>
+                <ul>
+                    <li><b>block:</b> yeni satır, width/height çalışır.</li>
+                    <li><b>inline:</b> yan yana, width/height çalışmaz.</li>
+                    <li><b>inline-block:</b> yan yana, width/height çalışır.</li>
+                </ul>
+                <p>Menüyü yatay yapmak için <b>li</b> elemanlarına <b>inline-block</b>, bağlantılara (<b>a</b>) ise <b>block</b> verilir. Böylece düğmenin her yerine tıklanır.</p>
+                <div class="kod">
+                    .menu { background-color:black; padding:0; margin:0; }<br>
+                    .menu li { display:inline-block; }<br>
+                    .menu a { display:block; color:white; padding:12px 20px; }<br>
+                    .menu a:hover { background-color:orange; color:black; }
+                </div>
+                <div class="sonuc">
+                    <p><b>Sonuç:</b> (Fareyi menünün üzerine getirin)</p>
+                    <ul class="menu">
+                        <li><a href="#menu">Ana Sayfa</a></li>
+                        <li><a href="#menu">Hakkında</a></li>
+                        <li><a href="#menu">Haberler</a></li>
+                        <li><a href="#menu">İletişim</a></li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+    </main>
+
+    <aside>
+        <div class="bolum">
+            <h3 class="baslik">Konu Listesi</h3>
+            <img src="resimler/logo.jpg" alt="CSS">
+            <ol>
+                <li><a href="#bg-color">background-color</a></li>
+                <li><a href="#bg-image">background-image</a></li>
+                <li><a href="#bg-repeat">background-repeat</a></li>
+                <li><a href="#bg-position">background-position</a></li>
+                <li><a href="#bg-attachment">background-attachment</a></li>
+                <li><a href="#bg-kisa">background kısa yazım</a></li>
+                <li><a href="#padding">padding (iç boşluk)</a></li>
+                <li><a href="#margin">margin (dış boşluk)</a></li>
+                <li><a href="#boxmodel">box model</a></li>
+                <li><a href="#block">display: block</a></li>
+                <li><a href="#inline">display: inline</a></li>
+                <li><a href="#inline-block">display: inline-block</a></li>
+                <li><a href="#menu">menü uygulaması</a></li>
+            </ol>
+        </div>
+        <div class="bolum">
+            <h3 class="baslik">Saat Yönü</h3>
+            <img src="resimler/yan1.jpg" alt="Saat yönü">
+            <ul>
+                <li><b>4 değer:</b> üst sağ alt sol</li>
+                <li><b>3 değer:</b> üst, sağ-sol, alt</li>
+                <li><b>2 değer:</b> üst-alt, sağ-sol</li>
+                <li><b>1 değer:</b> hepsi</li>
+            </ul>
+        </div>
+        <div class="bolum">
+            <h3 class="baslik">Türkçe Karşılıklar</h3>
+            <img src="resimler/yan2.jpg" alt="display">
+            <ul>
+                <li><b>padding:</b> iç boşluk</li>
+                <li><b>margin:</b> dış boşluk</li>
+                <li><b>border:</b> kenarlık</li>
+                <li><b>content:</b> içerik</li>
+                <li><b>background:</b> arka plan</li>
+                <li><b>repeat:</b> tekrar</li>
+                <li><b>position:</b> konum</li>
+            </ul>
+        </div>
+    </aside>
+
+    <footer>
+        &copy; CSS Konu Anlatımı 2 &middot; Okul projesi
+    </footer>
+</body>
+
+</html>
