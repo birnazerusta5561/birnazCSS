@@ -1,0 +1,234 @@
+/* ===== GENEL AYARLAR ===== */
+body {
+    width: 90%;
+    margin: auto;
+    background-color: #fbf4e6;
+    color: black;
+}
+
+/* ===== ÜST BÖLÜM ===== */
+header img {
+    width: 100%;
+}
+
+.ana {
+    text-align: center;
+    background-color: #2457d6;
+    color: white;
+    padding-block: 15px;
+    margin: 0;
+}
+
+/* ===== MENÜ ===== */
+nav {
+    background-color: black;
+    text-align: center;
+    padding-block: 15px;
+}
+
+nav a {
+    color: white;
+    padding-block: 15px;
+    padding-inline: 18px;
+}
+
+nav a:hover {
+    background-color: orange;
+    color: black;
+}
+
+/* ===== ANA BÖLÜM (solda) ve KENAR (sağda) ===== */
+main {
+    float: left;
+    width: 70%;
+    margin-top: 20px;
+}
+
+aside {
+    float: right;
+    width: 27%;
+    margin-top: 20px;
+}
+
+footer {
+    clear: both;
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding-block: 20px;
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+article p {
+    padding-inline: 20px;
+}
+
+article ol,
+article ul {
+    padding-inline-end: 20px;
+}
+
+/* ===== BAŞLIK, KOD KUTUSU, SONUÇ KUTUSU ===== */
+.baslik {
+    text-align: center;
+    background-color: black;
+    color: white;
+    padding-block: 10px;
+}
+
+.kod {
+    background-color: #222;
+    color: white;
+    padding: 12px;
+    margin: 10px 20px;
+    border-radius: 10px;
+}
+
+.sonuc {
+    background-color: white;
+    border: 3px dashed gray;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 10px 20px;
+}
+
+.etiket {
+    background-color: white;
+    padding: 4px 8px;
+}
+
+/* ===== Yan yana hücreler (display:inline-block) ===== */
+.hucre2 { display: inline-block; vertical-align: top; width: 46%; margin: 1%; }
+.hucre3 { display: inline-block; vertical-align: top; width: 28%; margin: 1%; }
+.hucre4 { display: inline-block; vertical-align: top; width: 21%; margin: 1%; }
+.hucre2 p, .hucre3 p, .hucre4 p { padding: 0; margin: 0; text-align: center; }
+.kutu2 { height: 110px; border: 2px solid black; }
+.bosluk { height: 50px; }
+
+/* ===== 1) background-size ===== */
+.sz { background-image: url(resimler/buyuk.jpg); background-repeat: no-repeat; background-color: #ffe9a8; }
+.sz1 { background-size: auto; }
+.sz2 { background-size: 60px 40px; }
+.sz3 { background-size: 100% 100%; }
+.sz4 { background-size: cover; }
+.sz5 { background-size: contain; }
+.sz6 { background-size: 50%; }
+
+/* ===== 2) background-origin ===== */
+.og { background-image: url(resimler/ikon.png); background-repeat: no-repeat; background-color: #ffe9a8; padding: 20px; border: 10px dashed #2457d6; height: 60px; }
+.og1 { background-origin: padding-box; }
+.og2 { background-origin: border-box; }
+.og3 { background-origin: content-box; }
+
+/* ===== 3) background-clip ===== */
+.kl { background-color: orange; padding: 20px; border: 10px dashed #2457d6; height: 60px; }
+.kl1 { background-clip: border-box; }
+.kl2 { background-clip: padding-box; }
+.kl3 { background-clip: content-box; }
+
+/* ===== 4) linear-gradient ===== */
+.gl1 { background-image: linear-gradient(red, yellow); }
+.gl2 { background-image: linear-gradient(to right, red, yellow); }
+.gl3 { background-image: linear-gradient(45deg, blue, white); }
+.gl4 { background-image: linear-gradient(red 0%, yellow 50%, green 100%); }
+.gl5 { background-image: linear-gradient(red 50%, blue 50%); }
+.gl6 { background-image: linear-gradient(to bottom right, orange, purple); }
+
+/* ===== 5) radial-gradient ===== */
+.gr1 { background-image: radial-gradient(yellow, red); }
+.gr2 { background-image: radial-gradient(circle, yellow, red); }
+.gr3 { background-image: radial-gradient(circle at top left, yellow, red); }
+.gr4 { background-image: radial-gradient(circle, white 20%, blue 60%, black 100%); }
+.gr5 { background-image: radial-gradient(circle closest-side, yellow, red); }
+.gr6 { background-image: radial-gradient(circle at 30% 70%, white, green); }
+
+/* ===== 6) conic-gradient ===== */
+.gc1 { background-image: conic-gradient(red, yellow, green, blue, red); }
+.gc2 { background-image: conic-gradient(from 90deg, red, blue); }
+.pasta { width: 110px; border-radius: 50%; margin: auto; background-image: conic-gradient(red 0% 25%, orange 25% 50%, green 50% 75%, blue 75% 100%); }
+
+/* ===== 7) box-shadow ===== */
+.gol { height: 60px; margin: 10px; padding: 10px; background-color: #ffe9a8; }
+.bs1 { box-shadow: 5px 5px gray; }
+.bs2 { box-shadow: 5px 5px 10px gray; }
+.bs3 { box-shadow: 0 0 15px blue; }
+.bs4 { box-shadow: inset 0 0 15px black; }
+.bs5 { box-shadow: 10px 10px 0 5px orange; }
+.bs6 { box-shadow: 5px 5px red, 10px 10px blue; }
+
+/* ===== 8) overflow ===== */
+.tasma { height: 70px; border: 2px solid black; background-color: lightyellow; }
+.ov1 { overflow: visible; }
+.ov2 { overflow: hidden; }
+.ov3 { overflow: scroll; }
+.ov4 { overflow: auto; }
+
+/* ===== 9) z-index ===== */
+.zk { position: relative; height: 170px; background-color: #eee; border: 2px solid gray; }
+.zb { position: absolute; width: 100px; height: 100px; }
+.z1 { top: 15px; left: 20px; background-color: orange; }
+.z2 { top: 40px; left: 70px; background-color: lightblue; }
+.z3 { top: 65px; left: 120px; background-color: lightgreen; }
+.za1 { z-index: 1; }
+.za2 { z-index: 3; }
+.za3 { z-index: 2; }
+.zb1 { z-index: 3; }
+.zb2 { z-index: 1; }
+.zb3 { z-index: 2; }
+
+/* ===== 10-12) font ===== */
+.f1 { font-family: Arial, sans-serif; }
+.f2 { font-family: Georgia, serif; }
+.f3 { font-family: "Courier New", monospace; }
+.f4 { font-family: Verdana, sans-serif; }
+.fs1 { font-size: 14px; }
+.fs2 { font-size: 24px; }
+.fs3 { font-size: 150%; }
+.fs4 { font-size: 2em; }
+.fw1 { font-weight: normal; }
+.fw2 { font-weight: bold; }
+.fw3 { font-weight: 900; }
+.fy1 { font-style: italic; }
+.fk1 { font: italic bold 20px Georgia, serif; }
+.fk2 { font: bold 18px/30px Arial, sans-serif; }
+.fk3 { font: 16px "Courier New", monospace; }
+
+/* ===== 13-15) text ===== */
+.td1 { text-decoration: underline; }
+.td2 { text-decoration: overline; }
+.td3 { text-decoration: line-through; }
+.td4 { text-decoration: none; }
+.tt1 { text-transform: uppercase; }
+.tt2 { text-transform: lowercase; }
+.tt3 { text-transform: capitalize; }
+.ti { text-indent: 40px; }
+.ls { letter-spacing: 4px; }
+.ws { word-spacing: 20px; }
+.lh1 { line-height: 1; }
+.lh2 { line-height: 2; }
+.tsh1 { text-shadow: 2px 2px gray; }
+.tsh2 { text-shadow: 2px 2px 5px black; }
+.tsh3 { color: white; background-color: #14213d; text-shadow: 0 0 10px yellow; }
+.tsh4 { text-shadow: 2px 2px red, 4px 4px blue; }
+.tsh5 { color: white; background-color: orange; text-shadow: -1px -1px 0 black, 1px -1px 0 black, -1px 1px 0 black, 1px 1px 0 black; }
+
+/* ===== SAĞ KENAR KUTULARI ===== */
+aside .bolum {
+    border: 5px solid black;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 20px;
+    background-color: white;
+}
+
+aside .baslik {
+    margin-top: 0;
+}
+
+aside img {
+    width: 100%;
+    border-radius: 10px;
+}
