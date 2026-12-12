@@ -1,0 +1,193 @@
+/* ===== GENEL AYARLAR ===== */
+body {
+    width: 90%;
+    margin: auto;
+    background-color: #fbf4e6;
+    color: black;
+}
+
+/* ===== ÜST BÖLÜM ===== */
+header img {
+    width: 100%;
+}
+
+.ana {
+    text-align: center;
+    background-color: #2457d6;
+    color: white;
+    padding-block: 15px;
+    margin: 0;
+}
+
+/* ===== MENÜ ===== */
+nav {
+    background-color: black;
+    text-align: center;
+    padding-block: 15px;
+}
+
+nav a {
+    color: white;
+    padding-block: 15px;
+    padding-inline: 18px;
+}
+
+nav a:hover {
+    background-color: orange;
+    color: black;
+}
+
+/* ===== ANA BÖLÜM (solda) ve KENAR (sağda) ===== */
+main {
+    float: left;
+    width: 70%;
+    margin-top: 20px;
+}
+
+aside {
+    float: right;
+    width: 27%;
+    margin-top: 20px;
+}
+
+footer {
+    clear: both;
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding-block: 20px;
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+article p {
+    padding-inline: 20px;
+}
+
+article ol,
+article ul {
+    padding-inline-end: 20px;
+}
+
+/* ===== BAŞLIK, KOD KUTUSU, SONUÇ KUTUSU ===== */
+.baslik {
+    text-align: center;
+    background-color: black;
+    color: white;
+    padding-block: 10px;
+}
+
+.kod {
+    background-color: #222;
+    color: white;
+    padding: 12px;
+    margin: 10px 20px;
+    border-radius: 10px;
+}
+
+.sonuc {
+    background-color: white;
+    border: 3px dashed gray;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 10px 20px;
+}
+
+.etiket {
+    background-color: white;
+    padding: 4px 8px;
+}
+
+/* ===== 1) background-color ===== */
+.kutu { padding: 15px; margin-bottom: 8px; border: 2px solid black; }
+.c1 { background-color: orange; }
+.c2 { background-color: #2457d6; color: white; }
+
+/* ===== 2) background-image ===== */
+.i1 { background-image: url(resimler/desen.jpg); height: 80px; }
+
+/* ===== 3) background-repeat ===== */
+.hucre4 { display: inline-block; width: 21%; margin: 1%; }
+.hucre4 p { padding: 0; margin: 0; text-align: center; }
+.kutu2 { height: 110px; border: 2px solid black; }
+.t { background-image: url(resimler/desen.jpg); width: 80px; }
+.t1 { background-repeat: repeat; }
+.t2 { background-repeat: repeat-x; }
+.t3 { background-repeat: repeat-y; }
+.t4 { background-repeat: no-repeat; }
+
+/* ===== 4) background-position ===== */
+.hucre3 { display: inline-block; width: 28%; margin: 1%; }
+.hucre3 p { padding: 0; margin: 0; text-align: center; }
+.k { background-image: url(resimler/ikon.png); background-repeat: no-repeat; background-color: #ffe9a8; }
+.ps1 { background-position: left top; }
+.ps2 { background-position: center top; }
+.ps3 { background-position: right top; }
+.ps4 { background-position: center center; }
+.ps5 { background-position: right bottom; }
+.ps6 { background-position: 20px 30px; }
+
+/* ===== 5) background-attachment ===== */
+.kutu3 { height: 220px; border: 2px solid black; margin-bottom: 10px; padding: 10px; }
+.s1 { background-image: url(resimler/buyuk.jpg); background-attachment: scroll; }
+.s2 { background-image: url(resimler/buyuk.jpg); background-attachment: fixed; }
+
+/* ===== 6) background kısa yazım ===== */
+.kisa1, .kisa2, .kisa3 { height: 60px; }
+.kisa1 { background: orange; }
+.kisa2 { background: url(resimler/desen.jpg) repeat-x; }
+.kisa3 { background: #ffe9a8 url(resimler/ikon.png) no-repeat right center; }
+
+/* ===== 7) padding: 4, 3, 2, 1 değer ===== */
+.pa { background-color: lightblue; margin-bottom: 10px; }
+.ic { background-color: yellow; }
+.pe4 { padding: 10px 20px 30px 40px; }
+.pe3 { padding: 10px 40px 20px; }
+.pe2 { padding: 10px 40px; }
+.pe1 { padding: 25px; }
+
+/* ===== 8) margin: 4, 3, 2, 1 değer ===== */
+.mw { background-color: lightgray; border: 2px solid gray; margin-bottom: 10px; }
+.mb { background-color: lightgreen; }
+.me4 { margin: 10px 20px 30px 40px; }
+.me3 { margin: 10px 40px 20px; }
+.me2 { margin: 10px 40px; }
+.me1 { margin: 25px; }
+
+/* ===== 9) box model ===== */
+.bm-m { background-color: lightgray; border: 2px dashed gray; padding: 20px; }
+.bm-b { background-color: white; border: 10px solid blue; padding: 10px; }
+.bm-p { background-color: yellow; padding: 20px; }
+.bm-c { background-color: lightblue; padding: 15px; text-align: center; }
+.hesap { width: 200px; padding: 20px; border: 5px solid red; margin: 10px; background-color: lightyellow; }
+
+/* ===== 10-12) display ===== */
+.db { display: block; width: 150px; height: 50px; background-color: orange; margin-bottom: 5px; }
+.dn { display: inline; width: 150px; height: 50px; background-color: lightblue; }
+.dib { display: inline-block; width: 150px; height: 50px; background-color: lightgreen; margin: 5px; }
+
+/* ===== 13) menü uygulaması ===== */
+.menu { background-color: black; padding: 0; margin: 0; }
+.menu li { display: inline-block; }
+.menu a { display: block; color: white; padding: 12px 20px; }
+.menu a:hover { background-color: orange; color: black; }
+
+/* ===== SAĞ KENAR KUTULARI ===== */
+aside .bolum {
+    border: 5px solid black;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 20px;
+    background-color: white;
+}
+
+aside .baslik {
+    margin-top: 0;
+}
+
+aside img {
+    width: 100%;
+    border-radius: 10px;
+}
