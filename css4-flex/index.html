@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Flexbox Öğreniyoruz</title>
+<link rel="stylesheet" href="css4.css">
+<script src="lab.js"></script>
+</head>
+<body>
+<header>
+<img src="resimler/header.png" alt="Flexbox kutuları">
+<h1 class="ana">CSS Flexbox: Kutuları Hizalamanın Kolay Yolu</h1>
+</header>
+
+<nav>
+<a href="#lab">🧪 Laboratuvar</a><a href="#flex">display:flex</a><a href="#direction">flex-direction</a><a href="#justify">justify-content</a><a href="#align">align-items</a><a href="#wrap">flex-wrap</a><a href="#content">align-content / flex-flow</a><a href="#gap">gap</a><a href="#grow">flex-grow</a><a href="#basis">flex-basis / flex-shrink</a><a href="#kisa">flex kısa yazım</a><a href="#order">order / align-self</a><a href="#auto">margin:auto</a><a href="#menu">Uygulama: Menü</a><a href="#galeri">Uygulama: Galeri</a><a href="#ortala">Uygulama: Ortalama</a><a href="#sayfa">Uygulama: Sayfa Düzeni</a>
+</nav>
+
+<section id="lab" class="lab-bolum">
+<h2 class="baslik">🧪 Flex Laboratuvarı: Dene ve Gör!</h2>
+<article>
+<p>Soldaki düğmelere bas, sağdaki kutuların nasıl değiştiğini izle. Altta <b>CSS kodunun</b> da senin için nasıl yazıldığını göreceksin. Önce kutulara tıklayarak birini seç, sonra <b>eleman düğmelerini</b> dene. En alttaki <b>görevleri</b> tamamlamaya çalış!</p>
+<div class="lab">
+  <div class="lab-sol">
+    <div class="panel">
+      <h3>1) Kapsayıcı ayarları</h3>
+      <div id="kap-kontrol"></div>
+      <div class="kontrol"><p class="kontrol-ad">kutu sayısı</p>
+        <div class="dugmeler"><button type="button" id="az">−</button><span class="sayi"><b id="sayi">4</b></span><button type="button" id="cok">+</button></div></div>
+    </div>
+    <div class="panel">
+      <h3>2) Seçili kutu: <span class="no" id="secili-no">1</span></h3>
+      <p class="kucuk">Önizlemede bir kutuya tıkla, sonra aşağıdan ayar yap.</p>
+      <div id="elm-kontrol"></div>
+    </div>
+    <button type="button" id="sifirla" class="buyuk">↺ Her şeyi sıfırla</button>
+  </div>
+  <div class="lab-sag">
+    <p id="eksen-bilgi" class="eksen-bilgi"></p>
+    <div id="onizleme"></div>
+    <p id="aciklama" class="aciklama"></p>
+  </div>
+</div>
+<div class="lab-alt">
+<h3>Senin için yazılan CSS kodu</h3>
+<div class="kod" id="kod"></div>
+<h3>🎯 Görevler</h3>
+<ul id="gorevler"></ul>
+<p id="puan" class="puan"></p>
+<button type="button" id="gorev-sifirla">Görevleri sıfırla</button>
+</div>
+</article>
+</section>
+
+<div class="sayfa">
+<main>
+<section id="flex">
+<h2 class="baslik">1) display:flex - Flex Nedir?</h2>
+<article>
+<p>Flex, kutuları <b>yan yana, alt alta, ortalanmış ya da dağıtılmış</b> dizmenin en kolay yoludur. Bir kutuya <b>display:flex</b> yazarsan o kutu <b>kapsayıcı (container)</b> olur. İçindeki <b>doğrudan çocuklar</b> da <b>eleman (flex item)</b> olur.</p><p>Aşağıda aynı 3 kutu var. Birincisi normal (block), ikincisi flex. Fark: block kutular alt alta, flex kutular yan yana dizilir.</p><img src="resimler/kavram.jpg" alt="Kapsayıcı ve eleman şeması" class="orta-resim">
+<div class="kod"><b style="color:#ffd23f">.b0</b> {<br>&nbsp;&nbsp;display: block;<br>}<br><br><b style="color:#ffd23f">.f0</b> {<br>&nbsp;&nbsp;display: flex;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>display: block (normal)</b></p><div class="demo b0"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>display: flex</b></p><div class="demo f0"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+</div>
+<p class="not">💡 Sadece kapsayıcıya display:flex yazılır. Elemanlara bir şey yazmana gerek yok.</p>
+</article>
+</section>
+<section id="direction">
+<h2 class="baslik">2) flex-direction - Yön</h2>
+<article>
+<p><b>flex-direction</b> kutuların hangi yöne dizileceğini belirler. Bu yön <b>ana eksen (main axis)</b> olur. Ana eksene dik olan yön de <b>çapraz eksen (cross axis)</b> olur.</p><p><b>row</b> = satır (soldan sağa, varsayılan), <b>column</b> = sütun (yukarıdan aşağı). <b>-reverse</b> eklersen sıra tersine döner.</p><img src="resimler/eksen.jpg" alt="Ana eksen ve çapraz eksen" class="orta-resim">
+<div class="kod"><b style="color:#ffd23f">.fd0</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;flex-direction: row;<br>}<br><br><b style="color:#ffd23f">.fd1</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;flex-direction: row-reverse;<br>}<br><br><b style="color:#ffd23f">.fd2</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;flex-direction: column;<br>}<br><br><b style="color:#ffd23f">.fd3</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;flex-direction: column-reverse;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>flex-direction: row</b></p><div class="demo fd0"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>flex-direction: row-reverse</b></p><div class="demo fd1"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>flex-direction: column</b></p><div class="demo fd2"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>flex-direction: column-reverse</b></p><div class="demo fd3"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+</div>
+<p class="not">💡 column yazınca ana eksen dikey olur. Bu yüzden justify-content da dikey çalışır!</p>
+</article>
+</section>
+<section id="justify">
+<h2 class="baslik">3) justify-content - Ana Eksende Hizalama</h2>
+<article>
+<p><b>justify-content</b> kutuları <b>ana eksen</b> boyunca hizalar. Satır düzeninde bu, yatay hizalamadır. Kutuların arasında boş yer kaldıysa o boşluğun nasıl dağıtılacağını söyler.</p><p>Aşağıdaki 6 değeri tek tek karşılaştır.</p>
+<div class="kod"><b style="color:#ffd23f">.jc0</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;justify-content: flex-start;<br>}<br><br><b style="color:#ffd23f">.jc1</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;justify-content: center;<br>}<br><br><b style="color:#ffd23f">.jc2</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;justify-content: flex-end;<br>}<br><br><b style="color:#ffd23f">.jc3</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;justify-content: space-between;<br>}<br><br><b style="color:#ffd23f">.jc4</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;justify-content: space-around;<br>}<br><br><b style="color:#ffd23f">.jc5</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;justify-content: space-evenly;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>justify-content: flex-start</b></p><div class="demo jc0"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>justify-content: center</b></p><div class="demo jc1"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>justify-content: flex-end</b></p><div class="demo jc2"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>justify-content: space-between</b></p><div class="demo jc3"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>justify-content: space-around</b></p><div class="demo jc4"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>justify-content: space-evenly</b></p><div class="demo jc5"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+</div>
+<p class="not">💡 space-between: kenarlara yaslar. space-around: her kutunun iki yanına eşit boşluk. space-evenly: tüm boşluklar eşit.</p>
+</article>
+</section>
+<section id="align">
+<h2 class="baslik">4) align-items - Çapraz Eksende Hizalama</h2>
+<article>
+<p><b>align-items</b> kutuları <b>çapraz eksen</b> boyunca hizalar. Satır düzeninde bu, <b>dikey hizalamadır</b>. Bir şeyi tam ortaya koymak için justify-content ve align-items birlikte kullanılır.</p><p>Bu bölümdeki kapsayıcıların yüksekliği 190px. Kutuların yükseklikleri farklı olduğuna dikkat et.</p>
+<div class="kod"><b style="color:#ffd23f">.ai0</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;align-items: stretch;<br>}<br><br><b style="color:#ffd23f">.ai1</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;align-items: flex-start;<br>}<br><br><b style="color:#ffd23f">.ai2</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;align-items: center;<br>}<br><br><b style="color:#ffd23f">.ai3</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;align-items: flex-end;<br>}<br><br><b style="color:#ffd23f">.ai4</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;align-items: baseline;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>align-items: stretch</b></p><div class="demo ai0"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>align-items: flex-start</b></p><div class="demo ai1"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>align-items: center</b></p><div class="demo ai2"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>align-items: flex-end</b></p><div class="demo ai3"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>align-items: baseline</b></p><div class="demo ai4"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+</div>
+<p class="not">💡 stretch (varsayılan): kutuya yükseklik vermediysen kapsayıcıyı doldurur.</p>
+</article>
+</section>
+<section id="wrap">
+<h2 class="baslik">5) flex-wrap - Satır Atlama</h2>
+<article>
+<p>Kutular sığmazsa ne olur? <b>flex-wrap: nowrap</b> (varsayılan) ise kutular <b>sıkışır</b>, küçülür. <b>flex-wrap: wrap</b> yazarsan sığmayan kutular <b>alt satıra geçer</b>.</p><p>Aşağıda 7 kutu var ve her biri 120px genişliğinde.</p>
+<div class="kod"><b style="color:#ffd23f">.fw0</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;flex-wrap: nowrap;<br>}<br><b style="color:#ffd23f">.fw0 .k</b> {<br>&nbsp;&nbsp;width: 120px;<br>}<br><br><b style="color:#ffd23f">.fw1</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;flex-wrap: wrap;<br>}<br><b style="color:#ffd23f">.fw1 .k</b> {<br>&nbsp;&nbsp;width: 120px;<br>}<br><br><b style="color:#ffd23f">.fw2</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;flex-wrap: wrap-reverse;<br>}<br><b style="color:#ffd23f">.fw2 .k</b> {<br>&nbsp;&nbsp;width: 120px;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>flex-wrap: nowrap</b></p><div class="demo fw0"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div><div class="k k7">7</div></div>
+<p class="etiket-b"><b>flex-wrap: wrap</b></p><div class="demo fw1"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div><div class="k k7">7</div></div>
+<p class="etiket-b"><b>flex-wrap: wrap-reverse</b></p><div class="demo fw2"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div><div class="k k7">7</div></div>
+</div>
+</article>
+</section>
+<section id="content">
+<h2 class="baslik">6) align-content ve flex-flow</h2>
+<article>
+<p><b>align-content</b>, kutular <b>birden fazla satıra</b> bölündüğünde (flex-wrap: wrap) satırları çapraz eksende hizalar. Tek satır varsa işe yaramaz!</p><p><b>flex-flow</b> bir kısa yazımdır: <b>flex-direction</b> ve <b>flex-wrap</b> değerlerini tek satırda yazarsın. Örnek: <b>flex-flow: column wrap;</b></p>
+<div class="kod"><b style="color:#ffd23f">.ac0</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;flex-wrap: wrap;<br>&nbsp;&nbsp;align-content: stretch;<br>}<br><b style="color:#ffd23f">.ac0 .k</b> {<br>&nbsp;&nbsp;width: 120px;<br>}<br><br><b style="color:#ffd23f">.ac1</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;flex-wrap: wrap;<br>&nbsp;&nbsp;align-content: flex-start;<br>}<br><b style="color:#ffd23f">.ac1 .k</b> {<br>&nbsp;&nbsp;width: 120px;<br>}<br><br><b style="color:#ffd23f">.ac2</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;flex-wrap: wrap;<br>&nbsp;&nbsp;align-content: center;<br>}<br><b style="color:#ffd23f">.ac2 .k</b> {<br>&nbsp;&nbsp;width: 120px;<br>}<br><br><b style="color:#ffd23f">.ac3</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;flex-wrap: wrap;<br>&nbsp;&nbsp;align-content: space-between;<br>}<br><b style="color:#ffd23f">.ac3 .k</b> {<br>&nbsp;&nbsp;width: 120px;<br>}<br><br><b style="color:#ffd23f">.ff</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;flex-flow: column wrap;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>align-content: stretch</b></p><div class="demo ac0"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div><div class="k k7">7</div></div>
+<p class="etiket-b"><b>align-content: flex-start</b></p><div class="demo ac1"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div><div class="k k7">7</div></div>
+<p class="etiket-b"><b>align-content: center</b></p><div class="demo ac2"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div><div class="k k7">7</div></div>
+<p class="etiket-b"><b>align-content: space-between</b></p><div class="demo ac3"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div><div class="k k7">7</div></div>
+<p class="etiket-b"><b>flex-flow: column wrap</b></p><div class="demo ff"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div><div class="k k7">7</div></div>
+</div>
+<p class="not">💡 align-items kutuları satır içinde hizalar. align-content satırların kendisini hizalar.</p>
+</article>
+</section>
+<section id="gap">
+<h2 class="baslik">7) gap - Kutular Arası Boşluk</h2>
+<article>
+<p><b>gap</b>, kutuların arasına boşluk koyar. Her kutuya tek tek margin yazmak yerine kapsayıcıya <b>gap</b> yazman yeter. <b>column-gap</b> yan yana olanlar arasını, <b>row-gap</b> alt alta olanlar arasını ayarlar.</p>
+<div class="kod"><b style="color:#ffd23f">.gp0</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;gap: 0px;<br>}<br><br><b style="color:#ffd23f">.gp1</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;gap: 10px;<br>}<br><br><b style="color:#ffd23f">.gp2</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;gap: 30px;<br>}<br><br><b style="color:#ffd23f">.gp3</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;column-gap: 50px;<br>&nbsp;&nbsp;row-gap: 10px;<br>&nbsp;&nbsp;flex-wrap: wrap;<br>}<br><b style="color:#ffd23f">.gp3 .k</b> {<br>&nbsp;&nbsp;width: 130px;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>gap: 0px</b></p><div class="demo gp0"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>gap: 10px</b></p><div class="demo gp1"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>gap: 30px</b></p><div class="demo gp2"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>column-gap: 50px; row-gap: 10px;</b></p><div class="demo gp3"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div><div class="k k7">7</div></div>
+</div>
+<p class="not">💡 gap sadece kutuların ARASINA boşluk koyar, kenarlara koymaz. margin ise kutunun etrafına koyardı.</p>
+</article>
+</section>
+<section id="grow">
+<h2 class="baslik">8) flex-grow - Büyüme</h2>
+<article>
+<p>Kutuların yanında boş yer kaldıysa o boş yeri kim alsın? <b>flex-grow</b> kutunun boş yerden <b>ne kadar pay alacağını</b> söyler. Varsayılan değer <b>0</b> yani büyüme yok.</p><p>Değerler bir oran gibi çalışır: 2 yazılan kutu, 1 yazılan kutunun 2 katı pay alır.</p>
+<div class="kod"><b style="color:#ffd23f">.gr0</b> {<br>&nbsp;&nbsp;display: flex;<br>}<br><br><b style="color:#ffd23f">.gr1</b> {<br>&nbsp;&nbsp;display: flex;<br>}<br><b style="color:#ffd23f">.gr1 .k2</b> {<br>&nbsp;&nbsp;flex-grow: 1;<br>}<br><br><b style="color:#ffd23f">.gr2</b> {<br>&nbsp;&nbsp;display: flex;<br>}<br><b style="color:#ffd23f">.gr2 .k</b> {<br>&nbsp;&nbsp;flex-grow: 1;<br>}<br><br><b style="color:#ffd23f">.gr3</b> {<br>&nbsp;&nbsp;display: flex;<br>}<br><b style="color:#ffd23f">.gr3 .k1</b> {<br>&nbsp;&nbsp;flex-grow: 1;<br>}<br><b style="color:#ffd23f">.gr3 .k2</b> {<br>&nbsp;&nbsp;flex-grow: 2;<br>}<br><b style="color:#ffd23f">.gr3 .k3</b> {<br>&nbsp;&nbsp;flex-grow: 1;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>flex-grow yok (boşluk boş kalır)</b></p><div class="demo gr0"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>Sadece 2 numaralı kutuda flex-grow: 1</b></p><div class="demo gr1"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>Hepsinde flex-grow: 1</b></p><div class="demo gr2"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>flex-grow: 1 / 2 / 1</b></p><div class="demo gr3"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+</div>
+<p class="not">💡 flex-grow elemanlara yazılır, kapsayıcıya değil!</p>
+</article>
+</section>
+<section id="basis">
+<h2 class="baslik">9) flex-basis ve flex-shrink</h2>
+<article>
+<p><b>flex-basis</b>, kutunun büyümeden/küçülmeden önceki <b>başlangıç boyutudur</b>. Satır düzeninde width gibi davranır.</p><p><b>flex-shrink</b>, yer yetmediğinde kutunun <b>küçülüp küçülmeyeceğini</b> belirler. 1 = küçülebilir (varsayılan), 0 = küçülmez.</p>
+<div class="kod"><b style="color:#ffd23f">.bs0</b> {<br>&nbsp;&nbsp;display: flex;<br>}<br><b style="color:#ffd23f">.bs0 .k1</b> {<br>&nbsp;&nbsp;flex-basis: 250px;<br>}<br><br><b style="color:#ffd23f">.bs1</b> {<br>&nbsp;&nbsp;display: flex;<br>}<br><b style="color:#ffd23f">.bs1 .k</b> {<br>&nbsp;&nbsp;width: 300px;<br>}<br><br><b style="color:#ffd23f">.bs2</b> {<br>&nbsp;&nbsp;display: flex;<br>}<br><b style="color:#ffd23f">.bs2 .k</b> {<br>&nbsp;&nbsp;width: 300px;<br>}<br><b style="color:#ffd23f">.bs2 .k1</b> {<br>&nbsp;&nbsp;flex-shrink: 0;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>flex-basis: 250px (1 numaralı kutu)</b></p><div class="demo bs0"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>3 kutu x 300px, sığmıyor: kutular küçülür (flex-shrink: 1)</b></p><div class="demo bs1"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>1 numaralı kutuda flex-shrink: 0 (küçülmez)</b></p><div class="demo bs2"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+</div>
+</article>
+</section>
+<section id="kisa">
+<h2 class="baslik">10) flex - Kısa Yazım</h2>
+<article>
+<p><b>flex</b> özelliği üç şeyi tek satırda yazar: <b>flex: grow shrink basis;</b></p><p>Örnek: <b>flex: 0 0 150px</b> = büyüme yok, küçülme yok, 150px genişlik. En çok kullanılan: <b>flex: 1</b> yani boş yeri eşit paylaş.</p>
+<div class="kod"><b style="color:#ffd23f">.sh0</b> {<br>&nbsp;&nbsp;display: flex;<br>}<br><b style="color:#ffd23f">.sh0 .k</b> {<br>&nbsp;&nbsp;flex: 1;<br>}<br><br><b style="color:#ffd23f">.sh1</b> {<br>&nbsp;&nbsp;display: flex;<br>}<br><b style="color:#ffd23f">.sh1 .k1</b> {<br>&nbsp;&nbsp;flex: 0 0 150px;<br>}<br><b style="color:#ffd23f">.sh1 .k2</b> {<br>&nbsp;&nbsp;flex: 1;<br>}<br><b style="color:#ffd23f">.sh1 .k3</b> {<br>&nbsp;&nbsp;flex: 2;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>Hepsine flex: 1 (eşit paylaşım)</b></p><div class="demo sh0"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>k1: flex: 0 0 150px | k2: flex: 1 | k3: flex: 2</b></p><div class="demo sh1"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+</div>
+</article>
+</section>
+<section id="order">
+<h2 class="baslik">11) order ve align-self</h2>
+<article>
+<p><b>order</b> HTML kodunu değiştirmeden kutuların <b>sırasını</b> değiştirir. Varsayılan 0. Küçük sayı önce gelir. Negatif sayı yazabilirsin.</p><p><b>align-self</b> tek bir kutunun çapraz eksendeki hizasını <b>diğerlerinden bağımsız</b> değiştirir.</p>
+<div class="kod"><b style="color:#ffd23f">.od0</b> {<br>&nbsp;&nbsp;display: flex;<br>}<br><b style="color:#ffd23f">.od0 .k1</b> {<br>&nbsp;&nbsp;order: 3;<br>}<br><br><b style="color:#ffd23f">.od1</b> {<br>&nbsp;&nbsp;display: flex;<br>}<br><b style="color:#ffd23f">.od1 .k3</b> {<br>&nbsp;&nbsp;order: -1;<br>}<br><br><b style="color:#ffd23f">.as0</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;align-items: flex-start;<br>}<br><b style="color:#ffd23f">.as0 .k2</b> {<br>&nbsp;&nbsp;align-self: center;<br>}<br><b style="color:#ffd23f">.as0 .k3</b> {<br>&nbsp;&nbsp;align-self: flex-end;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>1 numaralı kutu: order: 3 (sona gider)</b></p><div class="demo od0"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>3 numaralı kutu: order: -1 (başa gelir)</b></p><div class="demo od1"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>align-items: flex-start; 2: align-self: center; 3: align-self: flex-end</b></p><div class="demo as0"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+</div>
+</article>
+</section>
+<section id="auto">
+<h2 class="baslik">12) margin:auto Sihri</h2>
+<article>
+<p>Flex içinde <b>margin: auto</b> boş yerin tamamını alır. <b>margin-left: auto</b> yazılan kutu en sağa itilir. <b>margin: auto</b> yazılan kutu hem yatayda hem dikeyde tam ortaya gelir.</p>
+<div class="kod"><b style="color:#ffd23f">.ma0</b> {<br>&nbsp;&nbsp;display: flex;<br>}<br><b style="color:#ffd23f">.ma0 .k3</b> {<br>&nbsp;&nbsp;margin-left: auto;<br>}<br><br><b style="color:#ffd23f">.ma1</b> {<br>&nbsp;&nbsp;display: flex;<br>}<br><b style="color:#ffd23f">.ma1 .k2</b> {<br>&nbsp;&nbsp;margin: auto;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>3 numaralı kutuda margin-left: auto</b></p><div class="demo ma0"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>2 numaralı kutuda margin: auto</b></p><div class="demo ma1"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+</div>
+<p class="not">💡 Menüde son bağlantıyı sağa atmak için bu yöntemi kullanacağız.</p>
+</article>
+</section>
+<section id="menu">
+<h2 class="baslik">13) Uygulama: Flex Menü</h2>
+<article>
+<p>Bir menü yapalım. Bağlantılar <b>display:flex</b> ile yan yana dizilir. <b>Giriş Yap</b> bağlantısı <b>margin-left:auto</b> ile en sağa gider.</p>
+<div class="kod"><b style="color:#ffd23f">.menu</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;background-color: #222;<br>}<br><b style="color:#ffd23f">.menu a</b> {<br>&nbsp;&nbsp;color: white;<br>&nbsp;&nbsp;padding: 14px 18px;<br>}<br><b style="color:#ffd23f">.menu a:hover</b> {<br>&nbsp;&nbsp;background-color: orange;<br>&nbsp;&nbsp;color: black;<br>}<br><b style="color:#ffd23f">.menu .son</b> {<br>&nbsp;&nbsp;margin-left: auto;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>Flex menü</b></p><div class="menu"><a href="#menu">Ana Sayfa</a><a href="#menu">Ürünler</a><a href="#menu">Hakkımızda</a><a class="son" href="#menu">Giriş Yap</a></div>
+</div>
+</article>
+</section>
+<section id="galeri">
+<h2 class="baslik">14) Uygulama: Resim Galerisi</h2>
+<article>
+<p>6 resimli kartı <b>flex-wrap: wrap</b> ile dizelim. Her karta <b>flex: 1 1 30%</b> yazdık: kart en az %30 genişliğinde başlar, boşluk kalırsa büyür, sıkışırsa küçülür. Tarayıcı penceresini küçült ve kartların satır değiştirmesini izle!</p>
+<div class="kod"><b style="color:#ffd23f">.galeri</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;flex-wrap: wrap;<br>&nbsp;&nbsp;gap: 10px;<br>}<br><b style="color:#ffd23f">.kart</b> {<br>&nbsp;&nbsp;flex: 1 1 30%;<br>&nbsp;&nbsp;border: 2px solid black;<br>&nbsp;&nbsp;background-color: white;<br>}<br><b style="color:#ffd23f">.kart img</b> {<br>&nbsp;&nbsp;width: 100%;<br>&nbsp;&nbsp;display: block;<br>}<br><b style="color:#ffd23f">.kart p</b> {<br>&nbsp;&nbsp;text-align: center;<br>&nbsp;&nbsp;margin: 8px;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>Resim galerisi</b></p><div class="galeri"><div class="kart"><img src="resimler/gunes.jpg" alt="Gün batımı"><p>Gün batımı</p></div><div class="kart"><img src="resimler/sehir.jpg" alt="Şehir"><p>Şehir</p></div><div class="kart"><img src="resimler/deniz.jpg" alt="Deniz"><p>Deniz</p></div><div class="kart"><img src="resimler/orman.jpg" alt="Orman"><p>Orman</p></div><div class="kart"><img src="resimler/col.jpg" alt="Çöl"><p>Çöl</p></div><div class="kart"><img src="resimler/dag.jpg" alt="Dağ"><p>Dağ</p></div></div>
+</div>
+</article>
+</section>
+<section id="ortala">
+<h2 class="baslik">15) Uygulama: Tam Ortalama</h2>
+<article>
+<p>Bir şeyi sayfanın tam ortasına koymak eskiden çok zordu. Flex ile sadece <b>3 satır</b>: <b>display:flex</b>, <b>justify-content:center</b> (yatay), <b>align-items:center</b> (dikey). Kapsayıcıya bir <b>height</b> vermeyi unutma!</p>
+<div class="kod"><b style="color:#ffd23f">.orta</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;justify-content: center;<br>&nbsp;&nbsp;align-items: center;<br>&nbsp;&nbsp;height: 200px;<br>&nbsp;&nbsp;background-color: #bfe3ff;<br>}<br><b style="color:#ffd23f">.orta-kutu</b> {<br>&nbsp;&nbsp;background-color: white;<br>&nbsp;&nbsp;border: 3px solid black;<br>&nbsp;&nbsp;padding: 20px;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>Tam ortalama</b></p><div class="orta"><div class="orta-kutu">Tam ortadayım!</div></div>
+</div>
+</article>
+</section>
+<section id="sayfa">
+<h2 class="baslik">16) Uygulama: Sayfa Düzeni</h2>
+<article>
+<p>Önceki sitelerde <b>main</b> ve <b>aside</b> yan yana gelsin diye <b>float</b> kullandık, sonra footer için <b>clear:both</b> yazdık. Flex ile çok kolay: ikisini saran kutuya <b>display:flex</b> yaz, <b>main</b>'e <b>flex:1</b> (kalan yeri doldur), <b>aside</b>'a <b>flex: 0 0 30%</b> (sabit genişlik) ver. clear gerekmez!</p><p><b>Bu sayfanın kendisi de böyle yapıldı.</b></p>
+<div class="kod"><b style="color:#ffd23f">.m-orta</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;gap: 10px;<br>}<br><b style="color:#ffd23f">.m-ana</b> {<br>&nbsp;&nbsp;flex: 1;<br>&nbsp;&nbsp;background-color: #ffe9a8;<br>}<br><b style="color:#ffd23f">.m-yan</b> {<br>&nbsp;&nbsp;flex: 0 0 30%;<br>&nbsp;&nbsp;background-color: #bfe3ff;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>Mini sayfa düzeni</b></p><div class="mini"><div class="m-ust">header</div><div class="m-orta"><div class="m-ana">main (flex: 1)</div><div class="m-yan">aside (30%)</div></div><div class="m-alt">footer</div></div>
+</div>
+<p class="not">💡 float'ta main'in yüksekliği aside'dan kısa kalabiliyordu. Flex'te kutular aynı boyda uzar (stretch).</p>
+</article>
+</section>
+
+</main>
+
+<aside>
+<div class="bolum">
+<h3 class="baslik">Temel Kavramlar</h3>
+<img src="resimler/kavram.jpg" alt="Kapsayıcı ve eleman">
+<ul>
+<li><b>Kapsayıcı (container):</b> display:flex yazılan kutu</li>
+<li><b>Eleman (item):</b> kapsayıcının çocukları</li>
+<li><b>Ana eksen:</b> kutuların dizildiği yön</li>
+<li><b>Çapraz eksen:</b> ana eksene dik yön</li>
+</ul>
+</div>
+<div class="bolum">
+<h3 class="baslik">Kapsayıcıya Yazılır</h3>
+<ul>
+<li>display: flex</li>
+<li>flex-direction</li>
+<li>flex-wrap</li>
+<li>flex-flow</li>
+<li>justify-content</li>
+<li>align-items</li>
+<li>align-content</li>
+<li>gap</li>
+</ul>
+</div>
+<div class="bolum">
+<h3 class="baslik">Elemana Yazılır</h3>
+<ul>
+<li>flex-grow</li>
+<li>flex-shrink</li>
+<li>flex-basis</li>
+<li>flex</li>
+<li>order</li>
+<li>align-self</li>
+<li>margin: auto</li>
+</ul>
+</div>
+<div class="bolum">
+<h3 class="baslik">Eksenler</h3>
+<img src="resimler/eksen.jpg" alt="Eksenler">
+<p class="yan-yazi">row: ana eksen yatay. column: ana eksen dikey. justify-content ana ekseni, align-items çapraz ekseni hizalar.</p>
+</div>
+<div class="bolum">
+<h3 class="baslik">Küçük Sözlük</h3>
+<ul>
+<li>flex = esnek</li>
+<li>container = kapsayıcı</li>
+<li>item = eleman</li>
+<li>direction = yön</li>
+<li>wrap = sarmak, alt satıra geçmek</li>
+<li>grow = büyümek</li>
+<li>shrink = küçülmek</li>
+<li>basis = başlangıç boyutu</li>
+<li>gap = boşluk</li>
+<li>order = sıra</li>
+<li>justify = yaslamak, hizalamak</li>
+<li>align = hizalamak</li>
+</ul>
+</div>
+<div class="bolum">
+<h3 class="baslik">Konular</h3>
+<ol><li><a href="#flex">1) display:flex - Flex Nedir?</a></li><li><a href="#direction">2) flex-direction - Yön</a></li><li><a href="#justify">3) justify-content - Ana Eksende Hizalama</a></li><li><a href="#align">4) align-items - Çapraz Eksende Hizalama</a></li><li><a href="#wrap">5) flex-wrap - Satır Atlama</a></li><li><a href="#content">6) align-content ve flex-flow</a></li><li><a href="#gap">7) gap - Kutular Arası Boşluk</a></li><li><a href="#grow">8) flex-grow - Büyüme</a></li><li><a href="#basis">9) flex-basis ve flex-shrink</a></li><li><a href="#kisa">10) flex - Kısa Yazım</a></li><li><a href="#order">11) order ve align-self</a></li><li><a href="#auto">12) margin:auto Sihri</a></li><li><a href="#menu">13) Uygulama: Flex Menü</a></li><li><a href="#galeri">14) Uygulama: Resim Galerisi</a></li><li><a href="#ortala">15) Uygulama: Tam Ortalama</a></li><li><a href="#sayfa">16) Uygulama: Sayfa Düzeni</a></li></ol>
+</div>
+</aside>
+</div>
+
+<footer>
+<p>CSS Flexbox Konu Sitesi | Deneyerek öğren!</p>
+</footer>
+</body>
+</html>

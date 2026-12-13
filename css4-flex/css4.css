@@ -1,0 +1,630 @@
+/* ===== GENEL AYARLAR ===== */
+body {
+    width: 90%;
+    margin: auto;
+    background-color: #fbf4e6;
+    color: black;
+}
+
+/* ===== ÜST BÖLÜM ===== */
+header img {
+    width: 100%;
+    display: block;
+}
+
+.ana {
+    text-align: center;
+    background-color: #2457d6;
+    color: white;
+    padding-block: 15px;
+    margin: 0;
+}
+
+/* ===== MENÜ (artık flex!) ===== */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    background-color: black;
+}
+
+nav a {
+    color: white;
+    padding-block: 15px;
+    padding-inline: 14px;
+}
+
+nav a:hover {
+    background-color: orange;
+    color: black;
+}
+
+/* ===== SAYFA DÜZENİ (main + aside, flex ile) ===== */
+.sayfa {
+    display: flex;
+    gap: 3%;
+    align-items: flex-start;
+    margin-top: 20px;
+}
+
+main {
+    flex: 1;
+    min-width: 0;
+}
+
+aside {
+    flex: 0 0 27%;
+}
+
+footer {
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding-block: 20px;
+    margin-top: 20px;
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+article p {
+    padding-inline: 20px;
+}
+
+/* ===== BAŞLIK, KOD KUTUSU, SONUÇ KUTUSU ===== */
+.baslik {
+    text-align: center;
+    background-color: black;
+    color: white;
+    padding-block: 10px;
+    margin-block: 0;
+}
+
+.kod {
+    background-color: #222;
+    color: white;
+    padding: 12px;
+    margin: 10px 20px;
+    border-radius: 10px;
+}
+
+.sonuc {
+    background-color: white;
+    border: 3px dashed gray;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 10px 20px;
+}
+
+.not {
+    background-color: #fff3b0;
+    border-left: 8px solid orange;
+    margin: 10px 20px;
+    padding: 10px 14px !important;
+}
+
+.etiket-b {
+    margin: 14px 0 6px;
+    padding: 0 !important;
+}
+
+.orta-resim {
+    display: block;
+    width: 60%;
+    margin: 10px auto;
+    border: 3px solid black;
+}
+
+/* ===== KENAR ÇUBUĞU ===== */
+.bolum {
+    border: 5px solid black;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    background-color: white;
+    overflow: hidden;
+}
+
+.bolum .baslik {
+    padding-block: 8px;
+}
+
+.bolum img {
+    display: block;
+    width: 90%;
+    margin: 10px auto;
+}
+
+.yan-yazi {
+    padding-inline: 15px;
+}
+
+/* ===== DEMO KUTULARI (bölümlerde kullanılır) ===== */
+.demo {
+    height: 190px;
+    border: 3px solid #14213d;
+    background-color: #eef2f7;
+    overflow: auto;
+}
+
+
+.k {
+    width: 70px;
+    border: 2px solid black;
+    text-align: center;
+    font-weight: bold;
+    padding-block: 14px;
+    box-sizing: border-box;
+}
+
+.k1 { background-color: #f2a93b; padding-block: 14px; }
+.k2 { background-color: #5bb5a2; padding-block: 34px; }
+.k3 { background-color: #d9487a; padding-block: 22px; }
+.k4 { background-color: #8e7cc3; padding-block: 44px; }
+.k5 { background-color: #4aa8e8; padding-block: 18px; }
+.k6 { background-color: #e8742c; padding-block: 30px; }
+.k7 { background-color: #9bc53d; padding-block: 24px; }
+
+/* ===== UYGULAMA ÖRNEKLERİ ===== */
+.mini div { padding: 12px; text-align: center; border: 2px solid black; }
+.mini .m-orta { border: none; padding: 10px 0; }
+.m-ust { background-color: #f2a93b; }
+.m-alt { background-color: #5bb5a2; }
+.m-ana, .m-yan { height: 90px; }
+
+/* ===== FLEX LABORATUVARI ===== */
+.lab-bolum { margin-top: 20px; }
+
+.lab {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-inline: 20px;
+    padding-bottom: 20px;
+}
+
+.lab-sol { flex: 1 1 330px; }
+.lab-sag { flex: 2 1 460px; min-width: 0; position: sticky; top: 10px; align-self: flex-start; }
+.lab-alt { padding-inline: 20px; }
+
+.lab h3 { margin: 8px 0; }
+
+.panel {
+    background-color: white;
+    border: 3px solid black;
+    border-radius: 14px;
+    padding: 6px 14px 12px;
+    margin-bottom: 14px;
+}
+
+.kontrol-ad {
+    margin: 10px 0 4px;
+    font-weight: bold;
+    color: #2457d6;
+    padding: 0 !important;
+}
+
+.dugmeler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+}
+
+.lab button {
+    padding: 6px 10px;
+    border: 2px solid black;
+    border-radius: 8px;
+    background-color: #f1f1f1;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.lab button:hover { background-color: #ffe08a; }
+.lab button.aktif { background-color: #2457d6; color: white; }
+
+.buyuk { width: 100%; padding: 12px !important; font-weight: bold; background-color: #ffd0d0 !important; }
+
+.sayi { padding: 0 10px; font-size: 18px; }
+.no { background-color: orange; padding: 2px 10px; border-radius: 10px; }
+.kucuk { font-size: 13px; color: #555; margin: 0 0 4px; padding: 0 !important; }
+
+.eksen-bilgi {
+    background-color: #fff3b0;
+    border-radius: 10px;
+    padding: 8px 12px !important;
+    margin: 0 0 10px;
+}
+
+#onizleme {
+    height: 340px;
+    overflow: auto;
+    background-color: #f7f9fc;
+    border: 4px solid black;
+}
+
+.lab-kutu {
+    box-sizing: border-box;
+    border: 2px solid black;
+    padding-inline: 12px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.lab-kutu.secili { outline: 4px dashed black; outline-offset: 2px; }
+
+.aciklama {
+    background-color: #e3f6e3;
+    border-left: 8px solid green;
+    padding: 10px 14px !important;
+    margin: 10px 0;
+}
+
+#kod { margin: 0 0 10px; min-height: 60px; font-family: monospace; }
+#kod .sel { color: #ffd23f; font-weight: bold; }
+#kod .yeni { background-color: #1e7e34; border-radius: 4px; padding: 1px 4px; }
+
+#gorevler { list-style: none; padding: 0; margin: 0; }
+#gorevler li { background-color: white; border: 2px solid #999; border-radius: 8px; padding: 6px 10px; margin-bottom: 5px; }
+#gorevler li.bitti { background-color: #c9f2c9; border-color: green; }
+.puan { font-weight: bold; padding: 0 !important; }
+
+/* ===== MENÜ ÖRNEĞİ, GALERİ ===== */
+.galeri .kart { background-color: white; }
+
+@media (max-width: 800px) {
+    .sayfa { flex-direction: column; }
+    aside { flex: none; width: 100%; }
+}
+
+/* ===== KONU BÖLÜMLERİ ===== */
+.b0 {
+    display: block;
+}
+
+.f0 {
+    display: flex;
+}
+
+.fd0 {
+    display: flex;
+    flex-direction: row;
+}
+
+.fd1 {
+    display: flex;
+    flex-direction: row-reverse;
+}
+
+.fd2 {
+    display: flex;
+    flex-direction: column;
+}
+
+.fd3 {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+.jc0 {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.jc1 {
+    display: flex;
+    justify-content: center;
+}
+
+.jc2 {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.jc3 {
+    display: flex;
+    justify-content: space-between;
+}
+
+.jc4 {
+    display: flex;
+    justify-content: space-around;
+}
+
+.jc5 {
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.ai0 {
+    display: flex;
+    align-items: stretch;
+}
+
+.ai1 {
+    display: flex;
+    align-items: flex-start;
+}
+
+.ai2 {
+    display: flex;
+    align-items: center;
+}
+
+.ai3 {
+    display: flex;
+    align-items: flex-end;
+}
+
+.ai4 {
+    display: flex;
+    align-items: baseline;
+}
+
+.fw0 {
+    display: flex;
+    flex-wrap: nowrap;
+}
+.fw0 .k {
+    width: 120px;
+}
+
+.fw1 {
+    display: flex;
+    flex-wrap: wrap;
+}
+.fw1 .k {
+    width: 120px;
+}
+
+.fw2 {
+    display: flex;
+    flex-wrap: wrap-reverse;
+}
+.fw2 .k {
+    width: 120px;
+}
+
+.ac0 {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: stretch;
+}
+.ac0 .k {
+    width: 120px;
+}
+
+.ac1 {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+}
+.ac1 .k {
+    width: 120px;
+}
+
+.ac2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+}
+.ac2 .k {
+    width: 120px;
+}
+
+.ac3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: space-between;
+}
+.ac3 .k {
+    width: 120px;
+}
+
+.ff {
+    display: flex;
+    flex-flow: column wrap;
+}
+
+.gp0 {
+    display: flex;
+    gap: 0px;
+}
+
+.gp1 {
+    display: flex;
+    gap: 10px;
+}
+
+.gp2 {
+    display: flex;
+    gap: 30px;
+}
+
+.gp3 {
+    display: flex;
+    column-gap: 50px;
+    row-gap: 10px;
+    flex-wrap: wrap;
+}
+.gp3 .k {
+    width: 130px;
+}
+
+.gr0 {
+    display: flex;
+}
+
+.gr1 {
+    display: flex;
+}
+.gr1 .k2 {
+    flex-grow: 1;
+}
+
+.gr2 {
+    display: flex;
+}
+.gr2 .k {
+    flex-grow: 1;
+}
+
+.gr3 {
+    display: flex;
+}
+.gr3 .k1 {
+    flex-grow: 1;
+}
+.gr3 .k2 {
+    flex-grow: 2;
+}
+.gr3 .k3 {
+    flex-grow: 1;
+}
+
+.bs0 {
+    display: flex;
+}
+.bs0 .k1 {
+    flex-basis: 250px;
+}
+
+.bs1 {
+    display: flex;
+}
+.bs1 .k {
+    width: 300px;
+}
+
+.bs2 {
+    display: flex;
+}
+.bs2 .k {
+    width: 300px;
+}
+.bs2 .k1 {
+    flex-shrink: 0;
+}
+
+.sh0 {
+    display: flex;
+}
+.sh0 .k {
+    flex: 1;
+}
+
+.sh1 {
+    display: flex;
+}
+.sh1 .k1 {
+    flex: 0 0 150px;
+}
+.sh1 .k2 {
+    flex: 1;
+}
+.sh1 .k3 {
+    flex: 2;
+}
+
+.od0 {
+    display: flex;
+}
+.od0 .k1 {
+    order: 3;
+}
+
+.od1 {
+    display: flex;
+}
+.od1 .k3 {
+    order: -1;
+}
+
+.as0 {
+    display: flex;
+    align-items: flex-start;
+}
+.as0 .k2 {
+    align-self: center;
+}
+.as0 .k3 {
+    align-self: flex-end;
+}
+
+.ma0 {
+    display: flex;
+}
+.ma0 .k3 {
+    margin-left: auto;
+}
+
+.ma1 {
+    display: flex;
+}
+.ma1 .k2 {
+    margin: auto;
+}
+
+.menu {
+    display: flex;
+    background-color: #222;
+}
+.menu a {
+    color: white;
+    padding: 14px 18px;
+}
+.menu a:hover {
+    background-color: orange;
+    color: black;
+}
+.menu .son {
+    margin-left: auto;
+}
+
+.galeri {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.kart {
+    flex: 1 1 30%;
+    border: 2px solid black;
+    background-color: white;
+}
+.kart img {
+    width: 100%;
+    display: block;
+}
+.kart p {
+    text-align: center;
+    margin: 8px;
+}
+
+.orta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+    background-color: #bfe3ff;
+}
+.orta-kutu {
+    background-color: white;
+    border: 3px solid black;
+    padding: 20px;
+}
+
+.m-orta {
+    display: flex;
+    gap: 10px;
+}
+.m-ana {
+    flex: 1;
+    background-color: #ffe9a8;
+}
+.m-yan {
+    flex: 0 0 30%;
+    background-color: #bfe3ff;
+}
