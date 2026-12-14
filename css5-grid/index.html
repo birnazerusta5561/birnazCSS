@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Grid Öğreniyoruz</title>
+<link rel="stylesheet" href="css5.css">
+<script src="lab.js"></script>
+</head>
+<body>
+<header>
+<img src="resimler/header.png" alt="Grid kutuları">
+<h1 class="ana">CSS Grid: Izgara ile Sayfa Düzeni</h1>
+</header>
+
+<nav>
+<a href="#lab">🧪 Laboratuvar</a><a href="#grid">display:grid</a><a href="#sutun">grid-template-columns</a><a href="#satir">grid-template-rows</a><a href="#fill">repeat / minmax</a><a href="#bosluk">gap</a><a href="#span">grid-column / grid-row</a><a href="#alan">grid-template-areas</a><a href="#items">justify-items / align-items</a><a href="#content">justify-content / align-content</a><a href="#place">place-items / self</a><a href="#auto">grid-auto-rows / flow</a><a href="#galeri">Uygulama: Galeri</a><a href="#sayfa">Uygulama: Sayfa Düzeni</a><a href="#takvim">Uygulama: Takvim</a><a href="#ortala">Uygulama: Ortalama</a><a href="#fark">Flex mi, Grid mi?</a>
+</nav>
+
+<section id="lab" class="lab-bolum">
+<h2 class="baslik">🧪 Grid Laboratuvarı: Dene ve Gör!</h2>
+<article>
+<p>Soldaki düğmelere bas, sağdaki kutuların nasıl değiştiğini izle. Altta <b>CSS kodunun</b> da senin için nasıl yazıldığını göreceksin. Önce kutulara tıklayarak birini seç, sonra <b>eleman düğmelerini</b> dene. En alttaki <b>görevleri</b> tamamlamaya çalış!</p>
+<div class="lab">
+  <div class="lab-sol">
+    <div class="panel">
+      <h3>1) Kapsayıcı ayarları</h3>
+      <div id="kap-kontrol"></div>
+      <div class="kontrol"><p class="kontrol-ad">kutu sayısı</p>
+        <div class="dugmeler"><button type="button" id="az">−</button><span class="sayi"><b id="sayi">4</b></span><button type="button" id="cok">+</button></div></div>
+    </div>
+    <div class="panel">
+      <h3>2) Seçili kutu: <span class="no" id="secili-no">1</span></h3>
+      <p class="kucuk">Önizlemede bir kutuya tıkla, sonra aşağıdan ayar yap.</p>
+      <div id="elm-kontrol"></div>
+    </div>
+    <button type="button" id="sifirla" class="buyuk">↺ Her şeyi sıfırla</button>
+  </div>
+  <div class="lab-sag">
+    <p id="eksen-bilgi" class="eksen-bilgi"></p>
+    <div id="onizleme"></div>
+    <p id="aciklama" class="aciklama"></p>
+  </div>
+</div>
+<div class="lab-alt">
+<h3>Senin için yazılan CSS kodu</h3>
+<div class="kod" id="kod"></div>
+<h3>🎯 Görevler</h3>
+<ul id="gorevler"></ul>
+<p id="puan" class="puan"></p>
+<button type="button" id="gorev-sifirla">Görevleri sıfırla</button>
+</div>
+</article>
+</section>
+
+<div class="sayfa">
+<main>
+<section id="grid">
+<h2 class="baslik">1) display:grid - Grid Nedir?</h2>
+<article>
+<p>Flex kutuları <b>tek yönde</b> (satır ya da sütun) dizer. <b>Grid</b> ise <b>hem satır hem sütun</b> kullanarak kutuları bir <b>ızgaraya</b> yerleştirir, tıpkı bir tablo gibi. Bir kutuya <b>display:grid</b> yazarsan o kutu <b>kapsayıcı</b> olur, içindeki doğrudan çocuklar <b>eleman</b> olur.</p><p>Dikkat: sadece display:grid yazmak görüntüyü değiştirmez, çünkü sütun sayısını sen söylemedin. Sütun yazınca ızgara ortaya çıkar.</p><img src="resimler/hucre.jpg" alt="Izgara şeması" class="orta-resim">
+<div class="kod"><b style="color:#ffd23f">.g0</b> {<br>&nbsp;&nbsp;display: grid;<br>}<br><br><b style="color:#ffd23f">.g1</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: 1fr 1fr 1fr;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>display: grid (sadece bu: tek sütun, kutular alt alta)</b></p><div class="demo g0"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div></div>
+<p class="etiket-b"><b>display: grid + 3 sütun</b></p><div class="demo g1"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div></div>
+</div>
+<p class="not">💡 Izgaradaki her kutuya hücre (cell) denir.</p>
+</article>
+</section>
+<section id="sutun">
+<h2 class="baslik">2) grid-template-columns - Sütunlar</h2>
+<article>
+<p><b>grid-template-columns</b> sütun sayısını ve her sütunun genişliğini belirler. Her değer bir sütundur. Genişlik <b>px</b>, <b>%</b> ya da <b>fr</b> olabilir.</p><p><b>fr</b> (fraction = kesir), boş kalan yerin payıdır. <b>1fr 2fr</b> yazarsan ikinci sütun birincinin 2 katı olur. <b>repeat(3, 1fr)</b> yazmak <b>1fr 1fr 1fr</b> yazmakla aynıdır.</p>
+<div class="kod"><b style="color:#ffd23f">.c0</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: 100px 100px 100px;<br>}<br><br><b style="color:#ffd23f">.c1</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: 1fr 1fr 1fr;<br>}<br><br><b style="color:#ffd23f">.c2</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: 1fr 2fr 1fr;<br>}<br><br><b style="color:#ffd23f">.c3</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: 200px 1fr;<br>}<br><br><b style="color:#ffd23f">.c4</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: repeat(4, 1fr);<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>100px 100px 100px</b></p><div class="demo c0"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div></div>
+<p class="etiket-b"><b>1fr 1fr 1fr</b></p><div class="demo c1"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div></div>
+<p class="etiket-b"><b>1fr 2fr 1fr</b></p><div class="demo c2"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div></div>
+<p class="etiket-b"><b>200px 1fr (solda sabit, sağda esnek)</b></p><div class="demo c3"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div></div>
+<p class="etiket-b"><b>repeat(4, 1fr)</b></p><div class="demo c4"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div><div class="k k7">7</div><div class="k k8">8</div></div>
+</div>
+<p class="not">💡 Sütun sayısını sen yazarsın. Kutu sayısı fazlaysa yeni satır kendiliğinden açılır.</p>
+</article>
+</section>
+<section id="satir">
+<h2 class="baslik">3) grid-template-rows - Satırlar</h2>
+<article>
+<p><b>grid-template-rows</b> satırların yüksekliğini belirler. Yazmazsan satır yüksekliği içeriğe göre olur. Yazdığın kadar satır ayarlanır, fazlası yine içeriğe göre devam eder.</p>
+<div class="kod"><b style="color:#ffd23f">.r0</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: 1fr 1fr 1fr;<br>&nbsp;&nbsp;grid-template-rows: 40px 100px;<br>}<br><br><b style="color:#ffd23f">.r1</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: 1fr 1fr;<br>&nbsp;&nbsp;grid-template-rows: repeat(3, 50px);<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>grid-template-rows: 40px 100px (1. satır 40px, 2. satır 100px)</b></p><div class="demo r0"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div></div>
+<p class="etiket-b"><b>grid-template-rows: repeat(3, 50px)</b></p><div class="demo r1"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div></div>
+</div>
+</article>
+</section>
+<section id="fill">
+<h2 class="baslik">4) repeat() ve minmax() - Duyarlı Izgara</h2>
+<article>
+<p><b>minmax(en az, en çok)</b> bir sütunun alabileceği en küçük ve en büyük genişliği belirler. <b>auto-fill</b> ile birlikte kullanırsan tarayıcı <b>sığdığı kadar sütun</b> açar.</p><p>Tarayıcı penceresini daralt-genişlet: sütun sayısı kendiliğinden değişir. Media query yazmaya gerek kalmaz!</p>
+<div class="kod"><b style="color:#ffd23f">.af</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));<br>&nbsp;&nbsp;gap: 8px;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>repeat(auto-fill, minmax(120px, 1fr))</b></p><div class="demo af"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div><div class="k k7">7</div><div class="k k8">8</div><div class="k k9">9</div><div class="k k10">10</div></div>
+</div>
+<p class="not">💡 Bu satır, resim galerisi yapmak için çok kullanılır.</p>
+</article>
+</section>
+<section id="bosluk">
+<h2 class="baslik">5) gap - Hücreler Arası Boşluk</h2>
+<article>
+<p><b>gap</b> hücrelerin arasına boşluk koyar. Tek değer yazarsan hem satır hem sütun arası aynı olur. İki değer yazarsan ilki <b>satır</b> arası, ikincisi <b>sütun</b> arası olur. Ayrı ayrı <b>row-gap</b> ve <b>column-gap</b> da vardır.</p>
+<div class="kod"><b style="color:#ffd23f">.p0</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: 1fr 1fr 1fr;<br>&nbsp;&nbsp;gap: 0px;<br>}<br><br><b style="color:#ffd23f">.p1</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: 1fr 1fr 1fr;<br>&nbsp;&nbsp;gap: 15px;<br>}<br><br><b style="color:#ffd23f">.p2</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: 1fr 1fr 1fr;<br>&nbsp;&nbsp;gap: 5px 40px;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>gap: 0px</b></p><div class="demo p0"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div></div>
+<p class="etiket-b"><b>gap: 15px</b></p><div class="demo p1"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div></div>
+<p class="etiket-b"><b>gap: 5px 40px (satır arası 5px, sütun arası 40px)</b></p><div class="demo p2"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div></div>
+</div>
+<p class="not">💡 gap sadece hücrelerin ARASINA boşluk koyar, kenarlara koymaz.</p>
+</article>
+</section>
+<section id="span">
+<h2 class="baslik">6) grid-column ve grid-row - Hücre Birleştirme</h2>
+<article>
+<p>Bir kutu birden fazla sütun ya da satır kaplayabilir. Bunun için <b>elemana</b> <b>grid-column</b> ve <b>grid-row</b> yazılır.</p><p><b>span 2</b> = 2 hücre kapla. <b>1 / 3</b> = 1. çizgiden 3. çizgiye kadar uzan. <b>1 / -1</b> = baştan sona, yani tüm satırı kapla. Çizgilerin numarası 1'den başlar, -1 son çizgidir.</p><img src="resimler/cizgi.jpg" alt="Grid çizgileri" class="orta-resim">
+<div class="kod"><b style="color:#ffd23f">.s0</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: 1fr 1fr 1fr;<br>&nbsp;&nbsp;gap: 8px;<br>}<br><b style="color:#ffd23f">.s0 .k1</b> {<br>&nbsp;&nbsp;grid-column: span 2;<br>}<br><br><b style="color:#ffd23f">.s1</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: 1fr 1fr 1fr;<br>&nbsp;&nbsp;gap: 8px;<br>}<br><b style="color:#ffd23f">.s1 .k1</b> {<br>&nbsp;&nbsp;grid-row: span 2;<br>}<br><br><b style="color:#ffd23f">.s2</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: 1fr 1fr 1fr;<br>&nbsp;&nbsp;gap: 8px;<br>}<br><b style="color:#ffd23f">.s2 .k1</b> {<br>&nbsp;&nbsp;grid-column: 1 / -1;<br>}<br><br><b style="color:#ffd23f">.s3</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: 1fr 1fr 1fr;<br>&nbsp;&nbsp;gap: 8px;<br>}<br><b style="color:#ffd23f">.s3 .k2</b> {<br>&nbsp;&nbsp;grid-column: 2 / 4;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>1 numaralı kutu: grid-column: span 2</b></p><div class="demo s0"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div></div>
+<p class="etiket-b"><b>1 numaralı kutu: grid-row: span 2</b></p><div class="demo s1"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div></div>
+<p class="etiket-b"><b>1 numaralı kutu: grid-column: 1 / -1 (tüm satır)</b></p><div class="demo s2"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div></div>
+<p class="etiket-b"><b>2 numaralı kutu: grid-column: 2 / 4</b></p><div class="demo s3"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div></div>
+</div>
+</article>
+</section>
+<section id="alan">
+<h2 class="baslik">7) grid-template-areas ve grid-area - Alan İsimleri</h2>
+<article>
+<p>Izgaraya <b>harita çizer gibi</b> yerleşim yapabilirsin. Kapsayıcıya <b>grid-template-areas</b> ile her satırı tırnak içinde yaz. Aynı ismi tekrarlarsan o alan birleşir. Sonra her elemana <b>grid-area: isim</b> yazarak alanını söylersin.</p><p>Aşağıda 4 satırlık bir sayfa düzeni var. Haritaya bak: "ust ust" yazan satırda header tüm genişliği kaplıyor.</p>
+<div class="kod"><b style="color:#ffd23f">.duzen</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: 1fr 3fr;<br>&nbsp;&nbsp;grid-template-areas: &quot;ust ust&quot; &quot;menu menu&quot; &quot;yan ana&quot; &quot;alt alt&quot;;<br>&nbsp;&nbsp;gap: 8px;<br>}<br><b style="color:#ffd23f">.d-ust</b> {<br>&nbsp;&nbsp;grid-area: ust;<br>}<br><b style="color:#ffd23f">.d-menu</b> {<br>&nbsp;&nbsp;grid-area: menu;<br>}<br><b style="color:#ffd23f">.d-ana</b> {<br>&nbsp;&nbsp;grid-area: ana;<br>}<br><b style="color:#ffd23f">.d-yan</b> {<br>&nbsp;&nbsp;grid-area: yan;<br>}<br><b style="color:#ffd23f">.d-alt</b> {<br>&nbsp;&nbsp;grid-area: alt;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>Alan isimleriyle sayfa düzeni</b></p><div class="duzen"><div class="d-ust">header</div><div class="d-menu">nav</div><div class="d-ana">main</div><div class="d-yan">aside</div><div class="d-alt">footer</div></div>
+</div>
+<p class="not">💡 Bu yöntemle sayfa düzenini değiştirmek için sadece haritadaki isimlerin yerini değiştirmen yeter.</p>
+</article>
+</section>
+<section id="items">
+<h2 class="baslik">8) justify-items ve align-items - Hücre İçinde Hizalama</h2>
+<article>
+<p>Kutular hücrelerini normalde doldurur (stretch). <b>justify-items</b> kutuyu hücre içinde <b>yatayda</b>, <b>align-items</b> ise <b>dikeyde</b> hizalar. Değerler: <b>start</b> (baş), <b>center</b> (orta), <b>end</b> (son), <b>stretch</b> (doldur).</p>
+<div class="kod"><b style="color:#ffd23f">.ji0</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: repeat(3, 1fr);<br>&nbsp;&nbsp;justify-items: start;<br>}<br><br><b style="color:#ffd23f">.ji1</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: repeat(3, 1fr);<br>&nbsp;&nbsp;justify-items: center;<br>}<br><br><b style="color:#ffd23f">.ji2</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: repeat(3, 1fr);<br>&nbsp;&nbsp;justify-items: end;<br>}<br><br><b style="color:#ffd23f">.ai0</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: repeat(3, 1fr);<br>&nbsp;&nbsp;grid-template-rows: 100px;<br>&nbsp;&nbsp;align-items: start;<br>}<br><br><b style="color:#ffd23f">.ai1</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: repeat(3, 1fr);<br>&nbsp;&nbsp;grid-template-rows: 100px;<br>&nbsp;&nbsp;align-items: center;<br>}<br><br><b style="color:#ffd23f">.ai2</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: repeat(3, 1fr);<br>&nbsp;&nbsp;grid-template-rows: 100px;<br>&nbsp;&nbsp;align-items: end;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>justify-items: start</b></p><div class="demo ji0"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>justify-items: center</b></p><div class="demo ji1"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>justify-items: end</b></p><div class="demo ji2"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>align-items: start (satır yüksekliği 100px)</b></p><div class="demo ai0"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>align-items: center (satır yüksekliği 100px)</b></p><div class="demo ai1"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>align-items: end (satır yüksekliği 100px)</b></p><div class="demo ai2"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+</div>
+<p class="not">💡 Flex'te justify ana eksene bağlıydı. Grid'de justify her zaman YATAY, align her zaman DİKEY'dir.</p>
+</article>
+</section>
+<section id="content">
+<h2 class="baslik">9) justify-content ve align-content - Izgarayı Hizalama</h2>
+<article>
+<p>Sütunlar sabit genişlikte (örn. 80px) ise ızgara kapsayıcıdan <b>küçük kalabilir</b>. İşte o zaman <b>justify-content</b> tüm ızgarayı <b>yatayda</b>, <b>align-content</b> tüm ızgarayı <b>dikeyde</b> hizalar. Satırlar sabit yükseklikte ve kapsayıcının yüksekliği (height) fazlaysa dikey hizalama çalışır.</p><p>Farkı hatırla: <b>items</b> hücre içindeki kutuyu, <b>content</b> ızgaranın tamamını hizalar.</p>
+<div class="kod"><b style="color:#ffd23f">.jc0</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: repeat(3, 80px);<br>&nbsp;&nbsp;justify-content: center;<br>}<br><br><b style="color:#ffd23f">.jc1</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: repeat(3, 80px);<br>&nbsp;&nbsp;justify-content: end;<br>}<br><br><b style="color:#ffd23f">.jc2</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: repeat(3, 80px);<br>&nbsp;&nbsp;justify-content: space-between;<br>}<br><br><b style="color:#ffd23f">.jc3</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: repeat(3, 80px);<br>&nbsp;&nbsp;justify-content: space-evenly;<br>}<br><br><b style="color:#ffd23f">.ac0</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: repeat(3, 80px);<br>&nbsp;&nbsp;grid-template-rows: repeat(2, 50px);<br>&nbsp;&nbsp;height: 220px;<br>&nbsp;&nbsp;align-content: center;<br>}<br><br><b style="color:#ffd23f">.ac1</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: repeat(3, 80px);<br>&nbsp;&nbsp;grid-template-rows: repeat(2, 50px);<br>&nbsp;&nbsp;height: 220px;<br>&nbsp;&nbsp;align-content: end;<br>}<br><br><b style="color:#ffd23f">.ac2</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: repeat(3, 80px);<br>&nbsp;&nbsp;grid-template-rows: repeat(2, 50px);<br>&nbsp;&nbsp;height: 220px;<br>&nbsp;&nbsp;align-content: space-between;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>justify-content: center</b></p><div class="demo jc0"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>justify-content: end</b></p><div class="demo jc1"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>justify-content: space-between</b></p><div class="demo jc2"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>justify-content: space-evenly</b></p><div class="demo jc3"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>align-content: center</b></p><div class="demo ac0"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div></div>
+<p class="etiket-b"><b>align-content: end</b></p><div class="demo ac1"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div></div>
+<p class="etiket-b"><b>align-content: space-between</b></p><div class="demo ac2"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div></div>
+</div>
+</article>
+</section>
+<section id="place">
+<h2 class="baslik">10) place-items, justify-self ve align-self</h2>
+<article>
+<p><b>place-items</b> kısa yazımdır: <b>align-items</b> ve <b>justify-items</b> değerlerini tek satırda yazar. <b>place-items: center</b> = dikey ve yatay ortala.</p><p>Sadece bir kutuyu farklı hizalamak istersen o <b>elemana</b> <b>justify-self</b> (yatay) veya <b>align-self</b> (dikey) yazarsın.</p>
+<div class="kod"><b style="color:#ffd23f">.pl0</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;place-items: center;<br>&nbsp;&nbsp;grid-template-columns: repeat(3, 1fr);<br>&nbsp;&nbsp;grid-template-rows: 100px;<br>}<br><br><b style="color:#ffd23f">.sf</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: repeat(3, 1fr);<br>&nbsp;&nbsp;grid-template-rows: 100px;<br>&nbsp;&nbsp;gap: 8px;<br>}<br><b style="color:#ffd23f">.sf .k1</b> {<br>&nbsp;&nbsp;justify-self: end;<br>}<br><b style="color:#ffd23f">.sf .k2</b> {<br>&nbsp;&nbsp;align-self: center;<br>}<br><b style="color:#ffd23f">.sf .k3</b> {<br>&nbsp;&nbsp;align-self: end;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>place-items: center (justify-items + align-items birlikte)</b></p><div class="demo pl0"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+<p class="etiket-b"><b>Elemanlara tek tek: 1 numaralı justify-self: end, 2 numaralı align-self: center, 3 numaralı align-self: end</b></p><div class="demo sf"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div></div>
+</div>
+</article>
+</section>
+<section id="auto">
+<h2 class="baslik">11) grid-auto-rows ve grid-auto-flow</h2>
+<article>
+<p>Sen sadece belli sayıda satır yazarsın, kutu sayısı artarsa yeni satırlar <b>otomatik</b> açılır. <b>grid-auto-rows</b> bu otomatik satırların yüksekliğini belirler.</p><p>Kutular normalde satır satır dizilir. <b>grid-auto-flow: column</b> yazarsan sütun sütun dizilir. Bu durumda satır sayısını <b>grid-template-rows</b> ile sen belirlemelisin.</p>
+<div class="kod"><b style="color:#ffd23f">.ar</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: 1fr 1fr;<br>&nbsp;&nbsp;grid-auto-rows: 50px;<br>}<br><br><b style="color:#ffd23f">.af2</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-rows: repeat(2, 50px);<br>&nbsp;&nbsp;grid-auto-flow: column;<br>&nbsp;&nbsp;gap: 6px;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>grid-auto-rows: 50px (her yeni satır 50px)</b></p><div class="demo ar"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div></div>
+<p class="etiket-b"><b>grid-auto-flow: column (kutular sütun sütun dizilir)</b></p><div class="demo af2"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div></div>
+</div>
+</article>
+</section>
+<section id="galeri">
+<h2 class="baslik">12) Uygulama: Resim Galerisi</h2>
+<article>
+<p>6 resmi <b>3 sütunlu</b> ızgaraya dizdik. Birinci karta <b>grid-column: span 2</b> yazarak iki kat genişlik verdik. Sonuçta düzen kendiliğinden yeniden oluştu.</p>
+<div class="kod"><b style="color:#ffd23f">.galeri</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: repeat(3, 1fr);<br>&nbsp;&nbsp;gap: 10px;<br>}<br><b style="color:#ffd23f">.kart</b> {<br>&nbsp;&nbsp;border: 2px solid black;<br>&nbsp;&nbsp;background-color: white;<br>}<br><b style="color:#ffd23f">.kart img</b> {<br>&nbsp;&nbsp;width: 100%;<br>&nbsp;&nbsp;display: block;<br>}<br><b style="color:#ffd23f">.kart p</b> {<br>&nbsp;&nbsp;text-align: center;<br>&nbsp;&nbsp;margin: 8px;<br>}<br><b style="color:#ffd23f">.buyuk</b> {<br>&nbsp;&nbsp;grid-column: span 2;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>Resim galerisi</b></p><div class="galeri"><div class="kart buyuk"><img src="resimler/gunes.jpg" alt="Gün batımı"><p>Gün batımı</p></div><div class="kart "><img src="resimler/sehir.jpg" alt="Şehir"><p>Şehir</p></div><div class="kart "><img src="resimler/deniz.jpg" alt="Deniz"><p>Deniz</p></div><div class="kart "><img src="resimler/orman.jpg" alt="Orman"><p>Orman</p></div><div class="kart "><img src="resimler/col.jpg" alt="Çöl"><p>Çöl</p></div><div class="kart "><img src="resimler/dag.jpg" alt="Dağ"><p>Dağ</p></div></div>
+</div>
+</article>
+</section>
+<section id="sayfa">
+<h2 class="baslik">13) Uygulama: Sayfa Düzeni</h2>
+<article>
+<p>Tüm sayfayı <b>2 sütunlu</b> bir ızgara yapalım. header, nav ve footer <b>grid-column: 1 / -1</b> ile tüm genişliği kaplasın. main ve aside yan yana otomatik oturur.</p>
+<div class="kod"><b style="color:#ffd23f">.sayfa-grid</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: 3fr 1fr;<br>&nbsp;&nbsp;gap: 8px;<br>}<br><b style="color:#ffd23f">.sg-ust, .sg-menu, .sg-alt</b> {<br>&nbsp;&nbsp;grid-column: 1 / -1;<br>}<br><b style="color:#ffd23f">.sg-ana</b> {<br>&nbsp;&nbsp;background-color: #ffe9a8;<br>}<br><b style="color:#ffd23f">.sg-yan</b> {<br>&nbsp;&nbsp;background-color: #bfe3ff;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>Grid ile sayfa düzeni</b></p><div class="sayfa-grid"><div class="sg-ust">header</div><div class="sg-menu">nav</div><div class="sg-ana">main<br>(en geniş)</div><div class="sg-yan">aside</div><div class="sg-alt">footer</div></div>
+</div>
+</article>
+</section>
+<section id="takvim">
+<h2 class="baslik">14) Uygulama: Takvim (Aralık 2026)</h2>
+<article>
+<p>Takvim, ızgara için en güzel örnektir: <b>7 sütun</b> (haftanın günleri). Ayın 1'i salıya denk geldiği için ilk güne <b>grid-column-start: 2</b> yazdık, yani 2. sütundan başla.</p>
+<div class="kod"><b style="color:#ffd23f">.takvim</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: repeat(7, 1fr);<br>&nbsp;&nbsp;gap: 4px;<br>}<br><b style="color:#ffd23f">.tg</b> {<br>&nbsp;&nbsp;background-color: #2457d6;<br>&nbsp;&nbsp;color: white;<br>&nbsp;&nbsp;text-align: center;<br>&nbsp;&nbsp;padding: 6px;<br>}<br><b style="color:#ffd23f">.td</b> {<br>&nbsp;&nbsp;border: 1px solid black;<br>&nbsp;&nbsp;text-align: center;<br>&nbsp;&nbsp;padding: 10px;<br>}<br><b style="color:#ffd23f">.ilk</b> {<br>&nbsp;&nbsp;grid-column-start: 2;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>Aralık 2026</b></p><div class="takvim"><div class="tg">Pzt</div><div class="tg">Sal</div><div class="tg">Çar</div><div class="tg">Per</div><div class="tg">Cum</div><div class="tg">Cmt</div><div class="tg">Paz</div><div class="td ilk">1</div><div class="td">2</div><div class="td">3</div><div class="td">4</div><div class="td">5</div><div class="td">6</div><div class="td">7</div><div class="td">8</div><div class="td">9</div><div class="td">10</div><div class="td">11</div><div class="td">12</div><div class="td">13</div><div class="td">14</div><div class="td">15</div><div class="td">16</div><div class="td">17</div><div class="td">18</div><div class="td">19</div><div class="td">20</div><div class="td">21</div><div class="td">22</div><div class="td">23</div><div class="td">24</div><div class="td">25</div><div class="td">26</div><div class="td">27</div><div class="td">28</div><div class="td">29</div><div class="td">30</div><div class="td">31</div></div>
+</div>
+</article>
+</section>
+<section id="ortala">
+<h2 class="baslik">15) Uygulama: En Kısa Ortalama</h2>
+<article>
+<p>Bir şeyi tam ortaya koymanın en kısa yolu: <b>display:grid</b> ve <b>place-items:center</b>. Sadece iki satır! Kapsayıcıya bir <b>height</b> vermeyi unutma.</p>
+<div class="kod"><b style="color:#ffd23f">.orta</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;place-items: center;<br>&nbsp;&nbsp;height: 200px;<br>&nbsp;&nbsp;background-color: #bfe3ff;<br>}<br><b style="color:#ffd23f">.orta-kutu</b> {<br>&nbsp;&nbsp;background-color: white;<br>&nbsp;&nbsp;border: 3px solid black;<br>&nbsp;&nbsp;padding: 20px;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>Tam ortalama</b></p><div class="orta"><div class="orta-kutu">Tam ortadayım!</div></div>
+</div>
+</article>
+</section>
+<section id="fark">
+<h2 class="baslik">16) Flex mi, Grid mi?</h2>
+<article>
+<p><b>Flex</b> tek boyutludur: kutuları bir satırda ya da bir sütunda dizersin (menü, buton grubu, ortalama). <b>Grid</b> iki boyutludur: satır ve sütunu aynı anda planlarsın (sayfa düzeni, galeri, takvim). Aşağıda aynı 7 kutu iki farklı yöntemle dizildi. Flex'te son satırdaki kutular genişlemez ama hizası ızgaraya oturmaz, Grid'de ise her kutu sütun çizgisine oturur.</p><p>İkisini birlikte de kullanabilirsin: sayfayı grid ile böl, menüyü flex ile diz.</p>
+<div class="kod"><b style="color:#ffd23f">.fx</b> {<br>&nbsp;&nbsp;display: flex;<br>&nbsp;&nbsp;flex-wrap: wrap;<br>&nbsp;&nbsp;gap: 8px;<br>}<br><b style="color:#ffd23f">.fx .k</b> {<br>&nbsp;&nbsp;width: 90px;<br>}<br><br><b style="color:#ffd23f">.gx</b> {<br>&nbsp;&nbsp;display: grid;<br>&nbsp;&nbsp;grid-template-columns: repeat(4, 1fr);<br>&nbsp;&nbsp;gap: 8px;<br>}</div>
+<div class="sonuc">
+<p><b>Sonuç:</b></p>
+<p class="etiket-b"><b>Flex: tek yönlü (kutular sığdığı kadar yan yana)</b></p><div class="demo fx"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div><div class="k k7">7</div></div>
+<p class="etiket-b"><b>Grid: iki yönlü (4 sütun kesin, satırlar otomatik)</b></p><div class="demo gx"><div class="k k1">1</div><div class="k k2">2</div><div class="k k3">3</div><div class="k k4">4</div><div class="k k5">5</div><div class="k k6">6</div><div class="k k7">7</div></div>
+</div>
+</article>
+</section>
+
+</main>
+
+<aside>
+<div class="bolum">
+<h3 class="baslik">Temel Kavramlar</h3>
+<img src="resimler/hucre.jpg" alt="Sütun, satır, hücre">
+<ul>
+<li><b>Kapsayıcı:</b> display:grid yazılan kutu</li>
+<li><b>Eleman:</b> kapsayıcının çocukları</li>
+<li><b>Sütun (column):</b> dikey şerit</li>
+<li><b>Satır (row):</b> yatay şerit</li>
+<li><b>Hücre (cell):</b> satır ile sütunun kesiştiği kare</li>
+<li><b>Boşluk (gap):</b> hücreler arası mesafe</li>
+</ul>
+</div>
+<div class="bolum">
+<h3 class="baslik">Kapsayıcıya Yazılır</h3>
+<ul>
+<li>display: grid</li>
+<li>grid-template-columns</li>
+<li>grid-template-rows</li>
+<li>grid-template-areas</li>
+<li>gap</li>
+<li>justify-items</li>
+<li>align-items</li>
+<li>place-items</li>
+<li>justify-content</li>
+<li>align-content</li>
+<li>grid-auto-rows</li>
+<li>grid-auto-flow</li>
+</ul>
+</div>
+<div class="bolum">
+<h3 class="baslik">Elemana Yazılır</h3>
+<ul>
+<li>grid-column</li>
+<li>grid-row</li>
+<li>grid-area</li>
+<li>justify-self</li>
+<li>align-self</li>
+</ul>
+</div>
+<div class="bolum">
+<h3 class="baslik">Izgara Çizgileri</h3>
+<img src="resimler/cizgi.jpg" alt="Izgara çizgileri">
+<p class="yan-yazi">3 sütunlu ızgarada 4 sütun çizgisi vardır. grid-column: 1 / 3 yazarsan kutu 1. çizgiden 3. çizgiye uzanır. -1 son çizgidir.</p>
+</div>
+<div class="bolum">
+<h3 class="baslik">Küçük Sözlük</h3>
+<ul>
+<li>grid = ızgara</li>
+<li>column = sütun</li>
+<li>row = satır</li>
+<li>area = alan</li>
+<li>template = şablon, kalıp</li>
+<li>span = kaplamak, yayılmak</li>
+<li>repeat = tekrarla</li>
+<li>fr = kalan yerin payı</li>
+<li>auto = otomatik</li>
+<li>start / end = baş / son</li>
+<li>gap = boşluk</li>
+</ul>
+</div>
+<div class="bolum">
+<h3 class="baslik">Konular</h3>
+<ol><li><a href="#grid">1) display:grid - Grid Nedir?</a></li><li><a href="#sutun">2) grid-template-columns - Sütunlar</a></li><li><a href="#satir">3) grid-template-rows - Satırlar</a></li><li><a href="#fill">4) repeat() ve minmax() - Duyarlı Izgara</a></li><li><a href="#bosluk">5) gap - Hücreler Arası Boşluk</a></li><li><a href="#span">6) grid-column ve grid-row - Hücre Birleştirme</a></li><li><a href="#alan">7) grid-template-areas ve grid-area - Alan İsimleri</a></li><li><a href="#items">8) justify-items ve align-items - Hücre İçinde Hizalama</a></li><li><a href="#content">9) justify-content ve align-content - Izgarayı Hizalama</a></li><li><a href="#place">10) place-items, justify-self ve align-self</a></li><li><a href="#auto">11) grid-auto-rows ve grid-auto-flow</a></li><li><a href="#galeri">12) Uygulama: Resim Galerisi</a></li><li><a href="#sayfa">13) Uygulama: Sayfa Düzeni</a></li><li><a href="#takvim">14) Uygulama: Takvim (Aralık 2026)</a></li><li><a href="#ortala">15) Uygulama: En Kısa Ortalama</a></li><li><a href="#fark">16) Flex mi, Grid mi?</a></li></ol>
+</div>
+</aside>
+</div>
+
+<footer>
+<p>CSS Grid Konu Sitesi | Deneyerek öğren!</p>
+</footer>
+</body>
+</html>
