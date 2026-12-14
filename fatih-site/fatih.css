@@ -1,0 +1,315 @@
+/* =====================================================
+   FATİH SULTAN MEHMET SAYFASI - CSS TEKRAR ÇALIŞMASI
+   Her ADIM bir soru ile başlar. Soruyu oku, CSS kodunu yaz,
+   sayfayı yenileyip sonucu kontrol et.
+   Konular: body, genişlik, margin, padding, border,
+   border-radius, float, clear, class, id, hover, tablo
+   ===================================================== */
+
+/* ===== ADIM 1: body =====
+   SORU: Sayfanın (body) genişliğini %90 yapın ve sayfayı yatayda ortalayın.
+         Arka plan rengini #fdf6e3, yazı rengini siyah yapın.
+*/
+body {
+    width: 90%;
+    margin: auto;
+    background-color: #fdf6e3;
+    color: black;
+}
+
+/* ===== ADIM 2: header resmi =====
+   SORU: header içindeki resmin genişliğini kutusuna göre %100 yapın. Resmin
+         altında boşluk kalmaması için display özelliğini block yapın.
+*/
+header img {
+    width: 100%;
+    display: block;
+}
+
+/* ===== ADIM 3: Ana başlık (class="ana") =====
+   SORU: h1 etiketindeki "ana" sınıfını (class) seçin. Yazıyı ortalayın, arka
+         planı #8b0000 (koyu kırmızı), yazı rengini beyaz yapın. Üst ve alt
+         iç boşluğu (padding-block) 20px, dış boşluğu (margin) 0 yapın.
+*/
+.ana {
+    text-align: center;
+    background-color: #8b0000;
+    color: white;
+    padding-block: 20px;
+    margin: 0;
+}
+
+/* ===== ADIM 4: nav (menü kutusu) =====
+   SORU: nav etiketinin arka planını siyah yapın, içindeki yazıları
+         ortalayın. Üst ve alt iç boşluğu (padding-block) 12px olsun.
+*/
+nav {
+    background-color: black;
+    text-align: center;
+    padding-block: 12px;
+}
+
+/* ===== ADIM 5: nav içindeki bağlantılar =====
+   SORU: nav içindeki a etiketlerinin yazı rengini beyaz yapın. Soldan ve
+         sağdan iç boşluğu (padding-inline) 18px, yukarıdan ve aşağıdan
+         (padding-block) 12px olsun.
+*/
+nav a {
+    color: white;
+    padding-inline: 18px;
+    padding-block: 12px;
+}
+
+/* ===== ADIM 6: Üzerine gelince (hover) =====
+   SORU: Fare menüdeki bir bağlantının üzerine gelince arka plan rengi
+         orange, yazı rengi black olsun.
+*/
+nav a:hover {
+    background-color: orange;
+    color: black;
+}
+
+/* ===== ADIM 7: main: sola yasla (float) =====
+   SORU: main etiketini sola yaslayın (float), genişliğini %70 yapın ve
+         üstten 20px dış boşluk (margin-top) verin.
+*/
+main {
+    float: left;
+    width: 70%;
+    margin-top: 20px;
+}
+
+/* ===== ADIM 8: aside: sağa yasla (float) =====
+   SORU: aside etiketini sağa yaslayın, genişliğini %27 yapın ve üstten 20px
+         dış boşluk verin.
+*/
+aside {
+    float: right;
+    width: 27%;
+    margin-top: 20px;
+}
+
+/* ===== ADIM 9: footer: float'ı temizle (clear) =====
+   SORU: footer etiketinin float'lardan etkilenmemesi için clear:both yazın.
+         Arka planı siyah, yazıyı beyaz, ortalı yapın. Üst ve alt iç boşluğu
+         20px olsun.
+*/
+footer {
+    clear: both;
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding-block: 20px;
+}
+
+/* ===== ADIM 10: section aralığı =====
+   SORU: Her section etiketinin altında 30px dış boşluk (margin-bottom)
+         olsun.
+*/
+section {
+    margin-bottom: 30px;
+}
+
+/* ===== ADIM 11: Float'ı temizleme (class="temizle") =====
+   SORU: Sola ve sağa yaslı resimler bölümün dışına taşıp bir sonraki
+         başlığın üstüne binmesin diye her article'ın sonuna <div
+         class="temizle"></div> konuldu. "temizle" sınıfı için clear:both
+         yazın.
+*/
+.temizle {
+    clear: both;
+}
+
+/* ===== ADIM 12: Bölüm başlıkları (class="baslik") =====
+   SORU: "baslik" sınıfını seçin: yazı ortalı, arka plan #8b0000, yazı rengi
+         beyaz, padding-block 10px, margin 0 olsun. Sol üst ve sağ üst
+         köşeleri 20px yuvarlatın (border-top-left-radius, border-top-right-
+         radius).
+*/
+.baslik {
+    text-align: center;
+    background-color: #8b0000;
+    color: white;
+    padding-block: 10px;
+    margin: 0;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+/* ===== ADIM 13: Paragraflar =====
+   SORU: article içindeki p etiketlerine soldan ve sağdan 20px iç boşluk
+         (padding-inline) verin. Yazılar kutunun kenarına yapışmasın.
+*/
+article p {
+    padding-inline: 20px;
+}
+
+/* ===== ADIM 14: Sola yaslı resim (class="sol") =====
+   SORU: "sol" sınıfındaki resmi sola yaslayın (float:left). Genişliği %35,
+         kenarlığı 3px düz siyah çizgi (border), köşeleri 15px yuvarlak
+         olsun. Dış boşluğu 4'lü yazımla verin: üst 10px, sağ 15px, alt 10px,
+         sol 20px.
+*/
+.sol {
+    float: left;
+    width: 35%;
+    border: 3px solid black;
+    border-radius: 15px;
+    margin: 10px 15px 10px 20px;
+}
+
+/* ===== ADIM 15: Sağa yaslı resim (class="sag") =====
+   SORU: "sag" sınıfındaki resmi sağa yaslayın. Genişliği %35, kenarlığı 3px
+         düz siyah, köşeleri 15px yuvarlak olsun. Dış boşluk: üst 10px, sağ
+         20px, alt 10px, sol 15px.
+*/
+.sag {
+    float: right;
+    width: 35%;
+    border: 3px solid black;
+    border-radius: 15px;
+    margin: 10px 20px 10px 15px;
+}
+
+/* ===== ADIM 16: Bilgi kutusu (class="kutu") =====
+   SORU: "kutu" sınıfı için: arka plan #fff3cd, sol kenarlığı 8px düz orange
+         (border-left), iç boşluğu 12px, sağdan ve soldan dış boşluğu
+         (margin-inline) 20px olsun. Üst ve alt dış boşluğu (margin-block)
+         15px olsun.
+*/
+.kutu {
+    background-color: #fff3cd;
+    border-left: 8px solid orange;
+    padding: 12px;
+    margin-inline: 20px;
+    margin-block: 15px;
+}
+
+/* ===== ADIM 17: Alıntı kutusu (class="alinti") =====
+   SORU: "alinti" sınıfı için: yazı ortalı, üst ve alt kenarlığı (border-top,
+         border-bottom) 2px düz gray, iç boşluğu 15px, dış boşluğu 20px
+         olsun.
+*/
+.alinti {
+    text-align: center;
+    border-top: 2px solid gray;
+    border-bottom: 2px solid gray;
+    padding: 15px;
+    margin: 20px;
+}
+
+/* ===== ADIM 18: Tablo =====
+   SORU: table etiketinin genişliğini %90 yapın ve yatayda ortalayın (margin-
+         inline: auto). Yazılar ortalı olsun. Üst-alt dış boşluğu (margin-
+         block) 15px olsun.
+*/
+table {
+    width: 90%;
+    margin-inline: auto;
+    margin-block: 15px;
+    text-align: center;
+}
+
+/* ===== ADIM 19: Tablo başlık hücresi (th) =====
+   SORU: th: arka plan #8b0000, yazı beyaz, iç boşluk 8px, kenarlık 2px düz
+         siyah olsun.
+*/
+th {
+    background-color: #8b0000;
+    color: white;
+    padding: 8px;
+    border: 2px solid black;
+}
+
+/* ===== ADIM 20: Tablo hücresi (td) =====
+   SORU: td: kenarlık 1px düz gray, iç boşluk 8px, arka plan beyaz olsun.
+*/
+td {
+    border: 1px solid gray;
+    padding: 8px;
+    background-color: white;
+}
+
+/* ===== ADIM 21: Kenar kutuları (class="bolum") =====
+   SORU: "bolum" sınıfı için: kenarlık 5px düz siyah, köşeler 20px yuvarlak,
+         alt dış boşluk (margin-bottom) 20px, alt iç boşluk (padding-bottom)
+         10px, arka plan beyaz olsun.
+*/
+.bolum {
+    border: 5px solid black;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    background-color: white;
+}
+
+/* ===== ADIM 22: Kenar kutusu başlığı =====
+   SORU: "bolum" sınıfının içindeki "baslik" sınıfını seçin (.bolum .baslik).
+         Sağ ve sol üst köşelerinin yuvarlaklığı 15px olsun (kutunun yuvarlak
+         köşesine uysun). Padding-block 8px olsun.
+*/
+.bolum .baslik {
+    padding-block: 8px;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+/* ===== ADIM 23: Kenar kutusu resimleri =====
+   SORU: .bolum içindeki resimler: genişlik %90, display block, yatayda
+         ortalı (margin-inline: auto), üstten ve alttan 10px dış boşluk
+         (margin-block) olsun.
+*/
+.bolum img {
+    width: 90%;
+    display: block;
+    margin-inline: auto;
+    margin-block: 10px;
+}
+
+/* ===== ADIM 24: Kenar kutusu listeleri =====
+   SORU: .bolum içindeki ul etiketlerine sağdan 15px iç boşluk (padding-
+         right) verin.
+*/
+.bolum ul {
+    padding-right: 15px;
+}
+
+/* ===== ADIM 25: id kullanımı (#fetih) =====
+   SORU: id'si "fetih" olan bölümü seçin (#fetih). Kenarlığı 4px düz #8b0000,
+         köşeleri 20px yuvarlak, iç boşluğu 10px, arka planı #fff0f0 olsun.
+*/
+#fetih {
+    border: 4px solid #8b0000;
+    border-radius: 20px;
+    padding: 10px;
+    background-color: #fff0f0;
+}
+
+/* ===== ADIM 26: Önemli yazı (class="onemli") =====
+   SORU: "onemli" sınıfı için yazı rengi #8b0000 olsun. Sınıf birden fazla
+         etikete verilebilir; id ise sayfada bir kez kullanılır.
+*/
+.onemli {
+    color: #8b0000;
+}
+
+/* ===== ADIM 27: BONUS 1: sayfa içi style etiketi =====
+   SORU: fatih-ogrenci.html dosyasının <head> kısmında <style> etiketi içinde
+         ".dipnot" kuralı yazılıdır. Bu kuralı buraya, dış CSS dosyasına
+         taşıyın. Kural: yazı rengi gray, yazı sağa yaslı (text-align:
+         right). Sonra HTML'deki <style> etiketini silebilirsiniz.
+*/
+.dipnot {
+    color: gray;
+    text-align: right;
+}
+
+/* ===== ADIM 28: BONUS 2: satır içi CSS =====
+   SORU: footer içindeki son p etiketine HTML'de satır içi (style="...") CSS
+         yazılmıştır. Satır içi CSS ile dış CSS arasındaki fark nedir? Cevap:
+         Satır içi CSS sadece tek bir etiketi etkiler ve dış CSS'ten
+         güçlüdür. Bu yüzden tekrar eden stiller class ile dış dosyada
+         yazılmalıdır. (Bu adımda yazılacak kod yoktur.)
+*/
+/* Kod yazmanıza gerek yok. Sadece sorunun cevabını okuyun. */
+

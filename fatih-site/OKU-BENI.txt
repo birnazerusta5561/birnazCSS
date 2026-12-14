@@ -1,0 +1,7 @@
+FATIH SULTAN MEHMET - HTML/CSS TEKRAR CALISMASI
+
+fatih.html          : Cevapli, tam calisan sayfa (ogretmen icin). fatih.css kullanir.
+fatih.css           : 28 adimin sorusu yorum satiri + cevap kodu (ogretmen anahtari).
+fatih-ogrenci.html  : Ogrenci sayfasi. fatih-soru.css kullanir.
+fatih-soru.css      : Sadece sorular, cevaplar bos. Ogrenci adim adim kodu yazar.
+resimler/           : Etiketli bos resimler. Istenen resimle ayni isimle degistirilebilir.
