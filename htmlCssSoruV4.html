@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>HTML + CSS Uygulamaları</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:#eef3f8;color:#1b2a41}
+.ust{background:#1b2a41;color:#fff;padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ust b{color:#ffd166;font-size:18px}.ust .sk{margin-left:auto;background:#0e1a2c;padding:4px 12px;border-radius:14px}
+.duzen{display:grid;grid-template-columns:1fr 290px;gap:16px;max-width:1500px;margin:0 auto;padding:16px;align-items:start}
+#yan{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;display:flex;flex-direction:column;gap:8px;order:2}
+#yan .tip{padding:9px 12px}#yan .tip small{display:block}#yan .tip.act{background:#ffd166;border-color:#e4572e}.yt{margin:2px 0}
+main#app{order:1}
+#app{min-width:0}
+
+h1{margin:6px 0 4px}
+.ogr{display:flex;gap:12px;background:#1f4d3a;color:#f3f7f2;border-radius:14px;padding:12px 16px;margin:12px 0}.ogr .ava{font-size:34px}.ogr p{margin:0}
+.tipler{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.tip{background:#fff;border:3px solid #1b2a41;border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.tip:hover{background:#fff3c4}.tip b{display:block;color:#e4572e}.tip small{color:#51607a}
+.kart{background:#fff;border:3px solid #1b2a41;border-radius:14px;padding:12px 18px;margin:14px 0}
+.kart h2,.kart h3{margin:6px 0 8px}
+.etiket{display:inline-block;background:#e4572e;color:#fff;border-radius:12px;padding:2px 10px;font-size:13px;margin-right:6px}
+button.b{font:inherit;font-size:15px;padding:8px 16px;border:2px solid #1b2a41;border-radius:10px;background:#ffd166;cursor:pointer;margin:4px 6px 4px 0}
+button.b:hover{background:#ffbe3b}button.b.k{background:#e8eef6}button.b.g{background:#2a9d8f;color:#fff}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:1250px){.iki{grid-template-columns:1fr}}@media(max-width:900px){.duzen{grid-template-columns:1fr}#yan{position:static;max-height:none;order:0}main#app{order:1}}
+pre.kod{background:#14213d;color:#e8f1ff;padding:12px;border-radius:10px;overflow:auto;font:13px/1.5 Consolas,monospace;margin:6px 0;white-space:pre-wrap}
+textarea.ed{width:100%;min-height:210px;background:#14213d;color:#b9f6ca;font:14px/1.5 Consolas,monospace;padding:12px;border:3px solid #ffd166;border-radius:10px;resize:vertical;tab-size:4}
+iframe.on{width:100%;height:300px;border:3px dashed #8ea3c0;border-radius:10px;background:#fff}
+.chip{display:inline-block;font:inherit;font-size:15px;padding:7px 14px;margin:4px;border:2px solid #1b2a41;border-radius:20px;background:#fff;cursor:pointer}
+.chip.sec{background:#bde0fe}.chip.ok{background:#b7e4c7}.chip.bad{background:#ffc9c9}.chip.miss{background:#fff3c4;border-style:dashed}
+.gorev{list-style:none;padding:0;margin:8px 0}
+.gorev li{background:#f7f9fc;border:2px solid #c2cddd;border-radius:10px;padding:8px 12px;margin:6px 0}
+.gorev li.ok{background:#d8f3e3;border-color:#2a9d8f}.gorev li.bad{background:#ffe0e0;border-color:#e63946}
+.gorev code,.kart code{background:#e8eef6;padding:1px 6px;border-radius:5px;font-family:Consolas,monospace}
+.gorev .ms{display:block;font-size:13px;margin-top:3px;color:#8a1c28}
+.cozum{background:#fff8dc;border-left:6px solid #f4a300;padding:8px 12px;margin:8px 0}
+.cozum pre{margin:4px 0;background:#14213d;color:#ffe9a8;padding:8px;border-radius:8px;white-space:pre-wrap}
+.es{display:grid;grid-template-columns:1fr 1fr;gap:10px 40px}
+.es button{font:inherit;padding:10px;border:2px solid #1b2a41;border-radius:10px;background:#fff;cursor:pointer;text-align:left}
+.es button.sec{background:#bde0fe}.es button.ok{background:#b7e4c7;cursor:default}.es button.bad{animation:sal .3s;background:#ffc9c9}
+@keyframes sal{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ilerle{height:12px;background:#cfd8e6;border-radius:8px;overflow:hidden;margin:8px 0}.ilerle i{display:block;height:100%;background:#2a9d8f;width:0}
+.sonuc{font-size:42px;font-weight:700;color:#2a9d8f}
+.tb{display:grid;grid-template-columns:200px 1fr 60px;gap:8px;align-items:center;margin:6px 0}.tb .t{height:12px;background:#cfd8e6;border-radius:8px;overflow:hidden}.tb .t i{display:block;height:100%;background:#e4572e}
+</style></head><body>
+<div class="ust"><b>🧩 HTML + CSS Uygulamaları</b><span id="durum"></span><span class="sk" id="skor">Çözülen: 0</span></div>
+<div class="duzen"><main id="app"></main><aside id="yan"></aside></div>
+<script>
+/* ===== yardımcılar ===== */
+var rnd=function(n){return Math.floor(Math.random()*n)},pick=function(a){return a[rnd(a.length)]};
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+var $=function(id){return document.getElementById(id)};
+var APP=$('app');
+/* ===== içerik ===== */
+var TEMA=[
+ {id:'mars',cls:'gezegen',h:'Mars',p1:'Mars kızıl gezegendir.',p2:'Yüzeyinde dev bir volkan vardır.',li:['İki uydusu var','Günü 24 saat','Kızıl renkli']},
+ {id:'jupiter',cls:'gezegen',h:'Jüpiter',p1:'Jüpiter en büyük gezegendir.',p2:'Büyük Kırmızı Leke bir fırtınadır.',li:['Gaz devi','Çok uydusu var','Hızlı döner']},
+ {id:'tren',cls:'tasit',h:'Tren',p1:'Tren raylarda gider.',p2:'Hızlı trenler çok hızlıdır.',li:['Raylı taşıt','Çok vagonlu','Elektrikle çalışır']},
+ {id:'ucak',cls:'tasit',h:'Uçak',p1:'Uçak havada uçar.',p2:'Uzak yolları kısa sürede alır.',li:['Kanatlı taşıt','Havalimanından kalkar','Hızlı gider']},
+ {id:'elma',cls:'meyve',h:'Elma',p1:'Elma bir ağaç meyvesidir.',p2:'Kabuğuyla yemek faydalıdır.',li:['Lifli','Sonbaharda olgunlaşır','Kırmızı ya da yeşil']},
+ {id:'muz',cls:'meyve',h:'Muz',p1:'Muz sarı kabukludur.',p2:'Potasyum içerir.',li:['Enerji verir','Kabuğu soyulur','Tatlıdır']},
+ {id:'roket',cls:'tasit',h:'Roket',p1:'Roket uzaya gider.',p2:'Uydular roketle taşınır.',li:['Güçlü motor','Yakıt yakar','Dünya dışına çıkar']},
+ {id:'karpuz',cls:'meyve',h:'Karpuz',p1:'Karpuz yaz meyvesidir.',p2:'İçinde çok su vardır.',li:['Serinletir','Siyah çekirdekli','Büyük meyve']}];
+var RENK=[['kırmızı','red'],['mavi','blue'],['yeşil','green'],['turuncu','orange'],['mor','purple'],['lacivert','navy'],['siyah','black'],['turkuaz','teal'],['kahverengi','brown']];
+var ACIK=[['açık sarı','lightyellow'],['açık mavi','lightblue'],['açık yeşil','lightgreen'],['pembe','pink'],['açık gri','lightgray'],['sarı','gold'],['turuncu','orange'],['gök mavisi','skyblue']];
+var STIL=[['düz','solid'],['kesik çizgili','dashed'],['noktalı','dotted']];
+var FONT=['Georgia','Arial','Verdana','Courier New','Trebuchet MS','Times New Roman'];
+function sectionHTML(t){
+ return '<section id="'+t.id+'" class="'+t.cls+'">\n    <h2>'+t.h+'</h2>\n    <p>'+t.p1+'</p>\n    <p class="not">'+t.p2+'</p>\n    <ul>\n'+t.li.map(function(x){return '        <li>'+x+'</li>\n'}).join('')+'    </ul>\n</section>';
+}
+function articleHTML(t){
+ return '<section id="bolum">\n    <article class="kutu" id="sol">\n        <h3>'+t[0].h+'</h3>\n        <p>'+t[0].p1+'</p>\n    </article>\n    <article class="kutu" id="sag">\n        <h3>'+t[1].h+'</h3>\n        <p>'+t[1].p1+'</p>\n    </article>\n</section>';
+}
+/* ===== özellik şablonları: her biri {text, decl[], exp[]} üretir ===== */
+var PT={
+ border:function(){var w=1+rnd(5),s=pick(STIL),c=pick(RENK);return{ad:'Kenarlık',text:w+'px '+s[0]+' '+c[0]+' kenarlık ekle',decl:['border: '+w+'px '+s[1]+' '+c[1]],exp:['border-top-width:'+w+'px','border-top-style:'+s[1],'border-top-color:'+c[1]]}},
+ padding:function(){var n=pick([10,15,20,25,30]);return{ad:'İç boşluk',text:'iç boşluğu '+n+'px yap',decl:['padding: '+n+'px'],exp:['padding-top:'+n+'px','padding-left:'+n+'px']}},
+ margin:function(){var n=pick([10,15,20,25]);return{ad:'Dış boşluk',text:'dış boşluğu '+n+'px yap',decl:['margin: '+n+'px'],exp:['margin-top:'+n+'px','margin-left:'+n+'px']}},
+ bg:function(){var c=pick(ACIK);return{ad:'Arka plan rengi',text:'arka plan rengini '+c[0]+' ('+c[1]+') yap',decl:['background-color: '+c[1]],exp:['background-color:'+c[1]]}},
+ color:function(){var c=pick(RENK);return{ad:'Yazı rengi',text:'yazı rengini '+c[0]+' ('+c[1]+') yap',decl:['color: '+c[1]],exp:['color:'+c[1]]}},
+ fontsize:function(){var n=pick([18,20,22,26,30,36]);return{ad:'Yazı boyutu',text:'yazı boyutunu '+n+'px yap',decl:['font-size: '+n+'px'],exp:['font-size:'+n+'px']}},
+ family:function(){var f=pick(FONT);return{ad:'Yazı tipi',text:'yazı tipini '+f+' yap',decl:['font-family: '+(f.indexOf(' ')>0?'"'+f+'"':f)],exp:['font-family:'+(f.indexOf(' ')>0?'"'+f+'"':f)],fam:f}},
+ weight:function(){return{ad:'Kalın yazı',text:'yazıyı kalın yap',decl:['font-weight: bold'],exp:['font-weight:bold']}},
+ style:function(){return{ad:'İtalik yazı',text:'yazıyı italik yap',decl:['font-style: italic'],exp:['font-style:italic']}},
+ align:function(){var a=pick([['ortala','center'],['sağa yasla','right']]);return{ad:'Yazı hizalama',text:'yazıyı '+a[0],decl:['text-align: '+a[1]],exp:['text-align:'+a[1]]}},
+ deco:function(){var d=pick([['altını çiz','underline'],['üstünü çiz','line-through']]);return{ad:'Yazı çizgisi',text:'yazının '+d[0],decl:['text-decoration: '+d[1]],exp:['text-decoration-line:'+d[1]]}},
+ transform:function(){return{ad:'Büyük harf',text:'yazıyı BÜYÜK harfe çevir',decl:['text-transform: uppercase'],exp:['text-transform:uppercase']}},
+ lh:function(){var n=pick(['1.5','1.8','2']);return{ad:'Satır yüksekliği',text:'satır yüksekliğini '+n+' yap',decl:['line-height: '+n],exp:['line-height:'+n]}},
+ ls:function(){var n=pick([2,3,4]);return{ad:'Harf aralığı',text:'harf aralığını '+n+'px yap',decl:['letter-spacing: '+n+'px'],exp:['letter-spacing:'+n+'px']}},
+ radius:function(){var n=pick([8,12,16,20,30]);return{ad:'Köşe yuvarlama',text:'köşeleri '+n+'px yuvarla',decl:['border-radius: '+n+'px'],exp:['border-top-left-radius:'+n+'px']}},
+ shadow:function(){var x=pick([3,4,5,6]),b=pick([4,8,10]),c=pick([['gri','gray'],['siyah','black'],['lacivert','navy']]);return{ad:'Gölge',text:x+'px '+x+'px '+b+'px '+c[0]+' kutu gölgesi ver',decl:['box-shadow: '+x+'px '+x+'px '+b+'px '+c[1]],exp:['box-shadow:'+x+'px '+x+'px '+b+'px '+c[1]]}},
+ width:function(){var n=pick([200,250,300,350]);return{ad:'Genişlik',text:'genişliği '+n+'px yap',decl:['width: '+n+'px'],exp:['width:'+n+'px']}},
+ opacity:function(){var n=pick(['0.5','0.7']);return{ad:'Saydamlık',text:'saydamlığı '+n+' yap',decl:['opacity: '+n],exp:['opacity:'+n]}}
+};
+var SELD={'h2':'h2 etiketi','p':'ilk paragraf (p etiketi)','li':'liste maddeleri (li etiketi)','ul':'liste (ul etiketi)','.not':'"not" sınıfı','section':'section etiketi'};
+function selTarget(el){return el}
+/* ===== denetçi: öğrencinin CSS'ini iframe içinde sınar ===== */
+function normSel(s){return s.replace(/\s+/g,' ').replace(/\s*,\s*/g,',').replace(/\s*>\s*/g,'>').trim().toLowerCase()}
+function ruleList(doc){var out=[];for(var i=0;i<doc.styleSheets.length;i++){var rs;try{rs=doc.styleSheets[i].cssRules}catch(e){continue}for(var j=0;j<rs.length;j++){if(rs[j].type===1)out.push(rs[j])}}return out}
+function probeVals(doc,el,exp){
+ var pr=doc.createElement('div');pr.style.cssText=exp.join(';')+';';
+ pr.style.fontSize=pr.style.fontSize||doc.defaultView.getComputedStyle(el).fontSize;
+ doc.body.appendChild(pr);var cs=doc.defaultView.getComputedStyle(pr),o={};
+ exp.forEach(function(e){var p=e.split(':')[0];o[p]=cs.getPropertyValue(p)});doc.body.removeChild(pr);return o}
+function checkOne(doc,t){
+ if(t.hfn){var ok=false;try{ok=t.hfn(doc)}catch(e){}return ok?{ok:true}:{ok:false,msg:'HTML kodunda bu değişiklik henüz yok. Etiketi, id/class adını ve tırnakları kontrol et.'}}
+ var sels=t.sels.map(normSel),rules=ruleList(doc),found=null;
+ for(var i=0;i<rules.length;i++){
+  var parts=rules[i].selectorText.split(',').map(normSel);
+  if(parts.some(function(p){return sels.indexOf(p)>=0})){
+   var st=rules[i].style,has=t.fn?true:t.exp.some(function(e){return st.getPropertyValue(e.split(':')[0])!==''});
+   if(has){found=rules[i];break}
+  }
+ }
+ if(!found)return{ok:false,msg:'Kural bulunamadı. Seçici olarak '+t.sels[0]+' yazmalısın ve istenen özelliği bu kuralın içine koymalısın.'};
+ var el=doc.querySelector(t.el||t.sels[0]);if(!el)return{ok:false,msg:'Eleman bulunamadı.'};
+ var cs=doc.defaultView.getComputedStyle(el);
+ if(t.fn)return t.fn(doc,el,cs)?{ok:true}:{ok:false,msg:'Değer ya da özellik yanlış.'};
+ var pv=probeVals(doc,el,t.exp);
+ for(var k=0;k<t.exp.length;k++){var p=t.exp[k].split(':')[0],a=cs.getPropertyValue(p),b=pv[p];
+  if(p==='font-family'){var f=function(x){return x.split(',')[0].replace(/["']/g,'').trim().toLowerCase()};if(f(a)!==f(b))return{ok:false,msg:'Yazı tipi yanlış.'};continue}
+  if(a!==b)return{ok:false,msg:'"'+p+'" değeri yanlış. Yazım ya da değer hatası olabilir.'}}
+ return{ok:true}}
+function checkTask(doc,t){var r=checkOne(doc,t);if(r.ok)return r;if(t.alts){for(var i=0;i<t.alts.length;i++){var a=t.alts[i];var r2=checkOne(doc,a);if(r2.ok)return r2}}return r}
+/* ===== önizleme ===== */
+var BASE='*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:10px}';
+function docOf(html,css){return '<!DOCTYPE html><html><head><meta charset="UTF-8"><style>'+BASE+'\n'+css+'</style></head><body>'+html+'</body></html>'}
+/* ===== oturum durumu ===== */
+var S={plan:[],i:0,puan:0,top:0,tip:{},mod:'karisik'};
+var TIPAD={1:'Özelliği Bul',2:'Tek Bölüme Uygula',3:'İki Article Düzeni',4:'Hatayı Bul',5:'Seçici Avı',6:'Özellik Eşleştir',7:'HTML Yaz'};
+function menu(){
+ S={plan:[],i:0,puan:0,top:0,tip:{},mod:''};$('skor').textContent='Çözülen: 0';$('durum').textContent='';
+ var A={1:'Bölümü gör, hangi özellikler var seç; sonra özellik ve değerlerini yaz.',2:'HTML section verilir, id/class/etiket seçicileriyle istenenleri yaz.',3:'İki article: yan yana al, boşluk ver, biçimlendir.',4:'Hatalı CSS verilir. Yazım hatalarını bul ve düzelt.',5:'Bu kural hangi elemanları etkiler? Fareyle tıklayarak seç.',6:'CSS özelliği ile görevini eşleştir.',7:'HTML kodunu kendin düzelt: id ver, class ekle; sonra CSS yaz.'};
+ var h='<h3 class="yt">📚 Alıştırmalar</h3><button class="tip" data-t="0"><b>🎲 Karışık</b><small>Bütün tiplerden karışık sırayla</small></button>';
+ [1,2,3,4,5,6,7].forEach(function(t){h+='<button class="tip" title="'+A[t]+'" data-t="'+t+'"><b>'+t+'. '+TIPAD[t]+'</b><small>'+A[t]+'</small></button>'});
+ $('yan').innerHTML=h;
+ [].forEach.call($('yan').querySelectorAll('.tip'),function(b){b.onclick=function(){basla(+b.getAttribute('data-t'))}});
+ APP.innerHTML='<h1>HTML + CSS Uygulamaları</h1><div class="ogr"><span class="ava">🦉</span><p><b>Öğretmen:</b> Bu bir sınav değil, pekiştirme çalışması! <b>Sağdaki</b> listeden bir alıştırma türü seç, <b>solda</b> açılsın ve cevapla. Her alıştırmada 10 görev var; istediğin kadar deneyebilirsin, puan yok. Önce kendin dene, arkadaşının ekranına bakmadan takıldığın yeri bana sor. Sorular her seferinde değişir.</p></div><div class="kart"><h3>👉 Nereden başlayayım?</h3><p>Sağ taraftaki listeden bir tür seç. Yeni başlayanlar için öneri: 1 → 2 → 3 sırasıyla git.</p></div>'}
+function aktif(t){[].forEach.call($('yan').querySelectorAll('.tip'),function(b){b.classList.toggle('act',+b.getAttribute('data-t')===t)})}
+function basla(t){S.mod=t;aktif(t);
+ S.plan=[];var n=t===5?10:3;
+ if(t){for(var i=0;i<n;i++)S.plan.push(t)}else{S.plan=shuf([1,2,3,4,6,7,5,5,5,5])}
+ S.i=0;S.puan=0;S.top=0;S.tip={};sonraki()}
+function sonraki(){if(S.i>=S.plan.length)return bitir();var t=S.plan[S.i];$('durum').textContent='Alıştırma '+(S.i+1)+' / '+S.plan.length+' ('+TIPAD[t]+')';
+ APP.innerHTML='';({1:t1,2:t2,3:t3,4:t4,5:t5,6:t6,7:t7})[t]();}
+function puanla(t,p){S.puan+=p;S.top+=1;S.tip[t]=S.tip[t]||[0,0];S.tip[t][0]+=p;S.tip[t][1]+=1;$('skor').textContent='Çözülen: '+S.top+' / '+S.plan.length}
+function bitir(){
+ var h='<div class="kart"><h2>🎉 Tebrikler!</h2><p style="font-size:18px">'+S.plan.length+' alıştırmayı tamamladın. Bu bir sınav değil, pekiştirme çalışmasıydı. Takıldığın yerleri not al, öğretmenine sor ya da yeniden dene. Sorular her seferinde değişir!</p>';
+ h+='<button class="b g" onclick="basla(S.mod||0)">🔄 Yeni alıştırmalarla devam et</button><button class="b" onclick="menu()">🏠 Ana menü</button></div>';APP.innerHTML=h}
+/* ===== ortak: kod yazma çalışması (tip 2, 3, 4 ve tip 1 ikinci aşama) ===== */
+function gorevListesi(tasks){return '<ul class="gorev" id="gl">'+tasks.map(function(t,i){return '<li id="g'+i+'"><b>'+(i+1)+')</b> '+t.text+'<span class="ms"></span></li>'}).join('')+'</ul>'}
+function kodCalisma(o){
+ // o: html, tasks, start (başlangıç css), tip, ref (referans css opsiyonel), title, ipucuMetin
+ var h='<div class="kart"><span class="etiket">'+TIPAD[o.tip]+'</span><b>'+o.title+'</b>'+(o.aciklama?'<p>'+o.aciklama+'</p>':'')+'</div>';
+ h+='<div class="iki"><div class="kart"><h3>📄 HTML kodu'+(o.htmlEdit?' (düzenleyebilirsin)':'')+'</h3>'+(o.htmlEdit?'<textarea class="ed" id="htm" spellcheck="false">'+esc(o.html)+'</textarea>':'<pre class="kod">'+esc(o.html)+'</pre>')+'<h3>🎯 Görevler</h3>'+gorevListesi(o.tasks)+'</div>';
+ h+='<div class="kart"><h3>✍️ CSS kodunu yaz</h3><textarea class="ed" id="css" spellcheck="false" placeholder="Buraya CSS yaz...">'+esc(o.start||'')+'</textarea><p><small>Sol taraftaki görevleri yaparken sağdaki önizlemeyi izle. (Sayfanın yazı tipi ve kenar boşluğu hazır.)</small></p><h3>👀 Önizleme</h3><iframe class="on" id="on"></iframe>'+(o.ref?'<h3>🖼️ Hedef görünüm</h3><iframe class="on" id="ref"></iframe>':'')+'</div></div>';
+ h+='<div class="kart"><button class="b g" id="kont">✔ Kontrol et</button><button class="b k" id="ipucu">💡 İpucu</button><button class="b k" id="coz">📖 Çözümü göster</button><button class="b" id="sonrakib" style="display:none">Sonraki ▶</button><div id="gerib"></div></div>';
+ APP.innerHTML=h;
+ var ta=$('css'),fr=$('on');function guncelle(){fr.srcdoc=docOf(o.htmlEdit?$('htm').value:o.html,ta.value)}
+ ta.oninput=guncelle;if(o.htmlEdit)$('htm').oninput=guncelle;guncelle();
+ if(o.ref)$('ref').srcdoc=docOf(o.html,o.ref);
+ ta.onkeydown=function(e){if(e.key==='Tab'){e.preventDefault();var s=ta.selectionStart;ta.value=ta.value.slice(0,s)+'    '+ta.value.slice(ta.selectionEnd);ta.selectionStart=ta.selectionEnd=s+4;guncelle()}};
+ var bitti=false,hak=0;
+ $('kont').onclick=function(){
+  if(bitti)return;guncelle();
+  setTimeout(function(){
+   var doc=fr.contentDocument,say=0;
+   o.tasks.forEach(function(t,i){var r=checkTask(doc,t),li=$('g'+i);li.className=r.ok?'ok':'bad';li.querySelector('.ms').textContent=r.ok?'':r.msg;if(r.ok)say++});
+   var p=say/o.tasks.length;
+   $('gerib').innerHTML='<p><b>'+say+' / '+o.tasks.length+' görev doğru.</b> '+(say==o.tasks.length?'🎉 Harika!':'Kırmızı görevlere bak, kodunu düzelt ve tekrar kontrol et.')+'</p>';
+   hak++;
+   if(say==o.tasks.length){bitti=true;puanla(o.tip,Math.max(0,p-(hak-1)*0.15));$('sonrakib').style.display='inline-block';if(say<o.tasks.length)$('coz').click()}
+  },60)};
+ $('ipucu').onclick=function(){var k=o.tasks.filter(function(t,i){return $('g'+i).className!=='ok'})[0];if(!k)return;$('gerib').innerHTML='<div class="cozum">💡 İpucu: <code>'+esc(k.ipucu)+'</code></div>'};
+ $('coz').onclick=function(){$('gerib').insertAdjacentHTML('beforeend','<div class="cozum"><b>Örnek çözüm:</b><pre>'+esc(o.htmlEdit?'HTML:\n'+o.mhtml+'\n\nCSS:\n'+o.model:o.model)+'</pre></div>');if(!bitti){bitti=true;puanla(o.tip,0);$('sonrakib').style.display='inline-block'}};
+ $('sonrakib').onclick=function(){S.i++;sonraki()};
+ window.__ex=o;window.__ta=ta;
+}
+/* ===== görev üretme (tip 2, 4 için seçici + özellik) ===== */
+function gorevUret(sels,adet,tema){
+ var keys=shuf(Object.keys(PT)),tasks=[],used={},model=[];
+ var sg=shuf(sels);
+ for(var i=0;i<adet;i++){
+  var sel=sg[i%sg.length],key=keys[i],v=PT[key]();
+  var exp=v.exp;
+  var el=sel;
+  var t={sels:[sel],exp:exp,el:el,text:'<code>'+esc(sel)+'</code> için '+v.text+'.',ipucu:sel+' { '+v.decl[0]+'; }',decl:v.decl[0],key:key};
+  // section/#id/.class aynı eleman: id ve sınıf seçici ikisi de geçerli; section için üç seçici de kabul
+  if(sel==='#'+tema.id||sel==='.'+tema.cls||sel==='section'){t.sels=[sel]}
+  tasks.push(t);model.push(sel+' {\n    '+v.decl[0]+';\n}');
+ }
+ return{tasks:tasks,model:model.join('\n\n')}}
+function seciciSec(tema,n){
+ // en az bir id, bir sınıf, bir etiket olsun
+ var tags=['h2','p','li','ul'],cl=['.not','.'+tema.cls],ids=['#'+tema.id];
+ var s=[pick(ids),pick(cl),pick(tags)];var rest=shuf(tags.concat(cl,['section'])).filter(function(x){return s.indexOf(x)<0});
+ while(s.length<n)s.push(rest.pop());return shuf(s)}
+/* ===== TİP 2 ===== */
+function t2(){
+ var tema=pick(TEMA),html=sectionHTML(tema),sels=seciciSec(tema,7);
+ // aynı elemana çakışmasın: 'p' ilk paragraf, '.not' ikinci paragraf; 'ul' ve 'li' farklı özellikler zaten
+ var g=gorevUret(sels,10,tema);
+ kodCalisma({tip:2,title:'Bu section\'a aşağıdaki görevleri CSS ile uygula.',aciklama:'Önce HTML\'e bak: hangi elemanın id\'si, hangisinin class\'ı var? Görevde yazan seçiciyi aynen kullan. id için #, class için . koy; etiket için sadece adını yaz.',html:html,tasks:g.tasks,model:g.model,start:''})}
+/* ===== TİP 3 ===== */
+function t3(){
+ var th=shuf(TEMA).slice(0,2);var html=articleHTML(th);var art=pick(['article','.kutu']);
+ var N=pick([10,15,20]),tasks=[],model=[];
+ tasks.push({sels:[art],el:'#sol',fn:function(d,el,cs){return cs.display==='inline-block'||cs.cssFloat==='left'},text:'<code>'+art+'</code>: iki article\'ı <b>yan yana</b> al (<code>display: inline-block</code> yaz; istersen <code>float: left</code> de olur).',ipucu:art+' { display: inline-block; }',
+  alts:[{sels:['#sol'],el:'#sol',fn:function(d,el,cs){return cs.display==='inline-block'||cs.cssFloat==='left'},text:''}]});
+ model.push(art+' {\n    display: inline-block;\n}');
+ tasks.push({sels:[art],el:'#sol',fn:function(d,el,cs){var pw=parseFloat(d.defaultView.getComputedStyle(el.parentNode).width);return Math.abs(parseFloat(cs.width)-pw*0.4)<1.5},text:'<code>'+art+'</code>: her article\'ın genişliğini <b>%40</b> yap.',ipucu:art+' { width: 40%; }'});
+ model.push(art+' {\n    width: 40%;\n}');
+ tasks.push({sels:[art],el:'#sol',exp:['margin-right:'+N+'px'],text:'<code>'+art+'</code>: article\'ların arasına <b>'+N+'px boşluk</b> ver (<code>margin-right</code> kullan).',ipucu:art+' { margin-right: '+N+'px; }',
+  alts:[{sels:[art],el:'#sag',exp:['margin-left:'+N+'px']},{sels:['#sol'],el:'#sol',exp:['margin-right:'+N+'px']}]});
+ model.push(art+' {\n    margin-right: '+N+'px;\n}');
+ var pool=[
+  function(){var v=PT.border();return{sels:[art],exp:v.exp,el:'#sol',text:'<code>'+art+'</code>: '+v.text+'.',ipucu:art+' { '+v.decl[0]+'; }',m:art+' {\n    '+v.decl[0]+';\n}'}},
+  function(){var v=PT.padding();return{sels:[art],exp:v.exp,el:'#sol',text:'<code>'+art+'</code>: '+v.text+'.',ipucu:art+' { '+v.decl[0]+'; }',m:art+' {\n    '+v.decl[0]+';\n}'}},
+  function(){var v=PT.radius();return{sels:[art],exp:v.exp,el:'#sol',text:'<code>'+art+'</code>: '+v.text+'.',ipucu:art+' { '+v.decl[0]+'; }',m:art+' {\n    '+v.decl[0]+';\n}'}},
+  function(){var v=PT.shadow();return{sels:[art],exp:v.exp,el:'#sol',text:'<code>'+art+'</code>: '+v.text+'.',ipucu:art+' { '+v.decl[0]+'; }',m:art+' {\n    '+v.decl[0]+';\n}'}},
+  function(){var v=PT.color();return{sels:['h3'],exp:v.exp,text:'<code>h3</code>: '+v.text+'.',ipucu:'h3 { '+v.decl[0]+'; }',m:'h3 {\n    '+v.decl[0]+';\n}'}},
+  function(){return{sels:['h3'],exp:['text-align:center'],text:'<code>h3</code>: başlıkları ortala.',ipucu:'h3 { text-align: center; }',m:'h3 {\n    text-align: center;\n}'}},
+  function(){var c=pick(ACIK);return{sels:['#sol'],exp:['background-color:'+c[1]],text:'<code>#sol</code>: arka plan rengini '+c[0]+' ('+c[1]+') yap.',ipucu:'#sol { background-color: '+c[1]+'; }',m:'#sol {\n    background-color: '+c[1]+';\n}'}},
+  function(){var c=pick([['gök mavisi','skyblue'],['pembe','pink'],['açık yeşil','lightgreen'],['sarı','gold']]);return{sels:['#sag'],exp:['background-color:'+c[1]],text:'<code>#sag</code>: arka plan rengini '+c[0]+' ('+c[1]+') yap.',ipucu:'#sag { background-color: '+c[1]+'; }',m:'#sag {\n    background-color: '+c[1]+';\n}'}},
+  function(){return{sels:[art],exp:['vertical-align:top'],el:'#sol',text:'<code>'+art+'</code>: kutular üst çizgiden hizalansın (<code>vertical-align: top</code>).',ipucu:art+' { vertical-align: top; }',m:art+' {\n    vertical-align: top;\n}'}},
+  function(){var v=PT.family();return{sels:['p'],exp:v.exp,text:'<code>p</code>: '+v.text+'.',ipucu:'p { '+v.decl[0]+'; }',m:'p {\n    '+v.decl[0]+';\n}'}}
+ ];
+ shuf(pool).slice(0,7).forEach(function(f){var t=f();tasks.push(t);model.push(t.m)});
+ kodCalisma({tip:3,title:'Section içinde iki article var. Onları biçimlendir ve yan yana diz.',aciklama:'Seçici olarak görevde yazanı kullan. Aynı kural içine birden çok özellik yazabilirsin. (Sayfada her eleman için box-sizing: border-box hazır, genişlik padding\'i de içerir.)',html:html,tasks:tasks,model:model.join('\n\n'),start:''})}
+/* ===== TİP 7: HTML yaz ===== */
+function t7(){
+ var tema=pick(TEMA);
+ var start=sectionHTML(tema).replace(' id="'+tema.id+'" class="'+tema.cls+'"','').replace(' class="not"','');
+ var idn=pick(['bolum','ana','icerik','kutu']),c1=pick(['liste','maddeler','menu']),c2=pick(['yazi','metin','ozel']);
+ var tasks=[],m=start;
+ tasks.push({text:'<code>&lt;section&gt;</code> etiketine <code>id="'+idn+'"</code> ver.',ipucu:'<section id="'+idn+'">',hfn:function(d){return d.querySelector('section').id===idn}});
+ m=m.replace('<section','<section id="'+idn+'"');
+ tasks.push({text:'<b>İlk</b> <code>&lt;p&gt;</code> etiketine <code>class="'+c2+'"</code> ekle.',ipucu:'<p class="'+c2+'">',hfn:function(d){return d.querySelectorAll('p')[0].classList.contains(c2)}});
+ var two=false;
+ tasks.push({text:'<code>&lt;ul&gt;</code> etiketine <code>class="'+c1+'"</code> ekle.',ipucu:'<ul class="'+c1+'">',hfn:function(d){return d.querySelector('ul').classList.contains(c1)}});
+ m=m.replace('<ul>','<ul class="'+c1+'">');
+ tasks.push({text:'<code>&lt;h2&gt;</code> başlığını <code>&lt;h3&gt;</code> yap (açılış ve kapanış etiketini değiştir).',ipucu:'<h3>Başlık</h3>',hfn:function(d){return d.querySelector('h3')&&!d.querySelector('h2')}});m=m.replace('<h2>','<h3>').replace('</h2>','</h3>');
+ tasks.push({text:'Listeye <b>4. bir madde</b> ekle: <code>&lt;li&gt;Yeni madde&lt;/li&gt;</code>.',ipucu:'<li>Yeni madde</li>',hfn:function(d){return d.querySelectorAll('li').length>=4}});m=m.replace('    </ul>','        <li>Yeni madde</li>\n    </ul>');
+ tasks.push({text:'İlk <code>&lt;p&gt;</code> etiketine <b>ikinci bir sınıf</b> daha ver: <code>class="'+c2+' vurgu"</code> (iki sınıf boşlukla ayrılır).',ipucu:'<p class="'+c2+' vurgu">',hfn:function(d){var p=d.querySelectorAll('p')[0];return p.classList.contains(c2)&&p.classList.contains('vurgu')}});var pc=c2+' vurgu';
+ m=m.replace('<p class="'+c2+'">','').replace('<p>','<p class="'+pc+'">');
+ var k=shuf(['bg','border','padding','color','fontsize','radius','family','weight']),v1=PT[k[0]](),v2=PT[k[1]](),v3=PT[k[2]](),v4=PT[k[3]](),css='';
+ tasks.push({sels:['#'+idn],el:'#'+idn,exp:v1.exp,text:'Şimdi CSS: <code>#'+idn+'</code> için '+v1.text+'.',ipucu:'#'+idn+' { '+v1.decl[0]+'; }'});
+ tasks.push({sels:['.'+c1],el:'.'+c1,exp:v2.exp,text:'Şimdi CSS: <code>.'+c1+'</code> için '+v2.text+'.',ipucu:'.'+c1+' { '+v2.decl[0]+'; }'});
+ tasks.push({sels:['#'+idn],el:'#'+idn,exp:v3.exp,text:'CSS: <code>#'+idn+'</code> için ayrıca '+v3.text+'.',ipucu:'#'+idn+' { '+v3.decl[0]+'; }'});tasks.push({sels:['.'+c1],el:'.'+c1,exp:v4.exp,text:'CSS: <code>.'+c1+'</code> için ayrıca '+v4.text+'.',ipucu:'.'+c1+' { '+v4.decl[0]+'; }'});
+ css='#'+idn+' {\n    '+v1.decl[0]+';\n    '+v3.decl[0]+';\n}\n\n.'+c1+' {\n    '+v2.decl[0]+';\n    '+v4.decl[0]+';\n}';
+ kodCalisma({tip:7,title:'Önce HTML kodunu düzelt, sonra CSS yaz.',aciklama:'HTML kutusunu kendin düzenle: id için <code>id="ad"</code>, sınıf için <code>class="ad"</code> yaz (etiketin içine, &gt; işaretinden önce). Sonra CSS kutusuna yaz.',html:start,htmlEdit:true,mhtml:m,tasks:tasks,model:css,start:''})}
+/* ===== TİP 1 ===== */
+var T1CH=[['border','Kenarlık'],['padding','İç boşluk'],['bg','Arka plan rengi'],['color','Yazı rengi'],['fontsize','Yazı boyutu'],['weight','Kalın yazı'],['style','İtalik yazı'],['align','Yazı hizalama'],['deco','Yazı çizgisi'],['transform','BÜYÜK harf'],['radius','Köşe yuvarlama'],['shadow','Gölge'],['margin','Dış boşluk'],['lh','Satır yüksekliği'],['ls','Harf aralığı'],['opacity','Saydamlık'],['width','Genişlik'],['family','Yazı tipi']];
+function t1(){
+ var tema=pick(TEMA),html=sectionHTML(tema);
+ var boxKeys=['border','padding','bg','radius','shadow'],txtKeys=['color','fontsize','weight','style','align','deco','transform'];
+ var truth=[];var bk=boxKeys.slice(),tk=shuf(txtKeys).slice(0,5);
+ var idSel='#'+tema.id;
+ bk.forEach(function(k){var v=PT[k]();if(k==='bg'){var c=pick([['açık sarı','lightyellow'],['açık mavi','lightblue'],['açık yeşil','lightgreen'],['pembe','pink']]);v={ad:'Arka plan rengi',text:'arka plan rengini '+c[0]+' ('+c[1]+') yap',decl:['background-color: '+c[1]],exp:['background-color:'+c[1]]}}
+  if(k==='border'){var s=pick(STIL),c2=pick(RENK),w=2+rnd(3);v={ad:'Kenarlık',text:w+'px '+s[0]+' '+c2[0]+' kenarlık ekle',decl:['border: '+w+'px '+s[1]+' '+c2[1]],exp:['border-top-width:'+w+'px','border-top-style:'+s[1],'border-top-color:'+c2[1]]}}
+  if(k==='padding'){var n=pick([20,25,30]);v={ad:'İç boşluk',text:'iç boşluğu '+n+'px yap',decl:['padding: '+n+'px'],exp:['padding-top:'+n+'px','padding-left:'+n+'px']}}
+  truth.push({k:k,sel:idSel,v:v})});
+ var tsel={color:'h2',fontsize:'h2',weight:'.not',style:'.not',align:'h2',deco:'h2',transform:'h2'};
+ tk.forEach(function(k){var v=PT[k]();if(k==='fontsize'){var n=pick([34,38,42]);v={ad:'Yazı boyutu',text:'yazı boyutunu '+n+'px yap',decl:['font-size: '+n+'px'],exp:['font-size:'+n+'px']}}
+  if(k==='color'){var c=pick([['kırmızı','red'],['mavi','blue'],['yeşil','green'],['mor','purple']]);v={ad:'Yazı rengi',text:'yazı rengini '+c[0]+' ('+c[1]+') yap',decl:['color: '+c[1]],exp:['color:'+c[1]]}}
+  if(k==='align'){v={ad:'Yazı hizalama',text:'yazıyı ortala',decl:['text-align: center'],exp:['text-align:center']}}
+  truth.push({k:k,sel:tsel[k],v:v})});
+ var refCss=truth.map(function(t){return t.sel+' { '+t.v.decl[0]+'; }'}).join('\n');
+ var tasks=truth.map(function(t){return{sels:[t.sel],exp:t.v.exp,el:t.sel,text:'<b>'+t.v.ad+'</b> — <code>'+esc(t.sel)+'</code> için '+t.v.text+'.',ipucu:t.sel+' { '+t.v.decl[0]+'; }'}});
+ var model=truth.map(function(t){return t.sel+' {\n    '+t.v.decl[0]+';\n}'}).join('\n\n');
+ var h='<div class="kart"><span class="etiket">'+TIPAD[1]+'</span><b>1. aşama: Bu bölümde hangi özellikler var?</b><p>Sağdaki görünüme dikkatle bak. Gördüğün özellikleri fareyle tıklayarak seç, sonra <i>Kontrol et</i>.</p></div>';
+ h+='<div class="iki"><div class="kart"><h3>📄 HTML kodu</h3><pre class="kod">'+esc(html)+'</pre></div><div class="kart"><h3>👀 Bölümün görünüşü</h3><iframe class="on" id="ref" style="height:320px"></iframe></div></div>';
+ h+='<div class="kart"><h3>Hangi özellikler kullanılmış? (10 tane var)</h3><div id="ch">'+T1CH.map(function(c){return '<button class="chip" data-k="'+c[0]+'">'+c[1]+'</button>'}).join('')+'</div><button class="b g" id="k1">✔ Kontrol et</button><div id="gk1"></div></div><div id="asama2"></div>';
+ APP.innerHTML=h;$('ref').srcdoc=docOf(html,refCss);
+ [].forEach.call(document.querySelectorAll('#ch .chip'),function(b){b.onclick=function(){if(!b.disabled)b.classList.toggle('sec')}});
+ var tk1=truth.map(function(t){return t.k}),yapildi=false;
+ $('k1').onclick=function(){if(yapildi)return;yapildi=true;var d=0,y=0;
+  [].forEach.call(document.querySelectorAll('#ch .chip'),function(b){var k=b.getAttribute('data-k'),s=b.classList.contains('sec'),t=tk1.indexOf(k)>=0;b.disabled=true;b.classList.remove('sec');
+   if(s&&t){b.classList.add('ok');d++}else if(s&&!t){b.classList.add('bad');y++}else if(!s&&t){b.classList.add('miss')}});
+  var p1=Math.max(0,(d-y)/tk1.length);$('gk1').innerHTML='<p><b>'+d+' / '+tk1.length+' doğru özellik seçtin'+(y?', '+y+' fazla seçim yaptın':'')+'.</b> Sarı kesikli kutular kaçırdıkların. Şimdi 2. aşama!</p>';
+  $('k1').style.display='none';
+  $('asama2').innerHTML='<div id="a2"></div>';
+  var ar=APP.innerHTML;
+  var kopya=APP;var oyedek=APP.innerHTML;
+  ikinci(tema,html,truth,tasks,model,refCss,p1)};
+}
+function ikinci(tema,html,truth,tasks,model,refCss,p1){
+ // 2. aşama: aynı sayfada kod yazma bölümü
+ var a2=$('a2');
+ var h='<div class="kart"><b>2. aşama: Bu görünümü CSS yazarak sen oluştur.</b><p>Seçtiğin özelliklerin <b>değerlerini</b> görevlerde veriyoruz. Seçici olarak görevde yazanı kullan.</p>'+gorevListesi(tasks)+'<h3>✍️ CSS kodunu yaz</h3><textarea class="ed" id="css" spellcheck="false" placeholder="Buraya CSS yaz..."></textarea><h3>👀 Senin önizlemen</h3><iframe class="on" id="on"></iframe><button class="b g" id="kont">✔ Kontrol et</button><button class="b k" id="ipucu">💡 İpucu</button><button class="b k" id="coz">📖 Çözümü göster</button><button class="b" id="sonrakib" style="display:none">Sonraki ▶</button><div id="gerib"></div></div>';
+ a2.innerHTML=h;var ta=$('css'),fr=$('on');function guncelle(){fr.srcdoc=docOf(html,ta.value)}ta.oninput=guncelle;guncelle();
+ ta.onkeydown=function(e){if(e.key==='Tab'){e.preventDefault();var s=ta.selectionStart;ta.value=ta.value.slice(0,s)+'    '+ta.value.slice(ta.selectionEnd);ta.selectionStart=ta.selectionEnd=s+4;guncelle()}};
+ var bitti=false,hak=0;
+ $('kont').onclick=function(){if(bitti)return;guncelle();setTimeout(function(){var doc=fr.contentDocument,say=0;
+  tasks.forEach(function(t,i){var r=checkTask(doc,t),li=$('g'+i);li.className=r.ok?'ok':'bad';li.querySelector('.ms').textContent=r.ok?'':r.msg;if(r.ok)say++});
+  var p2=say/tasks.length;hak++;$('gerib').innerHTML='<p><b>'+say+' / '+tasks.length+' görev doğru.</b></p>';
+  if(say==tasks.length){bitti=true;puanla(1,Math.max(0,0.4*p1+0.6*Math.max(0,p2-(hak-1)*0.15)));$('sonrakib').style.display='inline-block';if(say<tasks.length)$('coz').click()}},60)};
+ $('ipucu').onclick=function(){var k=tasks.filter(function(t,i){return $('g'+i).className!=='ok'})[0];if(k)$('gerib').innerHTML='<div class="cozum">💡 <code>'+esc(k.ipucu)+'</code></div>'};
+ $('coz').onclick=function(){$('gerib').insertAdjacentHTML('beforeend','<div class="cozum"><b>Örnek çözüm:</b><pre>'+esc(model)+'</pre></div>');if(!bitti){bitti=true;puanla(1,0.4*p1);$('sonrakib').style.display='inline-block'}};
+ $('sonrakib').onclick=function(){S.i++;sonraki()};
+ window.__ex={model:model,tasks:tasks};window.__ta=ta;a2.scrollIntoView({behavior:'smooth'})}
+/* ===== TİP 4: hatayı bul ===== */
+var TYPO=[['color','colour'],['background-color','backgroud-color'],['font-size','font-sizes'],['text-align','text-aling'],['border','boarder'],['padding','pading'],['font-weight','font-wieght'],['margin','margn']];
+function t4(){
+ var tema=pick(TEMA),html=sectionHTML(tema),sels=seciciSec(tema,5);
+ var keys=shuf(['border','padding','bg','color','fontsize','weight','style','align','radius','lh']);
+ var rules=[],ki=0;
+ sels.forEach(function(sel){var ds=[],v1=PT[keys[ki++]](),v2=PT[keys[ki++]]();ds=[v1.decl[0],v2.decl[0]];rules.push({sel:sel,ds:ds,exp:v1.exp.concat(v2.exp),text:v1.text+' ve '+v2.text})});
+ var good=rules.map(function(r){return r.sel+' {\n    '+r.ds.join(';\n    ')+';\n}'}).join('\n\n');
+ // hata ekle: her kuralda farklı türde bir hata
+ var kinds=shuf(['typo','semi','unit','eq','sel','brace']).slice(0,5),bug=[],notes=[];
+ for(var i=0;i<rules.length;i++){
+  var r=rules[i],ds=r.ds.slice(),sel=r.sel,k=kinds[i],txt;
+  var close='\n}';
+  if(k==='typo'){var done=false;ds=ds.map(function(d){if(done)return d;for(var t=0;t<TYPO.length;t++){if(d.indexOf(TYPO[t][0]+':')===0){done=true;return d.replace(TYPO[t][0],TYPO[t][1])}}return d});if(!done)k='semi'}
+  if(k==='unit'){var done2=false;ds=ds.map(function(d){if(!done2&&/\dpx/.test(d)){done2=true;return d.replace(/(\d)px/,'$1')}return d});if(!done2)k='eq'}
+  if(k==='eq'){ds[0]=ds[0].replace(':',' =')}
+  if(k==='sel'){if(sel.charAt(0)==='.'||sel.charAt(0)==='#')sel=sel.slice(1);else k='semi'}
+  if(k==='brace'){close=''}
+  var body='    '+ds.map(function(d,j){return d+((k==='semi'&&j===0)?'':';')}).join('\n    ');
+  txt=sel+' {\n'+body+close;
+  bug.push(txt)}
+ // brace kapanış hatası sonraki kuralla birleşmesin: araya boş satır koy
+ var start=bug.join('\n\n');
+ var tasks=rules.map(function(r){return{sels:[r.sel],exp:r.exp,el:r.sel,text:'<code>'+esc(r.sel)+'</code> kuralı doğru çalışsın: '+r.text+'.',ipucu:'Bu kuralda yazım hatası var. Özellik adı, ":" işareti, ";" ve birimleri kontrol et.'}});
+ kodCalisma({tip:4,title:'Aşağıdaki CSS kodunda hatalar var! Bul ve düzelt.',aciklama:'Hatalar: yanlış yazılmış özellik adı, eksik noktalı virgül, eksik birim (px), ":" yerine "=", seçicide eksik nokta/kare ya da eksik } olabilir. Sağdaki hedef görünümle eşleşince görevler doğru olur.',html:html,tasks:tasks,model:good,start:start,ref:good})}
+/* ===== TİP 5: seçici avı (tıkla) ===== */
+function t5(){
+ var tema=pick(TEMA),html=sectionHTML(tema);
+ var Z=[
+  ['.not','"not" sınıfına sahip eleman'],['#'+tema.id,'id\'si '+tema.id+' olan eleman'],['p','bütün p etiketleri'],['li','bütün li etiketleri'],['h2','h2 etiketi'],
+  ['ul li','ul içindeki li\'ler'],['section p','section içindeki p\'ler'],['li:first-child','ilk li'],['li:nth-child(2)','2. li'],['p.not','not sınıflı p'],['h2, .not','h2 ve .not birlikte'],['.'+tema.cls,tema.cls+' sınıfı'],['section > p','section\'ın doğrudan çocuğu p\'ler'],['ul','ul etiketi'],['li:last-child','son li']];
+ var z=pick(Z),css=z[0]+' {\n    background-color: gold;\n    border: 2px solid black;\n}';
+ var h='<div class="kart"><span class="etiket">'+TIPAD[5]+'</span><b>Bu CSS kuralı sayfadaki hangi elemanları etkiler?</b><p>Aşağıdaki kuralı oku. Sağdaki önizlemede, <b>bu kuralın etkileyeceği bütün elemanlara</b> fareyle tıkla (tekrar tıklarsan seçim kalkar). Sonra Kontrol et.</p></div>';
+ h+='<div class="iki"><div class="kart"><h3>📄 HTML kodu</h3><pre class="kod">'+esc(html)+'</pre><h3>🎨 CSS kuralı</h3><pre class="kod">'+esc(css)+'</pre></div><div class="kart"><h3>👆 Etkilenen elemanlara tıkla</h3><iframe class="on" id="on" style="height:330px"></iframe><button class="b g" id="k5">✔ Kontrol et</button><button class="b" id="s5" style="display:none">Sonraki ▶</button><div id="g5"></div></div></div>';
+ APP.innerHTML=h;var fr=$('on');
+ fr.srcdoc=docOf(html,'*{cursor:pointer}')
+ fr.onload=function(){var d=fr.contentDocument,sec=new Set(),el=[].slice.call(d.body.querySelectorAll('*'));
+  d.body.addEventListener('click',function(e){var t=e.target;if(t===d.body||fin)return;e.preventDefault();if(sec.has(t)){sec.delete(t);t.style.outline=''}else{sec.add(t);t.style.outline='3px solid #e4572e'}});
+  var fin=false;
+  $('k5').onclick=function(){if(fin)return;fin=true;var truth=[].slice.call(d.body.querySelectorAll(z[0]));var dogru=0,yan=0;
+   truth.forEach(function(t){if(sec.has(t)){dogru++;t.style.outline='3px solid #2a9d8f';t.style.backgroundColor='#b7e4c7'}else{t.style.outline='3px dashed #f4a300';t.style.backgroundColor='#fff3c4'}});
+   sec.forEach(function(t){if(truth.indexOf(t)<0){yan++;t.style.outline='3px solid #e63946';t.style.backgroundColor='#ffc9c9'}});
+   var p=Math.max(0,(dogru-yan)/truth.length);puanla(5,p);
+   $('g5').innerHTML='<p><b>Etkilenen '+truth.length+' eleman var; '+dogru+' tanesini buldun'+(yan?', '+yan+' yanlış seçim yaptın':'')+'.</b> Yeşil: doğru, sarı kesikli: kaçırdığın, kırmızı: yanlış seçtiğin.</p><div class="cozum">Seçici <code>'+esc(z[0])+'</code> = '+esc(z[1])+'</div>';$('s5').style.display='inline-block';$('k5').style.display='none'};
+  $('s5').onclick=function(){S.i++;sonraki()};}}
+/* ===== TİP 6: eşleştir ===== */
+var ES=[['color','Yazı rengi'],['background-color','Arka plan rengi'],['padding','İç boşluk'],['margin','Dış boşluk'],['border','Kenarlık'],['border-radius','Köşe yuvarlaklığı'],['box-shadow','Kutu gölgesi'],['text-shadow','Yazı gölgesi'],['font-size','Yazı boyutu'],['font-family','Yazı tipi'],['font-weight','Yazı kalınlığı'],['font-style','Yazı eğikliği (italik)'],['text-align','Yazıyı hizalama'],['text-decoration','Yazının altını/üstünü çizme'],['text-transform','Büyük-küçük harf dönüşümü'],['line-height','Satır yüksekliği'],['letter-spacing','Harf aralığı'],['width','Genişlik'],['height','Yükseklik'],['display','Elemanın gösterim türü'],['opacity','Saydamlık'],['float','Elemanı yana yaslayıp yüzdürme'],['overflow','Taşan içeriğin durumu'],['position','Konumlandırma türü'],['list-style-type','Liste işaretinin türü'],['cursor','Fare imlecinin şekli'],['text-indent','İlk satır girintisi'],['max-width','En büyük genişlik'],['transition','Yumuşak geçiş'],['transform','Döndürme, büyütme, kaydırma'],['z-index','Üst üste gelme sırası'],['vertical-align','Satır içi elemanı dikeyde hizalama'],['background-image','Arka plan resmi']];
+function t6(){
+ var set=shuf(ES).slice(0,10),L=set.map(function(x,i){return{t:x[0],i:i}}),R=shuf(set.map(function(x,i){return{t:x[1],i:i}}));
+ var h='<div class="kart"><span class="etiket">'+TIPAD[6]+'</span><b>Önce soldaki CSS özelliğine, sonra sağdaki görevine tıkla.</b></div><div class="kart"><div class="es"><div id="sol6"></div><div id="sag6"></div></div><p id="g6"></p><button class="b" id="s6" style="display:none">Sonraki ▶</button></div>';
+ APP.innerHTML=h;var secili=null,bulunan=0,yanlis=0;
+ function dugme(x,kap,yan){var b=document.createElement('button');b.textContent=x.t;b.style.display='block';b.style.width='100%';b.style.marginBottom='8px';if(yan==='l')b.style.fontFamily='Consolas,monospace';b.onclick=function(){
+   if(b.classList.contains('ok'))return;
+   if(yan==='l'){[].forEach.call($('sol6').children,function(c){c.classList.remove('sec')});b.classList.add('sec');secili={i:x.i,b:b}}
+   else if(secili){if(secili.i===x.i){b.classList.add('ok');secili.b.classList.remove('sec');secili.b.classList.add('ok');secili=null;bulunan++;if(bulunan===10){var p=Math.max(0,1-yanlis*0.15);puanla(6,p);$('g6').innerHTML='<b>Hepsini eşleştirdin! '+yanlis+' yanlış deneme.</b>';$('s6').style.display='inline-block'}}
+    else{yanlis++;b.classList.add('bad');setTimeout(function(){b.classList.remove('bad')},400)}}};
+  kap.appendChild(b)}
+ L.forEach(function(x){dugme(x,$('sol6'),'l')});R.forEach(function(x){dugme(x,$('sag6'),'r')});
+ $('s6').onclick=function(){S.i++;sonraki()}}
+menu();
+</script></body></html>
